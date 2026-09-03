@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { observatoryDomains } from '@/content/observatory';
 import { ObservatoryScene } from '@/components/observatory/ObservatoryScene';
 import { ObservatoryHUD } from '@/components/observatory/ObservatoryHUD';
@@ -10,20 +11,33 @@ import { ObservatoryControls } from '@/components/observatory/ObservatoryControl
 import { ObservatoryFallback } from '@/components/observatory/ObservatoryFallback';
 import { ObservatoryCursor } from '@/components/observatory/ObservatoryCursor';
 
-export const Observatory: React.FC = () => {
-  const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
+function ObservatoryInner() {
+  const searchParams = useSearchParams();
+  const domainQuery = searchParams.get('domain');
+
+  const [selectedDomainId, setSelectedDomainId] = useState<string | null>(domainQuery || null);
   const [hoveredDomainId, setHoveredDomainId] = useState<string | null>(null);
-  const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [showIntro, setShowIntro] = useState<boolean>(!domainQuery);
   const [webglError, setWebglError] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    // Fast initialization indicator
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 400);
     return () => clearTimeout(timer);
   }, []);
+
+  // Update selected domain if query param changes dynamically
+  useEffect(() => {
+    if (domainQuery) {
+      const match = observatoryDomains.find((d) => d.id === domainQuery);
+      if (match) {
+        setSelectedDomainId(domainQuery);
+        setShowIntro(false);
+      }
+    }
+  }, [domainQuery]);
 
   const handleSelectDomain = useCallback((id: string) => {
     setSelectedDomainId((prev) => (prev === id ? null : id));
@@ -99,5 +113,19 @@ export const Observatory: React.FC = () => {
       {/* Editorial Introduction Dialogue */}
       {showIntro && <ObservatoryIntro onEnter={() => setShowIntro(false)} />}
     </div>
+  );
+}
+
+export const Observatory: React.FC = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="w-screen h-screen bg-[#0a0e13] flex items-center justify-center font-mono-archive text-xs text-telemetry-cyan">
+          CONNECTING TO OBSERVATORY...
+        </div>
+      }
+    >
+      <ObservatoryInner />
+    </Suspense>
   );
 };
