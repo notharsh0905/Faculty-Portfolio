@@ -14,6 +14,8 @@ export const ResearchScene: React.FC = () => {
     let height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0a0e13, 0.048);
+
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 1000);
     camera.position.set(0, 1.4, 8.5);
 
@@ -28,7 +30,7 @@ export const ResearchScene: React.FC = () => {
     container.appendChild(renderer.domElement);
 
     // Architectural Lighting
-    const ambient = new THREE.AmbientLight(0xffffff, 0.95);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.85);
     scene.add(ambient);
 
     const directional = new THREE.DirectionalLight(0x38bdf8, 1.8);
@@ -38,7 +40,7 @@ export const ResearchScene: React.FC = () => {
     const masterGroup = new THREE.Group();
     scene.add(masterGroup);
 
-    // --- 1. SCIENTIFIC TOPOGRAPHIC MANIFOLD (HIGH CONTRAST) ---
+    // --- 1. SCIENTIFIC TOPOGRAPHIC MANIFOLD (PHYSICAL HARMONIC WAVES) ---
     const contourGroup = new THREE.Group();
     contourGroup.position.set(2.0, -0.4, -0.5);
     masterGroup.add(contourGroup);
@@ -72,12 +74,13 @@ export const ResearchScene: React.FC = () => {
       const lineGeom = new THREE.BufferGeometry().setFromPoints(points);
       geometriesToDispose.push(lineGeom);
 
-      // Enhanced contrast line material
+      // High contrast line material
+      const isMajorContour = i % 4 === 0;
       const lineMat = new THREE.LineBasicMaterial({
-        color: i % 2 === 0 ? 0x38bdf8 : 0x0284c7,
+        color: isMajorContour ? 0x38bdf8 : 0x0284c7,
         transparent: true,
-        opacity: 0.45 + (1.0 - Math.abs(i - contourCount / 2) / (contourCount / 2)) * 0.45,
-        linewidth: 1.5,
+        opacity: isMajorContour ? 0.8 : 0.45 + (1.0 - Math.abs(i - contourCount / 2) / (contourCount / 2)) * 0.4,
+        linewidth: isMajorContour ? 2 : 1,
       });
       materialsToDispose.push(lineMat);
 
@@ -86,7 +89,7 @@ export const ResearchScene: React.FC = () => {
       contourGroup.add(line);
     }
 
-    // --- 2. FOUR OFFICIAL RESEARCH-INTEREST TOPOLOGY NODES (EXPANDED & LUMINOUS) ---
+    // --- 2. FOUR OFFICIAL RESEARCH-INTEREST NODES WITH BESPOKE SIGNATURES ---
     const interestNodes = [
       { id: 'dl', label: '01 DEEP LEARNING', pos: [-2.4, 0.9, 0.5], color: 0x38bdf8 },
       { id: 'ml', label: '02 MACHINE LEARNING', pos: [0.2, 1.8, -0.6], color: 0x0ea5e9 },
@@ -98,6 +101,7 @@ export const ResearchScene: React.FC = () => {
     contourGroup.add(interestGroup);
 
     const nodeRings: THREE.Line[] = [];
+    const signatureObjects: THREE.Object3D[] = [];
 
     interestNodes.forEach((node) => {
       // Solid Luminous Sphere Core
@@ -135,7 +139,7 @@ export const ResearchScene: React.FC = () => {
       interestGroup.add(ring);
       nodeRings.push(ring);
 
-      // Crosshairs
+      // Radial Survey Crossbars
       const d = 0.38;
       const crossVerts = [
         node.pos[0] - d, node.pos[1], node.pos[2], node.pos[0] + d, node.pos[1], node.pos[2],
@@ -152,28 +156,96 @@ export const ResearchScene: React.FC = () => {
       });
       materialsToDispose.push(crossMat);
       interestGroup.add(new THREE.LineSegments(crossGeom, crossMat));
+
+      // Domain signature geometry
+      let sigMesh: THREE.Object3D;
+      if (node.id === 'dl') {
+        const dlGroup = new THREE.Group();
+        [-0.14, 0.14].forEach((lvl) => {
+          const discPts: THREE.Vector3[] = [];
+          for (let p = 0; p <= 24; p++) {
+            const th = (p / 24) * Math.PI * 2;
+            discPts.push(new THREE.Vector3(Math.cos(th) * 0.22, lvl, Math.sin(th) * 0.22));
+          }
+          const dg = new THREE.BufferGeometry().setFromPoints(discPts);
+          geometriesToDispose.push(dg);
+          const dm = new THREE.LineBasicMaterial({ color: node.color, transparent: true, opacity: 0.6 });
+          materialsToDispose.push(dm);
+          dlGroup.add(new THREE.Line(dg, dm));
+        });
+        dlGroup.position.set(node.pos[0], node.pos[1], node.pos[2]);
+        interestGroup.add(dlGroup);
+        sigMesh = dlGroup;
+      } else if (node.id === 'ai') {
+        const octGeom = new THREE.OctahedronGeometry(0.25, 0);
+        geometriesToDispose.push(octGeom);
+        const octMat = new THREE.MeshBasicMaterial({ color: node.color, wireframe: true, transparent: true, opacity: 0.6 });
+        materialsToDispose.push(octMat);
+        const oct = new THREE.Mesh(octGeom, octMat);
+        oct.position.set(node.pos[0], node.pos[1], node.pos[2]);
+        interestGroup.add(oct);
+        sigMesh = oct;
+      } else if (node.id === 'dsa') {
+        const boxGeom = new THREE.BoxGeometry(0.3, 0.3, 0.3);
+        geometriesToDispose.push(boxGeom);
+        const boxMat = new THREE.MeshBasicMaterial({ color: node.color, wireframe: true, transparent: true, opacity: 0.5 });
+        materialsToDispose.push(boxMat);
+        const box = new THREE.Mesh(boxGeom, boxMat);
+        box.position.set(node.pos[0], node.pos[1], node.pos[2]);
+        interestGroup.add(box);
+        sigMesh = box;
+      } else {
+        const mlRingGeom = new THREE.BufferGeometry();
+        const mlPts: THREE.Vector3[] = [];
+        for (let p = 0; p <= 24; p++) {
+          const a = (p / 24) * Math.PI * 2;
+          mlPts.push(new THREE.Vector3(Math.cos(a) * 0.32, Math.sin(a) * 0.16, 0));
+        }
+        mlRingGeom.setFromPoints(mlPts);
+        geometriesToDispose.push(mlRingGeom);
+        const mlMat = new THREE.LineBasicMaterial({ color: node.color, transparent: true, opacity: 0.6 });
+        materialsToDispose.push(mlMat);
+        const mlR = new THREE.Line(mlRingGeom, mlMat);
+        mlR.position.set(node.pos[0], node.pos[1], node.pos[2]);
+        mlR.rotation.x = 0.8;
+        interestGroup.add(mlR);
+        sigMesh = mlR;
+      }
+      signatureObjects.push(sigMesh);
     });
 
-    // Highly Visible Interconnecting Geodesic Lattice
-    const latticeVerts = [
-      interestNodes[0].pos[0], interestNodes[0].pos[1], interestNodes[0].pos[2],
-      interestNodes[1].pos[0], interestNodes[1].pos[1], interestNodes[1].pos[2],
-
-      interestNodes[1].pos[0], interestNodes[1].pos[1], interestNodes[1].pos[2],
-      interestNodes[2].pos[0], interestNodes[2].pos[1], interestNodes[2].pos[2],
-
-      interestNodes[2].pos[0], interestNodes[2].pos[1], interestNodes[2].pos[2],
-      interestNodes[3].pos[0], interestNodes[3].pos[1], interestNodes[3].pos[2],
-
-      interestNodes[3].pos[0], interestNodes[3].pos[1], interestNodes[3].pos[2],
-      interestNodes[0].pos[0], interestNodes[0].pos[1], interestNodes[0].pos[2],
-
-      interestNodes[0].pos[0], interestNodes[0].pos[1], interestNodes[0].pos[2],
-      interestNodes[2].pos[0], interestNodes[2].pos[1], interestNodes[2].pos[2],
-
-      interestNodes[1].pos[0], interestNodes[1].pos[1], interestNodes[1].pos[2],
-      interestNodes[3].pos[0], interestNodes[3].pos[1], interestNodes[3].pos[2],
+    // Interconnecting Geodesic Lattice
+    const latticePairs = [
+      [interestNodes[0].pos, interestNodes[1].pos],
+      [interestNodes[1].pos, interestNodes[2].pos],
+      [interestNodes[2].pos, interestNodes[3].pos],
+      [interestNodes[3].pos, interestNodes[0].pos],
+      [interestNodes[0].pos, interestNodes[2].pos],
+      [interestNodes[1].pos, interestNodes[3].pos],
     ];
+
+    const latticeVerts: number[] = [];
+    const signalPulses: { mesh: THREE.Mesh; from: THREE.Vector3; to: THREE.Vector3; speed: number; progress: number }[] = [];
+
+    latticePairs.forEach((pair) => {
+      latticeVerts.push(pair[0][0], pair[0][1], pair[0][2], pair[1][0], pair[1][1], pair[1][2]);
+
+      const pGeom = new THREE.SphereGeometry(0.04, 8, 8);
+      geometriesToDispose.push(pGeom);
+      const pMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.95 });
+      materialsToDispose.push(pMat);
+      const pMesh = new THREE.Mesh(pGeom, pMat);
+      interestGroup.add(pMesh);
+
+      signalPulses.push({
+        mesh: pMesh,
+        from: new THREE.Vector3(...pair[0]),
+        to: new THREE.Vector3(...pair[1]),
+        speed: 0.25 + Math.random() * 0.15,
+        progress: Math.random(),
+      });
+    });
+
     const latticeGeom = new THREE.BufferGeometry();
     latticeGeom.setAttribute('position', new THREE.Float32BufferAttribute(latticeVerts, 3));
     geometriesToDispose.push(latticeGeom);
@@ -211,7 +283,7 @@ export const ResearchScene: React.FC = () => {
     const obsPoints = new THREE.Points(obsGeom, obsMat);
     contourGroup.add(obsPoints);
 
-    // --- 4. PARALLAX & EVENT OBSERVERS ---
+    // --- 4. PARALLAX, CURSOR RIPPLE & EVENT OBSERVERS ---
     let mouseX = 0;
     let mouseY = 0;
     let targetMouseX = 0;
@@ -257,6 +329,7 @@ export const ResearchScene: React.FC = () => {
       animationFrameId = requestAnimationFrame(animate);
       if (!isVisible) return;
 
+      const delta = clock.getDelta();
       const t = clock.getElapsedTime();
 
       mouseX += (targetMouseX - mouseX) * 0.05;
@@ -269,16 +342,22 @@ export const ResearchScene: React.FC = () => {
       camera.position.z = 8.5 + scrollOffset * 2.2;
       camera.lookAt(1.0, -0.1 - scrollOffset * 0.7, 0);
 
+      // Cursor-responsive terrain wave deformation
       contourLines.forEach((item) => {
         const pos = item.geom.attributes.position;
         const count = pos.count;
         const base = item.basePoints;
         for (let j = 0; j < count; j++) {
           const orig = base[j];
+          const distToMouse = Math.sqrt(Math.pow(orig.x - mouseX * 4, 2) + Math.pow(orig.z - mouseY * 2, 2));
+          const mouseRipple = Math.exp(-distToMouse / 3.5) * 0.18 * Math.cos(distToMouse * 2.0 - t * 2.5);
+
           const dynY =
             orig.y +
             Math.sin(orig.x * 0.45 + t * 0.35 + item.index * 0.22) * 0.12 +
-            Math.cos(orig.z * 0.5 + t * 0.25) * 0.08;
+            Math.cos(orig.z * 0.5 + t * 0.25) * 0.08 +
+            mouseRipple;
+
           pos.setXYZ(j, orig.x, dynY, orig.z);
         }
         pos.needsUpdate = true;
@@ -288,7 +367,19 @@ export const ResearchScene: React.FC = () => {
         ring.rotation.z += 0.015 * (idx % 2 === 0 ? 1 : -1);
       });
 
-      latticeMat.opacity = 0.5 + Math.sin(t * 1.8) * 0.2;
+      signatureObjects.forEach((sig) => {
+        sig.rotation.y += 0.012;
+      });
+
+      // Advance travelling signal pulses along lattice
+      signalPulses.forEach((p) => {
+        p.progress = (p.progress + delta * p.speed) % 1.0;
+        p.mesh.position.lerpVectors(p.from, p.to, p.progress);
+        const sc = 0.8 + Math.sin(p.progress * Math.PI) * 0.4;
+        p.mesh.scale.setScalar(sc);
+      });
+
+      latticeMat.opacity = 0.55 + Math.sin(t * 1.8) * 0.2;
       contourGroup.rotation.y = t * 0.035 + mouseX * 0.18;
       contourGroup.rotation.x = Math.sin(t * 0.02) * 0.04 - mouseY * 0.12;
 
