@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gayatri Rajpoot — Assistant Professor, UIET CSJMU Kanpur</title>
+<!-- Material Symbols & Typography -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "obsidian-base": "#0a0e13",
+            "obsidian-surface": "#101419",
+            "paper-base": "#fcfbf9",
+            "paper-surface": "#f5f4ef",
+            "paper-border": "#e5e3dc",
+            "charcoal-ink": "#0f172a",
+            "charcoal-muted": "#475569",
+            "telemetry-cerulean": "#0284c7",
+            "telemetry-cyan": "#0ea5e9",
+            "academic-slate": "#334155",
+            "grid-dark": "#1e293b"
+          },
+          fontFamily: {
+            "editorial-serif": ["Newsreader", "Georgia", "serif"],
+            "editorial-sans": ["Hanken Grotesk", "sans-serif"],
+            "mono-archive": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+</script>
+<style>
+  /* Coordinate marks & datum hairline details */
+  .coord-mark::before {
+    content: "+";
+    position: absolute;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    line-height: 1;
+    color: rgba(2, 132, 199, 0.45);
+  }
+  .coord-tl::before { top: -6px; left: -5px; }
+  .coord-tr::before { top: -6px; right: -5px; }
+  .coord-bl::before { bottom: -6px; left: -5px; }
+  .coord-br::before { bottom: -6px; right: -5px; }
+
+  /* Smooth state transitions for sticky index */
+  .index-nav-item {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .index-nav-item.active {
+    color: #0f172a;
+    border-left-color: #0284c7;
+    opacity: 1;
+    padding-left: 1.25rem;
+  }
+  .index-nav-item.inactive {
+    color: #94a3b8;
+    border-left-color: transparent;
+    opacity: 0.6;
+    padding-left: 0.75rem;
+  }
+  .index-nav-item:hover {
+    opacity: 0.95;
+    color: #0284c7;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body class="bg-obsidian-base text-charcoal-ink antialiased selection:bg-telemetry-cerulean selection:text-white">
+<!-- ================= TOP INSTITUTIONAL NAV ================= -->
+<header class="sticky top-0 z-50 w-full bg-obsidian-base/90 backdrop-blur-md border-b border-grid-dark/70 transition-colors">
+<div class="max-w-7xl mx-auto px-6 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+<a class="group flex items-baseline gap-3" href="#hero">
+<span class="font-editorial-serif text-xl tracking-tight text-white font-normal group-hover:text-telemetry-cyan transition-colors">
+        Gayatri Rajpoot
+      </span>
+<span class="hidden md:inline-block font-mono-archive text-[11px] tracking-widest text-slate-400 uppercase">
+        UIET · CSJM University
+      </span>
+</a>
+<nav class="flex items-center gap-6 sm:gap-8 font-mono-archive text-[11px] uppercase tracking-widest text-slate-400">
+<a class="hover:text-telemetry-cyan transition-colors" href="#research">Research</a>
+<a class="hover:text-telemetry-cyan transition-colors hidden sm:inline-block" href="#timeline">Appointment</a>
+<a class="hover:text-telemetry-cyan transition-colors" href="#publications">Publications</a>
+<a class="text-white hover:text-telemetry-cyan border-b border-telemetry-cerulean pb-0.5 transition-colors" href="#contact">Correspondence</a>
+</nav>
+</div>
+</header>
+<main>
+<!-- ================= HERO SECTION (HERO SIGNATURE MOMENT + THREE.JS RESEARCH FIELD) ================= -->
+<section class="relative min-h-[92vh] flex items-center bg-[#0a0e13] border-b border-grid-dark/80 overflow-hidden" id="hero">
+<!-- Integrated Three.js Scientific Research Field Scene (Subordinate to Typography) -->
+<!-- STITCH_THREEJS_START:ANIMATION_25 class="fixed inset-0 w-full h-full bg-transparent pointer-events-none" -->
+<div class="fixed inset-0 w-full h-full bg-transparent pointer-events-none" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_25" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_25');
+  const containerEl = container || document.body;
+  const devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  let width = containerEl.clientWidth || window.innerWidth;
+  let height = containerEl.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 1000);
+camera.position.set(0, 1.6, 9.0);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+containerEl.appendChild(renderer.domElement);
+
+// Architectural Restrained Lighting
+const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+scene.add(ambient);
+
+const directional = new THREE.DirectionalLight(0x38bdf8, 1.35);
+directional.position.set(6, 8, 7);
+scene.add(directional);
+
+const masterGroup = new THREE.Group();
+scene.add(masterGroup);
+
+// --- 1. SCIENTIFIC TOPOGRAPHIC & SPATIAL CONTOUR LAYERS ---
+// Micro-refinement: ~10% increased visibility/contrast and density, zero glow or neon
+const contourGroup = new THREE.Group();
+contourGroup.position.set(2.2, -0.6, -0.8);
+masterGroup.add(contourGroup);
+
+const contourCount = 20; // stepped slightly up from 18 for subtle density
+const contourLines = [];
+
+for (let i = 0; i < contourCount; i++) {
+  const points = [];
+  const segments = 90;
+  const zPos = (i - contourCount / 2) * 0.44;
+  const widthSpan = 15;
+  
+  for (let s = 0; s <= segments; s++) {
+    const x = ((s / segments) - 0.5) * widthSpan;
+    const distFromCenter = Math.sqrt(x * x * 0.3 + zPos * zPos * 0.5);
+    const y = Math.sin(x * 0.45 + i * 0.3) * 0.3 * Math.exp(-distFromCenter * 0.11)
+            + Math.cos(zPos * 0.4 + x * 0.2) * 0.22;
+    points.push(new THREE.Vector3(x, y, zPos));
+  }
+  
+  const lineGeom = new THREE.BufferGeometry().setFromPoints(points);
+  // ~10% increase in base opacity & contrast (from 0.18-0.45 up to 0.22-0.52)
+  const lineMat = new THREE.LineBasicMaterial({
+    color: i % 2 === 0 ? 0x38bdf8 : 0x0284c7,
+    transparent: true,
+    opacity: 0.22 + (1.0 - Math.abs(i - contourCount / 2) / (contourCount / 2)) * 0.30,
+    linewidth: 1
+  });
+  
+  const line = new THREE.Line(lineGeom, lineMat);
+  contourLines.push({ line, basePoints: points, geom: lineGeom, index: i });
+  contourGroup.add(line);
+}
+
+// --- 2. SPARSE OBSERVATION POINTS ---
+const pointCoords = [
+  [-3.8, 0.4, 0.5], [-1.2, 0.9, -1.0], [1.5, 0.2, 1.2], [3.2, 1.1, -0.6],
+  [4.5, -0.3, 0.2], [-2.5, -0.5, 1.8], [0.8, -0.8, -1.5], [2.8, -0.2, 2.0],
+  [-4.2, -0.2, -1.2], [3.9, 0.6, 1.5], [-0.4, 1.4, 0.2], [2.0, 1.3, -1.8],
+  [-2.0, 0.2, -2.2], [0.2, -0.4, 1.0], [4.1, -0.9, -0.5]
+];
+
+const obsGeom = new THREE.BufferGeometry();
+const obsPos = new Float32Array(pointCoords.length * 3);
+pointCoords.forEach((pt, i) => {
+  obsPos[i * 3] = pt[0];
+  obsPos[i * 3 + 1] = pt[1];
+  obsPos[i * 3 + 2] = pt[2];
+});
+obsGeom.setAttribute('position', new THREE.BufferAttribute(obsPos, 3));
+
+const obsMat = new THREE.PointsMaterial({
+  color: 0x7dd3fc,
+  size: 0.06,
+  transparent: true,
+  opacity: 0.92,
+  blending: THREE.AdditiveBlending
+});
+const obsPoints = new THREE.Points(obsGeom, obsMat);
+contourGroup.add(obsPoints);
+
+// Fine Precision Coordinate Reticles for Key Observation Points
+const reticleGroup = new THREE.Group();
+contourGroup.add(reticleGroup);
+
+pointCoords.slice(0, 6).forEach((pt) => {
+  const reticleGeom = new THREE.BufferGeometry();
+  const d = 0.14;
+  const verts = [
+    pt[0] - d, pt[1], pt[2],  pt[0] + d, pt[1], pt[2],
+    pt[0], pt[1] - d, pt[2],  pt[0], pt[1] + d, pt[2]
+  ];
+  reticleGeom.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  const reticleMat = new THREE.LineBasicMaterial({
+    color: 0x0ea5e9,
+    transparent: true,
+    opacity: 0.62
+  });
+  reticleGroup.add(new THREE.LineSegments(reticleGeom, reticleMat));
+});
+
+// --- 3. SUBTLE PERSPECTIVE SIGHTLINES ---
+const rayGeom = new THREE.BufferGeometry();
+const rayCoords = [
+  -4.5, -0.8, -2,  3.5, 1.2, 1.5,
+  -2.0, 1.4, 2,    4.8, -0.4, -1,
+  1.0, -1.2, -1,   2.5, 1.8, 0.5
+];
+rayGeom.setAttribute('position', new THREE.Float32BufferAttribute(rayCoords, 3));
+const rayMat = new THREE.LineBasicMaterial({
+  color: 0x0ea5e9,
+  transparent: true,
+  opacity: 0.28
+});
+const sightlines = new THREE.LineSegments(rayGeom, rayMat);
+contourGroup.add(sightlines);
+
+// --- 4. CALIBRATED MOUSE & SCROLL PARALLAX ---
+let mouseX = 0, mouseY = 0;
+let targetMouseX = 0, targetMouseY = 0;
+let scrollY = 0;
+let targetScrollY = 0;
+
+window.addEventListener('mousemove', (e) => {
+  targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+  targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+});
+
+window.addEventListener('scroll', () => {
+  targetScrollY = window.pageYOffset || document.documentElement.scrollTop;
+}, { passive: true });
+
+window.addEventListener('resize', () => {
+  width = containerEl.clientWidth || window.innerWidth;
+  height = containerEl.clientHeight || window.innerHeight;
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+  renderer.setSize(width, height);
+});
+
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  mouseX += (targetMouseX - mouseX) * 0.035;
+  mouseY += (targetMouseY - mouseY) * 0.035;
+  scrollY += (targetScrollY - scrollY) * 0.06;
+
+  const scrollOffset = Math.min(1.2, scrollY / 700);
+  camera.position.y = 1.6 + mouseY * 0.2 - scrollOffset * 1.4;
+  camera.position.x = mouseX * 0.28;
+  camera.position.z = 9.0 + scrollOffset * 2.2;
+  camera.lookAt(1.2, -0.2 - scrollOffset * 0.7, 0);
+
+  contourLines.forEach((item) => {
+    const pos = item.geom.attributes.position;
+    const count = pos.count;
+    const base = item.basePoints;
+    for (let j = 0; j < count; j++) {
+      const orig = base[j];
+      const dynY = orig.y + Math.sin(orig.x * 0.4 + t * 0.25 + item.index * 0.2) * 0.08
+                          + Math.cos(orig.z * 0.5 + t * 0.18) * 0.05;
+      pos.setXYZ(j, orig.x, dynY, orig.z);
+    }
+    pos.needsUpdate = true;
+  });
+
+  contourGroup.rotation.y = t * 0.02 + mouseX * 0.12;
+  contourGroup.rotation.x = Math.sin(t * 0.018) * 0.03 - mouseY * 0.08;
+
+  renderer.render(scene, camera);
+}
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_25 -->
+<!-- Subtle Research Field Coordinate Markings -->
+<div class="absolute inset-0 pointer-events-none max-w-7xl mx-auto px-6 sm:px-10">
+<div class="h-full w-full border-x border-slate-800/40 relative">
+<span class="absolute top-8 left-4 font-mono-archive text-[10px] tracking-widest text-slate-600 uppercase">COORD // 26.4499° N, 80.3319° E</span>
+<span class="absolute bottom-8 right-4 font-mono-archive text-[10px] tracking-widest text-slate-600 uppercase">DATUM // OBSERVE → INVESTIGATE → UNDERSTAND</span>
+</div>
+</div>
+<!-- Editorial Title & Scientific Persona -->
+<div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 py-24 sm:py-32">
+<div class="max-w-3xl">
+<!-- Category Overline with Coordinate Accent -->
+<div class="font-mono-archive text-[11px] uppercase tracking-[0.25em] text-telemetry-cyan mb-8 flex items-center gap-3">
+<span class="w-6 h-[1px] bg-telemetry-cyan"></span>
+<span>Academic Faculty Portfolio · Research Field</span>
+</div>
+<!-- Monumental Serif Identity -->
+<h1 class="font-editorial-serif text-5xl sm:text-7xl lg:text-8xl text-white font-light tracking-tight leading-[1.05] mb-8">
+          Gayatri Rajpoot
+        </h1>
+<!-- Authoritative Appointment Details -->
+<div class="space-y-2 border-l border-telemetry-cerulean/60 pl-6 mb-12 bg-obsidian-surface/40 backdrop-blur-sm py-2">
+<p class="font-editorial-serif text-2xl sm:text-3xl text-slate-200 font-light italic">
+            Assistant Professor
+          </p>
+<p class="font-editorial-sans text-base sm:text-lg text-slate-300 font-light leading-relaxed">
+            Department of Information Technology<br/>
+            University Institute of Engineering and Technology (UIET)<br/>
+            Chhatrapati Shahu Ji Maharaj University, Kanpur
+          </p>
+<p class="font-mono-archive text-[12px] text-sky-400 tracking-wider pt-2">
+            Serving the University since 11 August 2015
+          </p>
+</div>
+<!-- Research Pillars -->
+<div class="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs sm:text-sm font-editorial-sans text-slate-400 mb-14">
+<span class="text-white font-medium uppercase font-mono-archive text-[11px] tracking-wider">Research Areas</span>
+<span class="text-slate-600">/</span>
+<span class="text-slate-300">Artificial Intelligence &amp; Machine Learning</span>
+<span class="text-slate-600">·</span>
+<span class="text-slate-300">Computer Vision</span>
+<span class="text-slate-600">·</span>
+<span class="text-slate-300">Sustainable Technology</span>
+</div>
+<!-- Clean Editorial Action -->
+<div>
+<a class="inline-flex items-center gap-3 text-white hover:text-telemetry-cyan font-mono-archive text-xs uppercase tracking-[0.2em] group transition-colors px-4 py-3 border border-slate-800 hover:border-telemetry-cerulean/50 bg-obsidian-surface/60" href="#research">
+<span>Explore Research Chapters</span>
+<span class="text-telemetry-cyan group-hover:translate-y-1 transition-transform">↓</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= EDITORIAL PAPER ARCHITECTURE (WARM PAPER #FCFBF9) ================= -->
+<div class="bg-paper-base text-charcoal-ink transition-colors">
+<!-- ================= RESEARCH SECTION WITH STICKY 2-COLUMN INDEX ================= -->
+<section class="border-b border-paper-border relative" id="research">
+<!-- Section Foreword / Header -->
+<div class="max-w-7xl mx-auto px-6 sm:px-10 pt-20 sm:pt-24 pb-12 border-b border-paper-border">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="font-editorial-sans text-xs uppercase tracking-[0.25em] text-telemetry-cerulean font-semibold block mb-3">
+              Research
+            </span>
+<h2 class="font-editorial-serif text-4xl sm:text-6xl font-light text-charcoal-ink tracking-tight">
+              Areas of Investigation
+            </h2>
+</div>
+<p class="font-editorial-sans text-sm sm:text-base text-charcoal-muted max-w-md font-light leading-relaxed">
+            Scholarly investigations advancing computational vision, renewable systems monitoring, and spatial perception architectures.
+          </p>
+</div>
+</div>
+<!-- Main Sticky Layout Container -->
+<div class="max-w-7xl mx-auto px-6 sm:px-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+<!-- Sticky Left Column: Continuous Research Continuum Index (lg:col-span-4) -->
+<aside class="lg:col-span-4 sticky top-24 pt-10 pb-8 z-20 border-b lg:border-b-0 lg:border-r border-paper-border bg-paper-base/95 backdrop-blur-sm lg:pr-8">
+<div class="space-y-6">
+<div class="flex items-center justify-between pb-3 border-b border-paper-border">
+<span class="font-mono-archive text-[11px] uppercase tracking-[0.2em] text-charcoal-muted font-medium">
+                  Index // Research Continuum
+                </span>
+<span class="font-mono-archive text-[10px] text-telemetry-cerulean font-semibold">03 DOMAINS</span>
+</div>
+<!-- Intellectual Continuum Vector -->
+<div class="font-mono-archive text-[10px] tracking-widest text-slate-500 uppercase flex items-center gap-1.5 py-1 px-2 border border-paper-border bg-paper-surface/50">
+<span class="text-telemetry-cerulean font-semibold">CONTINUUM:</span>
+<span>Surface</span>
+<span class="text-slate-400">→</span>
+<span>Environment</span>
+<span class="text-slate-400">→</span>
+<span>Space</span>
+</div>
+<nav class="space-y-4" id="research-nav">
+<!-- Index Item 01: Surface Observation -->
+<a class="index-nav-item active block border-l-2 border-telemetry-cerulean pl-4 py-2 text-left group" href="#chapter-01">
+<div class="font-mono-archive text-[11px] uppercase tracking-widest text-telemetry-cerulean mb-1 font-semibold">01 // SURFACE OBSERVATION</div>
+<div class="font-editorial-serif text-base sm:text-lg text-charcoal-ink font-normal leading-snug group-hover:text-telemetry-cerulean transition-colors">
+                    Sustainable Solar Fault Detection
+                  </div>
+</a>
+<!-- Index Item 02: Environmental Observation -->
+<a class="index-nav-item inactive block border-l-2 border-transparent pl-3 py-2 text-left group" href="#chapter-02">
+<div class="font-mono-archive text-[11px] uppercase tracking-widest text-slate-400 mb-1 font-medium">02 // ENVIRONMENTAL OBSERVATION</div>
+<div class="font-editorial-serif text-base sm:text-lg text-charcoal-ink font-normal leading-snug group-hover:text-telemetry-cerulean transition-colors">
+                    Forest Fire Detection
+                  </div>
+</a>
+<!-- Index Item 03: Spatial Observation -->
+<a class="index-nav-item inactive block border-l-2 border-transparent pl-3 py-2 text-left group" href="#chapter-03">
+<div class="font-mono-archive text-[11px] uppercase tracking-widest text-slate-400 mb-1 font-medium">03 // SPATIAL OBSERVATION</div>
+<div class="font-editorial-serif text-base sm:text-lg text-charcoal-ink font-normal leading-snug group-hover:text-telemetry-cerulean transition-colors">
+                    Surveillance System Management
+                  </div>
+</a>
+</nav>
+<!-- Scientific Coordinate Metadata Note -->
+<div class="pt-6 border-t border-paper-border hidden lg:block text-[11px] font-mono-archive text-slate-400 space-y-1">
+<div>METHODOLOGY: OBSERVE → INVESTIGATE → UNDERSTAND</div>
+<div class="text-slate-500">DISCIPLINE: COMPUTATIONAL VISION &amp; MACHINE LEARNING</div>
+</div>
+</div>
+</aside>
+<!-- Right Column: Scrollable Research Chapters (lg:col-span-8) -->
+<div class="lg:col-span-8 pt-8 lg:pt-10 pb-20 space-y-20 sm:space-y-24">
+<!-- CHAPTER 01: Sustainable Solar Fault Detection (Surface Observation) -->
+<article class="research-chapter scroll-mt-24 space-y-6" id="chapter-01">
+<div class="flex items-baseline justify-between border-b border-paper-border pb-3">
+<div class="flex items-baseline gap-4">
+<span class="font-editorial-serif text-5xl sm:text-6xl text-slate-300 font-light select-none">01</span>
+<span class="font-mono-archive text-xs uppercase tracking-[0.2em] text-telemetry-cerulean font-semibold">PhD Research · Surface Observation</span>
+</div>
+<span class="font-mono-archive text-[11px] text-slate-400 uppercase tracking-widest">CHAPTER 01.0</span>
+</div>
+<!-- Typographic Narrative (~35-40%) -->
+<div class="space-y-2.5">
+<h3 class="font-editorial-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal-ink font-normal leading-tight tracking-tight">
+                  Sustainable Solar Fault Detection
+                </h3>
+<div class="pt-1">
+<span class="inline-flex items-center gap-2 font-mono-archive text-[11px] tracking-wider uppercase text-charcoal-muted bg-paper-surface px-3 py-1 border border-paper-border">
+<span class="w-1.5 h-1.5 rounded-full bg-telemetry-cerulean/70"></span>
+<span>RESEARCH RECORD — DESCRIPTION PENDING VERIFICATION</span>
+</span>
+</div>
+</div>
+<!-- Visual Frame: Photovoltaic Inspection Grid Markers, Hairline Corner Datum Brackets & Axis Ticks in #0284c7/#38bdf8 -->
+<div class="relative coord-mark coord-tl coord-tr coord-bl coord-br pt-2">
+<figure class="relative overflow-hidden border border-paper-border bg-paper-surface">
+<div class="relative">
+<img alt="Photovoltaic silicon crystalline matrix with optical diagnostic inspection beam" class="w-full h-auto aspect-[16/10] object-cover filter contrast-[1.03]" src="https://lh3.googleusercontent.com/aida/AEtjO1WXC1Ke8reZxj9xtZqVxPULzyHYntvgBcuzlkwJAb21NKzMT_6Zr8MJVRQtgmvIZBI2OfRPvk9GDJdNH1Az7-q3JBG1UQD5sWmbojENcKShxAlkq5z-EEddyybye008TUzvHcFPfP_kRGKu8NBJjWE3bscyX46EtHvjkeywL2HI_j75UagqIsP2HdlWQ-IlH3gKimXqRFdNdZkRgzblm0ar60Lpz4bncXCIzdWdEpcPOY45wArcl3hQzDdo"/>
+<!-- Subtle Diagnostic Inspection Overlay (SVG: Precision Grid Markers & Corner Brackets, no fake data) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none stroke-[#0284c7]/40" fill="none" preserveaspectratio="none" viewbox="0 0 1000 625">
+<!-- Hairline Diagnostic Inspection Ticks -->
+<line stroke-width="1" x1="20" x2="45" y1="20" y2="20"></line>
+<line stroke-width="1" x1="20" x2="20" y1="20" y2="45"></line>
+<line stroke-width="1" x1="980" x2="955" y1="20" y2="20"></line>
+<line stroke-width="1" x1="980" x2="980" y1="20" y2="45"></line>
+<line stroke-width="1" x1="20" x2="45" y1="605" y2="605"></line>
+<line stroke-width="1" x1="20" x2="20" y1="605" y2="580"></line>
+<line stroke-width="1" x1="980" x2="955" y1="605" y2="605"></line>
+<line stroke-width="1" x1="980" x2="980" y1="605" y2="580"></line>
+<!-- Optical Axis Crosshair Alignment Marks -->
+<line stroke="#38bdf8" stroke-opacity="0.5" stroke-width="0.75" x1="500" x2="500" y1="295" y2="330"></line>
+<line stroke="#38bdf8" stroke-opacity="0.5" stroke-width="0.75" x1="482" x2="518" y1="312.5" y2="312.5"></line>
+<!-- Hairline Horizontal Datum Axis -->
+<line stroke-dasharray="2 3" stroke-width="0.5" x1="80" x2="160" y1="312.5" y2="312.5"></line>
+<line stroke-dasharray="2 3" stroke-width="0.5" x1="840" x2="920" y1="312.5" y2="312.5"></line>
+</svg>
+</div>
+<figcaption class="p-4 text-[11px] font-mono-archive text-charcoal-muted border-t border-paper-border bg-paper-base flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<span>Surface diagnostics // Monocrystalline silicon topology and fault inspection.</span>
+<span class="text-telemetry-cerulean font-medium shrink-0">REF - PV-01 · SURFACE</span>
+</figcaption>
+</figure>
+</div>
+</article>
+<!-- CHAPTER 02: Forest Fire Detection (Environmental Observation) -->
+<article class="research-chapter scroll-mt-24 space-y-6 border-t border-paper-border pt-14 sm:pt-16" id="chapter-02">
+<div class="flex items-baseline justify-between border-b border-paper-border pb-3">
+<div class="flex items-baseline gap-4">
+<span class="font-editorial-serif text-5xl sm:text-6xl text-slate-300 font-light select-none">02</span>
+<span class="font-mono-archive text-xs uppercase tracking-[0.2em] text-telemetry-cerulean font-semibold">Computer Vision · Environmental Observation</span>
+</div>
+<span class="font-mono-archive text-[11px] text-slate-400 uppercase tracking-widest">CHAPTER 02.0</span>
+</div>
+<!-- Visual Frame Dominant: Atmospheric contour curves, boundary reticle & range arc lines -->
+<div class="relative coord-mark coord-tl coord-tr coord-bl coord-br">
+<figure class="relative overflow-hidden border border-paper-border bg-paper-surface">
+<div class="relative">
+<img alt="Atmospheric high-altitude aerial view of forest canopy with nascent smoke plume" class="w-full h-auto aspect-[16/10] object-cover filter contrast-[1.02]" src="https://lh3.googleusercontent.com/aida/AEtjO1WUfzS-PoV5fifwXphTqrXI0bS5Vmy1wqaou5ZZaEO9x3sviqZIXyr5sAfyPnTwB-ySftu-XsN2YxjoyUeG2UO2McW_xiInm8CQg60I4-pRKoaGFYNOXZsMXArXRGzjbRDpUiR8vkxucU41-JuFsd1FHDQ0Nc2ryxezt2HewpXWjGYc_7IsQqIBHZZ5hiyuOuqFAyGbIcCPzdwk07-RAGzDrvbwOiDK-yXgkfro0B7iWIqFeBW40VGMJO9y"/>
+<!-- Subtle Environmental Reticle & Atmospheric Range Overlay (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none stroke-[#0284c7]/35" fill="none" preserveaspectratio="none" viewbox="0 0 1000 625">
+<!-- Environmental Horizon Reference Arc -->
+<path d="M 120 180 Q 500 165 880 180" stroke-dasharray="4 6" stroke-opacity="0.4" stroke-width="0.75"></path>
+<!-- Concentric Canopy Observation Arc Boundary -->
+<path d="M 280 480 A 380 380 0 0 1 720 480" stroke-dasharray="3 4" stroke-opacity="0.35" stroke-width="0.75"></path>
+<!-- Optical Center Coordinate Calibrator -->
+<circle cx="500" cy="312.5" r="18" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="0.75"></circle>
+<circle cx="500" cy="312.5" fill="#38bdf8" fill-opacity="0.4" r="3"></circle>
+<!-- Quadrant Hairline Boundary Indicators -->
+<line stroke-width="0.75" x1="500" x2="500" y1="270" y2="286"></line>
+<line stroke-width="0.75" x1="500" x2="500" y1="339" y2="355"></line>
+<line stroke-width="0.75" x1="458" x2="474" y1="312.5" y2="312.5"></line>
+<line stroke-width="0.75" x1="526" x2="542" y1="312.5" y2="312.5"></line>
+</svg>
+</div>
+<figcaption class="p-4 text-[11px] font-mono-archive text-charcoal-muted border-t border-paper-border bg-paper-base flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<span>Perimeter appraisal // Visual anomaly detection and aerial canopy monitoring.</span>
+<span class="text-telemetry-cerulean font-medium shrink-0">REF - EN-02 · ENVIRONMENT</span>
+</figcaption>
+</figure>
+</div>
+<!-- Supporting Editorial Typography -->
+<div class="space-y-2.5 pt-1">
+<h3 class="font-editorial-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal-ink font-normal leading-tight tracking-tight">
+                  Forest Fire Detection
+                </h3>
+<div>
+<span class="inline-flex items-center gap-2 font-mono-archive text-[11px] tracking-wider uppercase text-charcoal-muted bg-paper-surface px-3 py-1 border border-paper-border">
+<span class="w-1.5 h-1.5 rounded-full bg-telemetry-cerulean/70"></span>
+<span>RESEARCH RECORD — DESCRIPTION PENDING VERIFICATION</span>
+</span>
+</div>
+</div>
+</article>
+<!-- CHAPTER 03: Surveillance System Management (Spatial Observation) -->
+<article class="research-chapter scroll-mt-24 space-y-6 border-t border-paper-border pt-14 sm:pt-16" id="chapter-03">
+<div class="flex items-baseline justify-between border-b border-paper-border pb-3">
+<div class="flex items-baseline gap-4">
+<span class="font-editorial-serif text-5xl sm:text-6xl text-slate-300 font-light select-none">03</span>
+<span class="font-mono-archive text-xs uppercase tracking-[0.2em] text-telemetry-cerulean font-semibold">Computer Vision / Systems · Spatial Observation</span>
+</div>
+<span class="font-mono-archive text-[11px] text-slate-400 uppercase tracking-widest">CHAPTER 03.0</span>
+</div>
+<div class="space-y-2.5">
+<h3 class="font-editorial-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal-ink font-normal leading-tight tracking-tight">
+                  Surveillance System Management
+                </h3>
+<div>
+<span class="inline-flex items-center gap-2 font-mono-archive text-[11px] tracking-wider uppercase text-charcoal-muted bg-paper-surface px-3 py-1 border border-paper-border">
+<span class="w-1.5 h-1.5 rounded-full bg-telemetry-cerulean/70"></span>
+<span>RESEARCH RECORD — DESCRIPTION PENDING VERIFICATION</span>
+</span>
+</div>
+</div>
+<!-- Panoramic Visual Spread: Spatial perspective horizon line & FOV vector guidelines -->
+<div class="relative coord-mark coord-tl coord-tr coord-bl coord-br pt-2">
+<figure class="relative overflow-hidden border border-paper-border bg-paper-surface">
+<div class="relative">
+<img alt="Computational spatial perception study with multi-angle perspective and geometric sightlines" class="w-full h-auto aspect-[16/9] object-cover filter contrast-[1.03]" src="https://lh3.googleusercontent.com/aida/AEtjO1WQODLe7X8rJgJzfGW4JmBgqd3uh0urqssftCQe5PAV644JskuKu3dpMFReltxbvtOAiPLXdpwdkDaH2wChDMMOASW-llsKYS7OJPki6SpTyljb1RdnhfdrK34JmAEYxsubcYbzXv9UYxa58YXvFvk0Uvw7uB7p9wKQjtMC4YBWZDMy23IfD0kfJUYhOvS5qrxgYlWJ9jGQ3H1KXhWrjLOaN1oFWKmQhtJLJcFKiZ1aTeIMU35DGZ2i04Ss"/>
+<!-- Subtle Spatial Perspective Horizon & Field-of-View Vector Rays (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none stroke-[#0284c7]/35" fill="none" preserveaspectratio="none" viewbox="0 0 1000 562">
+<!-- Perspective Horizon Datum Line -->
+<line stroke-dasharray="4 8" stroke-opacity="0.3" stroke-width="0.5" x1="30" x2="970" y1="281" y2="281"></line>
+<!-- Convergence Vanishing Guidelines -->
+<line stroke-opacity="0.25" stroke-width="0.5" x1="500" x2="220" y1="281" y2="540"></line>
+<line stroke-opacity="0.25" stroke-width="0.5" x1="500" x2="780" y1="281" y2="540"></line>
+<!-- Field of View Sightline Axis Marks -->
+<line stroke="#38bdf8" stroke-opacity="0.45" stroke-width="0.75" x1="500" x2="500" y1="265" y2="297"></line>
+<line stroke="#38bdf8" stroke-opacity="0.45" stroke-width="0.75" x1="484" x2="516" y1="281" y2="281"></line>
+<rect height="50" stroke="#0ea5e9" stroke-opacity="0.25" stroke-width="0.5" width="50" x="475" y="256"></rect>
+</svg>
+</div>
+<figcaption class="p-4 sm:px-6 text-[11px] font-mono-archive text-charcoal-muted border-t border-paper-border bg-paper-base flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<span>Spatial coordination // Multi-angle perspective synthesis in structured institutional architecture.</span>
+<span class="text-telemetry-cerulean font-medium shrink-0">REF - SP-03 · SPACE</span>
+</figcaption>
+</figure>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= ACADEMIC JOURNEY & PEDAGOGICAL RECORD ================= -->
+<section class="py-24 sm:py-32 border-b border-paper-border relative" id="timeline">
+<div class="max-w-7xl mx-auto px-6 sm:px-10">
+<div class="max-w-3xl mb-16">
+<span class="font-mono-archive text-xs uppercase tracking-[0.2em] text-telemetry-cerulean block mb-3 font-semibold">
+            Institutional Record
+          </span>
+<h2 class="font-editorial-serif text-3xl sm:text-5xl font-normal text-charcoal-ink">
+            Appointment &amp; Academic Pedagogy
+          </h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Left: Academic Appointment Journey with Hairline Datum Rule -->
+<div class="lg:col-span-6 space-y-10">
+<h3 class="font-mono-archive text-xs uppercase tracking-widest text-charcoal-muted border-b border-paper-border pb-3 flex items-center justify-between">
+<span>Faculty Appointment Record</span>
+<span class="text-telemetry-cerulean">UIET // CSJMU</span>
+</h3>
+<div class="relative border-l border-telemetry-cerulean/50 pl-8 ml-2 space-y-10">
+<div class="relative">
+<!-- Precision Coordinate Crosshair Marker Matching Hero Research Field -->
+<span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-telemetry-cerulean ring-4 ring-paper-base"></span>
+<div class="font-mono-archive text-xs text-telemetry-cerulean mb-2 font-semibold tracking-wider">
+                  11 AUGUST 2015 — PRESENT
+                </div>
+<h4 class="font-editorial-serif text-2xl sm:text-3xl text-charcoal-ink font-medium mb-2">
+                  Assistant Professor
+                </h4>
+<p class="font-editorial-sans text-sm sm:text-base text-charcoal-muted leading-relaxed mb-1 font-normal">
+                  Department of Information Technology
+                </p>
+<p class="font-editorial-sans text-sm sm:text-base text-charcoal-muted leading-relaxed">
+                  University Institute of Engineering and Technology (UIET)<br/>
+                  Chhatrapati Shahu Ji Maharaj University, Kanpur, Uttar Pradesh
+                </p>
+</div>
+</div>
+<div class="p-6 border border-paper-border bg-paper-surface/60 text-xs font-mono-archive text-charcoal-muted leading-relaxed">
+              Continuous tenure of dedicated instructional responsibility, academic research guidance, and undergraduate departmental governance at UIET CSJMU Kanpur.
+            </div>
+</div>
+<!-- Right: Verified Curriculum Instruction -->
+<div class="lg:col-span-6 space-y-10">
+<h3 class="font-mono-archive text-xs uppercase tracking-widest text-charcoal-muted border-b border-paper-border pb-3 flex items-center justify-between">
+<span>Verified Curriculum Instruction</span>
+<span class="text-slate-400">B.Tech IT</span>
+</h3>
+<p class="font-editorial-sans text-sm text-charcoal-muted font-light leading-relaxed">
+              Undergraduate core subjects and laboratory pedagogical sequences instructed within the Information Technology syllabus:
+            </p>
+<!-- Verified list in clean typography -->
+<ul class="divide-y divide-paper-border border-y border-paper-border font-editorial-serif text-xl sm:text-2xl text-charcoal-ink">
+<li class="py-4.5 flex items-center justify-between hover:bg-paper-surface/50 px-2 transition-colors">
+<span>Distributed Systems</span>
+<span class="font-mono-archive text-xs text-telemetry-cerulean uppercase tracking-wider">Curriculum</span>
+</li>
+<li class="py-4.5 flex items-center justify-between hover:bg-paper-surface/50 px-2 transition-colors">
+<span>Software Testing</span>
+<span class="font-mono-archive text-xs text-telemetry-cerulean uppercase tracking-wider">Curriculum</span>
+</li>
+<li class="py-4.5 flex items-center justify-between hover:bg-paper-surface/50 px-2 transition-colors">
+<span>Data Structures</span>
+<span class="font-mono-archive text-xs text-telemetry-cerulean uppercase tracking-wider">Curriculum</span>
+</li>
+<li class="py-4.5 flex items-center justify-between hover:bg-paper-surface/50 px-2 transition-colors">
+<span>Programming in C</span>
+<span class="font-mono-archive text-xs text-telemetry-cerulean uppercase tracking-wider">Curriculum</span>
+</li>
+<li class="py-4.5 flex items-center justify-between hover:bg-paper-surface/50 px-2 transition-colors">
+<span>Cyber Security</span>
+<span class="font-mono-archive text-xs text-telemetry-cerulean uppercase tracking-wider">Curriculum</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= SCHOLARLY ARCHIVE & PUBLICATIONS ================= -->
+<section class="py-24 sm:py-32 border-b border-paper-border" id="publications">
+<div class="max-w-7xl mx-auto px-6 sm:px-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between border-b border-paper-border pb-8 mb-16 gap-6">
+<div>
+<span class="font-mono-archive text-xs uppercase tracking-[0.2em] text-telemetry-cerulean block mb-3 font-semibold">
+              Scholarly Archive
+            </span>
+<h2 class="font-editorial-serif text-3xl sm:text-5xl font-normal text-charcoal-ink">
+              Scholarly Archive &amp; Publications
+            </h2>
+</div>
+<div class="font-mono-archive text-xs text-charcoal-muted uppercase tracking-wider">
+            Indexing: Refereed Proceedings &amp; Journals
+          </div>
+</div>
+<!-- Dignified Archival Repository Placeholder -->
+<div class="relative border border-paper-border bg-paper-surface/40 p-12 sm:p-20 text-center space-y-6 coord-mark coord-tl coord-tr coord-bl coord-br">
+<div class="inline-flex items-center gap-2 font-mono-archive text-xs uppercase tracking-widest text-telemetry-cerulean bg-sky-50 px-3 py-1 border border-sky-100">
+<span class="w-1.5 h-1.5 rounded-full bg-telemetry-cerulean animate-pulse"></span>
+<span>Archival Integration Status</span>
+</div>
+<p class="font-editorial-serif text-2xl sm:text-3xl text-charcoal-ink font-light italic max-w-2xl mx-auto leading-snug">
+            [Scholarly archive and indexed publications under integration. Complete metadata, DOI records, citation tracking, and full-text manuscripts are currently being verified against university academic registers.]
+          </p>
+<p class="font-editorial-sans text-xs sm:text-sm text-charcoal-muted max-w-lg mx-auto font-light leading-relaxed">
+            UIET, Chhatrapati Shahu Ji Maharaj University, Kanpur.
+          </p>
+</div>
+</div>
+</section>
+</div>
+<!-- ================= INSTITUTIONAL CORRESPONDENCE (OBSIDIAN DARK ANCHOR) ================= -->
+<section class="bg-[#0a0e13] border-t border-grid-dark py-24 sm:py-36 relative overflow-hidden" id="contact">
+<!-- Subtle Background Datum Lines -->
+<div class="absolute inset-0 pointer-events-none opacity-20">
+<div class="max-w-7xl mx-auto h-full border-x border-slate-700 flex justify-between">
+<div class="w-1/3 border-r border-slate-800"></div>
+<div class="w-1/3 border-r border-slate-800"></div>
+</div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
+<div class="max-w-3xl mx-auto text-center space-y-8">
+<div class="inline-flex items-center gap-3 font-mono-archive text-xs uppercase tracking-[0.25em] text-telemetry-cyan">
+<span class="w-2 h-2 rounded-full bg-telemetry-cyan"></span>
+<span>Academic Correspondence</span>
+</div>
+<h2 class="font-editorial-serif text-4xl sm:text-6xl font-light text-white leading-tight">
+          Institutional Contact
+        </h2>
+<p class="font-editorial-sans text-slate-400 text-sm sm:text-base font-light leading-relaxed max-w-xl mx-auto">
+          For academic inquiries, thesis guidance, curricular deliberations, or university administrative affairs, please connect through institutional correspondence.
+        </p>
+<!-- Prominent Single Institutional Contact -->
+<div class="pt-8 border-t border-grid-dark/80">
+<a class="inline-block font-mono-archive text-xl sm:text-3xl text-telemetry-cyan hover:text-white transition-colors duration-200 tracking-tight" href="mailto:gayatrirajpoot@csjmu.ac.in">
+            gayatrirajpoot@csjmu.ac.in
+          </a>
+<!-- Official Physical Address & UIET Departmental Coordinates -->
+<div class="pt-8 text-xs font-mono-archive text-slate-400 max-w-md mx-auto leading-relaxed border-t border-grid-dark/50 mt-8">
+            Department of Information Technology, UIET<br/>
+            CSJM University Campus, Kalyanpur, Kanpur, Uttar Pradesh 208024
+          </div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ================= DIGNIFIED FOOTER ================= -->
+<footer class="bg-obsidian-surface border-t border-grid-dark/80 text-slate-400 py-12 font-mono-archive text-xs">
+<div class="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="space-y-1">
+<div class="text-white font-editorial-serif text-base tracking-normal">Gayatri Rajpoot</div>
+<div class="text-[11px] text-slate-500">
+        Assistant Professor · Department of Information Technology · UIET CSJMU Kanpur
+      </div>
+</div>
+<div class="flex flex-wrap gap-8 text-[11px] uppercase tracking-wider text-slate-400">
+<a class="hover:text-white transition-colors" href="#hero">Top</a>
+<a class="hover:text-white transition-colors" href="#research">Research</a>
+<a class="hover:text-white transition-colors" href="#timeline">Appointment</a>
+<a class="hover:text-white transition-colors" href="#publications">Publications</a>
+<a class="text-telemetry-cyan hover:underline" href="mailto:gayatrirajpoot@csjmu.ac.in">gayatrirajpoot@csjmu.ac.in</a>
+</div>
+</div>
+</footer>
+<!-- ================= VANILLA JS: STICKY RESEARCH ACTIVE HIGHLIGHTING ================= -->
+<script>
+  (function() {
+    const chapters = document.querySelectorAll('.research-chapter');
+    const navLinks = document.querySelectorAll('#research-nav .index-nav-item');
+
+    if (!chapters.length || !navLinks.length) return;
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -50% 0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach((link) => {
+            const href = link.getAttribute('href');
+            if (href === '#' + id) {
+              link.classList.remove('inactive');
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+              link.classList.add('inactive');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    chapters.forEach((ch) => observer.observe(ch));
+  })();
+</script>
+</body></html>
