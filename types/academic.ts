@@ -1,5 +1,6 @@
 export type RecordStatusType =
   | 'verified'
+  | 'domain-context'
   | 'exploration'
   | 'pending'
   | 'institutional';
@@ -15,6 +16,7 @@ export interface FacultyMember {
   officialEmail: string;
   officialProfileUrl: string;
   serviceRecordNote: string;
+  serviceRecordDate: string;
   researchInterests: string[];
 }
 
@@ -23,18 +25,24 @@ export interface ResearchInterestDetail {
   number: string;
   title: string;
   category: string;
-  description: string;
-  topics: string[];
+  domainContext: string;
+  conceptualVocabulary: string[];
+  adjacentRelationships: string;
+  observatoryDomainId: string;
   status: string;
+  disclaimer: string;
 }
 
 export interface MatrixRow {
+  id: string;
   domain: string;
-  method: string;
-  observation: string;
-  application: string;
+  classification: string;
+  domainContext: string;
+  portfolioExploration: string;
   statusTag: string;
-  statusType: 'verified' | 'exploration';
+  statusType: 'verified' | 'exploration' | 'context';
+  observatoryDomainId: string;
+  extendedDetails: string;
 }
 
 export interface ResearchExploration {
@@ -42,6 +50,7 @@ export interface ResearchExploration {
   chapterNumber: string;
   themeLabel: string;
   title: string;
+  plateNumber: string;
   statusNotice: string;
   researchQuestion: string;
   whyItMatters: string;
@@ -53,6 +62,7 @@ export interface ResearchExploration {
   imageAlt: string;
   imageCaption: string;
   imageDesc: string;
+  sourceStatus: string;
 }
 
 export interface Course {
@@ -73,7 +83,9 @@ export interface MethodologyStage {
 }
 
 export interface ArchiveCategory {
+  categoryKey: string;
   categoryNumber: string;
   title: string;
   status: string;
+  description: string;
 }

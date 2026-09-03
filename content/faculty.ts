@@ -1,11 +1,12 @@
 import { FacultyMember } from '@/types/academic';
 
 /**
- * SOURCE OF TRUTH:
+ * PRIMARY SOURCE OF TRUTH:
  * https://csjmu.ac.in/all-faculty/gayatri-rajpoot/
+ * Faculty ID: 15971
  * 
  * Contains exclusively verified university records.
- * Unverified claims (PhD, 10+ years tenure, fake citations) are strictly excluded.
+ * Unverified claims (PhD, 10+ years tenure, fake citations, fabricated projects) are strictly excluded.
  */
 export const facultyData: FacultyMember = {
   name: 'Gayatri Rajpoot',
@@ -17,7 +18,8 @@ export const facultyData: FacultyMember = {
   campusLocation: 'Kalyanpur, Kanpur, Uttar Pradesh, India · PIN 208024',
   officialEmail: 'gayatrirajpoot@csjmu.ac.in',
   officialProfileUrl: 'https://csjmu.ac.in/all-faculty/gayatri-rajpoot/',
-  serviceRecordNote: '11 August 2015 — Date requires institutional verification',
+  serviceRecordNote: 'SOURCE STATUS: RECORD REQUIRES PRIMARY VERIFICATION',
+  serviceRecordDate: '11 August 2015',
   researchInterests: [
     'Deep Learning',
     'Machine Learning',

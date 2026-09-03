@@ -2,27 +2,54 @@ import { ArchiveCategory } from '@/types/academic';
 
 export const archiveCategories: ArchiveCategory[] = [
   {
-    categoryNumber: 'CATEGORY 01',
-    title: 'Deep Learning & Neural Architectures',
-    status: 'RECORD PENDING VERIFICATION',
+    categoryKey: 'publications',
+    categoryNumber: 'CAT 01',
+    title: 'Scholarly Journal Publications',
+    status: 'NO PRIMARY RECORDS INTEGRATED',
+    description:
+      'Refereed journal contributions and peer-reviewed articles. In adherence to source policy, records will be cataloged upon institutional or DOI register verification.',
   },
   {
-    categoryNumber: 'CATEGORY 02',
-    title: 'Machine Learning & Applied Computer Vision',
-    status: 'RECORD PENDING VERIFICATION',
+    categoryKey: 'conferences',
+    categoryNumber: 'CAT 02',
+    title: 'Refereed Conference Proceedings',
+    status: 'NO PRIMARY RECORDS INTEGRATED',
+    description:
+      'Proceedings papers, symposium contributions, and academic workshop technical presentations pending formal bibliographic verification.',
   },
   {
-    categoryNumber: 'CATEGORY 03',
-    title: 'Data Structures, Algorithms & Computational Systems',
-    status: 'RECORD PENDING VERIFICATION',
+    categoryKey: 'outputs',
+    categoryNumber: 'CAT 03',
+    title: 'Research & Technical Outputs',
+    status: 'NOT YET INTEGRATED',
+    description:
+      'Technical reports, analytical monographs, and computational implementations subject to institutional verification.',
+  },
+  {
+    categoryKey: 'academic-material',
+    categoryNumber: 'CAT 04',
+    title: 'Academic & Instructional Material',
+    status: 'PENDING INSTITUTIONAL RECORD',
+    description:
+      'Course instructional dossiers, lab instruction manuals, and syllabus documentation maintained within UIET departmental registers.',
+  },
+  {
+    categoryKey: 'institutional-records',
+    categoryNumber: 'CAT 05',
+    title: 'Institutional Service Records',
+    status: 'VERIFIED REGISTRY ACTIVE',
+    description:
+      'Faculty designation, department appointment, official email, and documented research interests authenticated on the official CSJMU portal.',
   },
 ];
 
 export const archiveStatusNotice = {
-  header: 'Archival Status // Institutional Verification Pending',
-  schemaNote: 'ARCHIVE SCHEMA: METADATA · VENUE · YEAR · DOI · FULL TEXT',
+  header: 'Scholarly Archive & Documentation Ledger',
+  schemaNote: 'ARCHIVE SCHEMA // METADATA · VENUE · YEAR · DOI · FULL TEXT',
   leadQuote:
-    '"Archival publication records, refereed conference proceedings, and journal contributions are currently pending institutional verification against university library registers."',
-  complianceStatement:
-    'In strict compliance with academic verification standards, no publication titles, co-authors, DOI links, or citation metrics are published on this website until confirmed through authoritative institutional sources.',
+    '"No primary publication records have been integrated into this public repository to date."',
+  explanation:
+    'Publication metadata and conference proceedings will be indexed once authenticated through primary university library records, Scopus, or official DOI registries.',
+  sourcePolicy:
+    'SOURCE POLICY: In strict adherence to academic integrity protocols, only primary or authoritative bibliographic records with verifiable institutional provenance are accepted into this archive.',
 };
