@@ -45,11 +45,11 @@ export const ResearchChapters: React.FC = () => {
   const openInspectionModal = (exp: (typeof explorationsList)[0]) => {
     setModalState({
       isOpen: true,
-      title: exp.title,
-      reference: exp.imageRef,
+      title: `${exp.plateNumber}: ${exp.title}`,
+      reference: exp.plateNumber,
       imageSrc: exp.imageSrc,
       imageAlt: exp.imageAlt,
-      description: exp.imageDesc,
+      description: `${exp.imageDesc} — ${exp.sourceStatus}.`,
     });
   };
 
@@ -67,20 +67,21 @@ export const ResearchChapters: React.FC = () => {
             </h2>
           </div>
           <p className="font-editorial-sans text-sm sm:text-base text-charcoal-muted max-w-md font-light leading-relaxed">
-            Structured academic case studies and conceptual problem formulations illustrating the
-            intersection of machine learning, visual perception, and physical systems.
+            These are conceptual research themes developed for the presentation of the portfolio and
+            should not be interpreted as verified publications, funded projects, datasets, or
+            institutional research outputs.
           </p>
         </div>
 
-        {/* Disciplinary Transparency Notice */}
+        {/* Transparency Notice */}
         <div className="mt-8 p-4 bg-paper-surface border border-paper-border font-mono-archive text-xs text-charcoal-muted flex items-start gap-3">
-          <span className="text-amber-600 font-bold">ℹ</span>
+          <span className="text-amber-700 font-bold">ℹ</span>
           <p>
-            <span className="font-semibold text-charcoal-ink">DISCIPLINARY TRANSPARENCY NOTICE:</span>{' '}
-            The following three investigation chapters present conceptual problem formulations and
-            visual observation plates compiled for portfolio study. They are not presented as
-            completed or independently peer-reviewed faculty papers unless verified by primary
-            university records.
+            <span className="font-semibold text-charcoal-ink uppercase">PORTFOLIO INTEGRITY NOTICE:</span>{' '}
+            The three investigation themes below present problem formulations and observation plates
+            compiled for portfolio study. They illustrate theoretical intersections of computational
+            vision and physical domains without asserting completed university grants or peer-reviewed
+            publications.
           </p>
         </div>
       </div>
@@ -88,7 +89,7 @@ export const ResearchChapters: React.FC = () => {
       {/* Main Sticky Layout Container */}
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Sticky Left Column: Continuous Research Continuum Index */}
+          {/* Sticky Left Column: Continuous Exploration Index */}
           <aside
             className="lg:col-span-4 sticky top-24 pt-10 pb-8 z-20 border-b lg:border-b-0 lg:border-r border-paper-border bg-paper-base/95 backdrop-blur-sm lg:pr-8"
             aria-label="Research Explorations Index"
@@ -99,7 +100,7 @@ export const ResearchChapters: React.FC = () => {
                   Index // Conceptual Themes
                 </span>
                 <span className="font-mono-archive text-[10px] text-telemetry-cerulean font-semibold">
-                  03 THEMES
+                  03 PLATES
                 </span>
               </div>
 
@@ -130,7 +131,7 @@ export const ResearchChapters: React.FC = () => {
                           isActive ? 'text-telemetry-cerulean' : 'text-slate-400'
                         }`}
                       >
-                        {exp.chapterNumber} // {exp.themeLabel}
+                        {exp.plateNumber} // {exp.themeLabel}
                       </div>
                       <div className="font-editorial-serif text-base sm:text-lg text-charcoal-ink font-normal leading-snug group-hover:text-telemetry-cerulean transition-colors">
                         {exp.title}
@@ -141,14 +142,14 @@ export const ResearchChapters: React.FC = () => {
               </nav>
 
               <div className="pt-6 border-t border-paper-border hidden lg:block text-[11px] font-mono-archive text-slate-400 space-y-1.5">
-                <div>FRAMEWORK: OBSERVE → ANALYZE → EVALUATE</div>
-                <div className="text-slate-500">CLASSIFICATION: PORTFOLIO CONCEPTUAL STUDIES</div>
-                <div className="text-slate-500">STATUS: RECORD PENDING VERIFICATION</div>
+                <div>FRAMEWORK: PROBLEM → DOMAIN → METHODOLOGY</div>
+                <div className="text-slate-500">CLASSIFICATION: PORTFOLIO EXPLORATION</div>
+                <div className="text-slate-500">METHODOLOGY NOT INSTITUTIONALLY VERIFIED</div>
               </div>
             </div>
           </aside>
 
-          {/* Right Column: Scrollable Research Chapters */}
+          {/* Right Column: Scrollable Research Chapters & Archival Observation Plates */}
           <div className="lg:col-span-8 pt-8 lg:pt-10 pb-20 space-y-24 sm:space-y-32">
             {explorationsList.map((exp, index) => (
               <article
@@ -164,7 +165,7 @@ export const ResearchChapters: React.FC = () => {
                       {exp.chapterNumber}
                     </span>
                     <span className="font-mono-archive text-xs uppercase tracking-[0.2em] text-telemetry-cerulean font-semibold">
-                      Research Exploration · {exp.themeLabel}
+                      {exp.plateNumber} · {exp.themeLabel}
                     </span>
                   </div>
                   <span className="font-mono-archive text-[11px] text-slate-400 uppercase tracking-widest">
@@ -177,14 +178,14 @@ export const ResearchChapters: React.FC = () => {
                     {exp.title}
                   </h3>
                   <div>
-                    <span className="inline-flex items-center gap-2 font-mono-archive text-[11px] tracking-wider uppercase text-amber-800 bg-amber-50 px-3 py-1 border border-amber-200">
+                    <span className="inline-flex items-center gap-2 font-mono-archive text-[11px] tracking-wider uppercase text-amber-800 bg-amber-50 px-3 py-1 border border-amber-200 font-medium">
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                       <span>{exp.statusNotice}</span>
                     </span>
                   </div>
                 </div>
 
-                {/* Deep Archival Specification Matrix */}
+                {/* Archival Specification Matrix */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border border-paper-border p-6 bg-paper-surface/40 font-mono-archive text-xs">
                   <div className="space-y-1 sm:border-r sm:border-paper-border sm:pr-4">
                     <div className="text-[10px] text-telemetry-cerulean font-semibold uppercase tracking-wider">
@@ -220,7 +221,7 @@ export const ResearchChapters: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Visual Frame */}
+                {/* Archival Observation Plate Frame */}
                 <div className="relative coord-mark coord-tl coord-tr coord-bl coord-br pt-2">
                   <figure className="relative overflow-hidden border border-paper-border bg-paper-surface group">
                     <div className="relative">
@@ -230,79 +231,28 @@ export const ResearchChapters: React.FC = () => {
                         className="w-full h-auto aspect-[16/10] object-cover filter contrast-[1.03] transition-transform duration-500 group-hover:scale-[1.01]"
                       />
 
-                      {/* Diagnostic Overlay Lines */}
-                      {index === 0 && (
-                        <svg
-                          className="absolute inset-0 w-full h-full pointer-events-none stroke-[#0284c7]/40"
-                          fill="none"
-                          preserveAspectRatio="none"
-                          viewBox="0 0 1000 625"
-                          aria-hidden="true"
-                        >
-                          <line strokeWidth="1" x1="20" x2="45" y1="20" y2="20" />
-                          <line strokeWidth="1" x1="20" x2="20" y1="20" y2="45" />
-                          <line strokeWidth="1" x1="980" x2="955" y1="20" y2="20" />
-                          <line strokeWidth="1" x1="980" x2="980" y1="20" y2="45" />
-                          <line strokeWidth="1" x1="20" x2="45" y1="605" y2="605" />
-                          <line strokeWidth="1" x1="20" x2="20" y1="605" y2="580" />
-                          <line strokeWidth="1" x1="980" x2="955" y1="605" y2="605" />
-                          <line strokeWidth="1" x1="980" x2="980" y1="605" y2="580" />
-                          <line stroke="#38bdf8" strokeOpacity="0.5" strokeWidth="0.75" x1="500" x2="500" y1="295" y2="330" />
-                          <line stroke="#38bdf8" strokeOpacity="0.5" strokeWidth="0.75" x1="482" x2="518" y1="312.5" y2="312.5" />
-                          <line strokeDasharray="2 3" strokeWidth="0.5" x1="80" x2="160" y1="312.5" y2="312.5" />
-                          <line strokeDasharray="2 3" strokeWidth="0.5" x1="840" x2="920" y1="312.5" y2="312.5" />
-                        </svg>
-                      )}
-
-                      {index === 1 && (
-                        <svg
-                          className="absolute inset-0 w-full h-full pointer-events-none stroke-[#0284c7]/35"
-                          fill="none"
-                          preserveAspectRatio="none"
-                          viewBox="0 0 1000 625"
-                          aria-hidden="true"
-                        >
-                          <path d="M 120 180 Q 500 165 880 180" strokeDasharray="4 6" strokeOpacity="0.4" strokeWidth="0.75" />
-                          <path d="M 280 480 A 380 380 0 0 1 720 480" strokeDasharray="3 4" strokeOpacity="0.35" strokeWidth="0.75" />
-                          <circle cx="500" cy="312.5" r="18" stroke="#38bdf8" strokeOpacity="0.4" strokeWidth="0.75" />
-                          <circle cx="500" cy="312.5" fill="#38bdf8" fillOpacity="0.4" r="3" />
-                          <line strokeWidth="0.75" x1="500" x2="500" y1="270" y2="286" />
-                          <line strokeWidth="0.75" x1="500" x2="500" y1="339" y2="355" />
-                          <line strokeWidth="0.75" x1="458" x2="474" y1="312.5" y2="312.5" />
-                          <line strokeWidth="0.75" x1="526" x2="542" y1="312.5" y2="312.5" />
-                        </svg>
-                      )}
-
-                      {index === 2 && (
-                        <svg
-                          className="absolute inset-0 w-full h-full pointer-events-none stroke-[#0284c7]/35"
-                          fill="none"
-                          preserveAspectRatio="none"
-                          viewBox="0 0 1000 562"
-                          aria-hidden="true"
-                        >
-                          <line strokeDasharray="4 8" strokeOpacity="0.3" strokeWidth="0.5" x1="30" x2="970" y1="281" y2="281" />
-                          <line strokeOpacity="0.25" strokeWidth="0.5" x1="500" x2="220" y1="281" y2="540" />
-                          <line strokeOpacity="0.25" strokeWidth="0.5" x1="500" x2="780" y1="281" y2="540" />
-                          <line stroke="#38bdf8" strokeOpacity="0.45" strokeWidth="0.75" x1="500" x2="500" y1="265" y2="297" />
-                          <line stroke="#38bdf8" strokeOpacity="0.45" strokeWidth="0.75" x1="484" x2="516" y1="281" y2="281" />
-                          <rect height="50" stroke="#0ea5e9" strokeOpacity="0.25" strokeWidth="0.5" width="50" x="475" y="256" />
-                        </svg>
-                      )}
-
                       <button
                         type="button"
                         onClick={() => openInspectionModal(exp)}
-                        className="open-modal-btn absolute bottom-3 right-3 bg-obsidian-base/80 hover:bg-obsidian-base text-white text-[10px] font-mono-archive tracking-widest uppercase px-3 py-1.5 border border-slate-700/80 backdrop-blur-sm transition-colors"
+                        className="open-modal-btn absolute bottom-3 right-3 bg-obsidian-base/85 hover:bg-obsidian-base text-white text-[10px] font-mono-archive tracking-widest uppercase px-3 py-1.5 border border-slate-700/80 backdrop-blur-sm transition-colors"
+                        aria-label={`Inspect ${exp.plateNumber}`}
                       >
                         Inspect Plate ↗
                       </button>
                     </div>
+
+                    {/* Archival Metadata Figcaption */}
                     <figcaption className="p-4 text-[11px] font-mono-archive text-charcoal-muted border-t border-paper-border bg-paper-base flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <span>{exp.imageCaption}</span>
-                      <span className="text-telemetry-cerulean font-medium shrink-0">
-                        {exp.imageRef} · CONCEPTUAL THEME
-                      </span>
+                      <div className="space-x-2">
+                        <span className="font-semibold text-charcoal-ink">{exp.plateNumber}</span>
+                        <span className="text-slate-400">·</span>
+                        <span>{exp.imageCaption}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-telemetry-cerulean font-medium shrink-0">
+                          {exp.sourceStatus}
+                        </span>
+                      </div>
                     </figcaption>
                   </figure>
                 </div>
@@ -312,7 +262,7 @@ export const ResearchChapters: React.FC = () => {
         </div>
       </div>
 
-      {/* Plate Inspection Modal */}
+      {/* Observation Plate Inspection Modal */}
       <Modal
         isOpen={modalState.isOpen}
         onClose={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
