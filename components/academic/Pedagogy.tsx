@@ -1,5 +1,5 @@
 import React from 'react';
-import { coursesList } from '@/content/teaching';
+import { coursesList, teachingContextNotice } from '@/content/teaching';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 
 export const Pedagogy: React.FC = () => {
@@ -7,12 +7,21 @@ export const Pedagogy: React.FC = () => {
     <section className="py-20 sm:py-28 border-b border-paper-border" id="pedagogy">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionLabel
-          category="Instructional Syllabus // Course Catalog"
-          title="Documented Curriculum Subjects"
-          classification="PROGRAM: B.TECH CURRICULUM SYLLABUS"
+          category="Curriculum Context // Institutional Syllabus"
+          title={teachingContextNotice.header}
+          classification={teachingContextNotice.subheading}
         />
 
-        {/* Curriculum Cards Grid */}
+        {/* Curricular Disclaimer Banner */}
+        <div className="p-4 bg-paper-surface border border-paper-border font-mono-archive text-xs text-charcoal-muted mb-8 flex items-start gap-3">
+          <span className="text-telemetry-cerulean font-bold">●</span>
+          <p>
+            <span className="font-semibold text-charcoal-ink uppercase">CURRICULUM SPECIFICATION:</span>{' '}
+            {teachingContextNotice.disclaimer}
+          </p>
+        </div>
+
+        {/* Curriculum Subjects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {coursesList.map((course) => (
             <div
@@ -23,22 +32,22 @@ export const Pedagogy: React.FC = () => {
             >
               <div className="flex items-center justify-between font-mono-archive text-xs">
                 <span className="text-telemetry-cerulean font-semibold">
-                  COURSE {course.number}
+                  SUBJECT {course.number}
                 </span>
-                <span className="text-slate-400">{course.area}</span>
+                <span className="text-slate-400 text-[10px]">{course.area}</span>
               </div>
               <h3 className="font-editorial-serif text-2xl text-charcoal-ink font-normal">
                 {course.title}
               </h3>
-              <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed">
+              <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed font-light">
                 {course.description}
               </p>
               <div className="pt-3 border-t border-paper-border flex items-center justify-between font-mono-archive text-[10px] text-slate-500">
-                <span>LEVEL: {course.level}</span>
+                <span>{course.level}</span>
                 <span
                   className={
                     course.isHighlighted
-                      ? 'text-emerald-700 font-medium'
+                      ? 'text-emerald-800 font-semibold'
                       : 'text-slate-600'
                   }
                 >
@@ -48,23 +57,22 @@ export const Pedagogy: React.FC = () => {
             </div>
           ))}
 
-          {/* Pedagogical Governance Card */}
+          {/* Institutional Syllabus Archive Card */}
           <div className="border border-dashed border-paper-border bg-paper-base p-6 space-y-4 flex flex-col justify-between">
             <div className="space-y-2">
               <span className="font-mono-archive text-xs text-slate-400 uppercase">
-                PEDAGOGICAL STATUS
+                INSTITUTIONAL ARCHIVE
               </span>
               <h3 className="font-editorial-serif text-xl text-charcoal-ink font-normal">
-                Curricular Index Notice
+                Departmental Syllabus Context
               </h3>
-              <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed">
-                Course titles represent documented curriculum subjects in the departmental syllabus.
-                Specific instructional allocation history is maintained in university academic
-                registers.
+              <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed font-light">
+                Undergraduate instructional sequences are administered under the Department of
+                Computer Science at UIET, CSJM University, Kanpur.
               </p>
             </div>
-            <div className="font-mono-archive text-[10px] text-slate-400">
-              UIET CSJMU · CURRICULUM ARCHIVE
+            <div className="font-mono-archive text-[10px] text-slate-400 border-t border-paper-border pt-3">
+              UIET CSJMU · DEPARTMENTAL CURRICULUM
             </div>
           </div>
         </div>
