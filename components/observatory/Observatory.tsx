@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState, useCallback, useEffect } from 'react';
-import { observatoryDomains, ObservatoryDomainNode } from '@/content/observatory';
+import { observatoryDomains } from '@/content/observatory';
 import { ObservatoryScene } from '@/components/observatory/ObservatoryScene';
 import { ObservatoryHUD } from '@/components/observatory/ObservatoryHUD';
 import { ObservatoryIntro } from '@/components/observatory/ObservatoryIntro';
 import { ObservatoryDetail } from '@/components/observatory/ObservatoryDetail';
 import { ObservatoryControls } from '@/components/observatory/ObservatoryControls';
 import { ObservatoryFallback } from '@/components/observatory/ObservatoryFallback';
+import { ObservatoryCursor } from '@/components/observatory/ObservatoryCursor';
 
 export const Observatory: React.FC = () => {
   const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
@@ -17,10 +18,10 @@ export const Observatory: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    // Quick initialization indicator
+    // Fast initialization indicator
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 450);
+    }, 400);
     return () => clearTimeout(timer);
   }, []);
 
@@ -43,13 +44,19 @@ export const Observatory: React.FC = () => {
   }
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#0a0e13] select-none">
-      {/* Loading Indicator */}
+    <div className="relative w-screen h-screen overflow-hidden bg-[#0a0e13] select-none cursor-crosshair">
+      {/* Minimal Observation Cursor */}
+      <ObservatoryCursor
+        isHoveringNode={!!hoveredDomainId}
+        isFocused={!!selectedDomainId}
+      />
+
+      {/* Fast Loading State */}
       {isLoading && (
         <div className="absolute inset-0 z-50 bg-[#0a0e13] flex flex-col items-center justify-center space-y-3 font-mono-archive text-xs text-telemetry-cyan">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-telemetry-cyan animate-ping"></span>
-            <span className="tracking-widest uppercase">INITIALIZING RESEARCH FIELD</span>
+            <span className="tracking-widest uppercase">INITIALIZING SPATIAL RESEARCH FIELD</span>
           </div>
           <div className="w-48 h-1 bg-slate-800 overflow-hidden">
             <div className="w-full h-full bg-telemetry-cyan animate-pulse"></div>
@@ -57,7 +64,7 @@ export const Observatory: React.FC = () => {
         </div>
       )}
 
-      {/* 3D WebGL Spatial Field */}
+      {/* Cinematic 3D Spatial Field */}
       <div className="absolute inset-0 w-full h-full">
         <ObservatoryScene
           selectedDomainId={selectedDomainId}
@@ -75,7 +82,7 @@ export const Observatory: React.FC = () => {
         onResetFocus={handleResetFocus}
       />
 
-      {/* Accessible Domain Navigation Controls */}
+      {/* Accessible Domain Spatial Navigation Controls */}
       <ObservatoryControls
         selectedDomainId={selectedDomainId}
         hoveredDomainId={hoveredDomainId}
@@ -84,7 +91,7 @@ export const Observatory: React.FC = () => {
         onReset={handleResetFocus}
       />
 
-      {/* Focused Domain Detail Modal / Side Panel */}
+      {/* Focused Domain Detail Specification Panel */}
       {selectedDomain && (
         <ObservatoryDetail domain={selectedDomain} onClose={handleResetFocus} />
       )}
