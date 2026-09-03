@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -26,9 +26,9 @@ module.exports = {
         "grid-dark-subtle": "rgba(30, 41, 59, 0.45)",
       },
       fontFamily: {
-        "editorial-serif": ["var(--font-newsreader)", "Newsreader", "Georgia", "serif"],
-        "editorial-sans": ["var(--font-hanken-grotesk)", "Hanken Grotesk", "sans-serif"],
-        "mono-archive": ["var(--font-jetbrains-mono)", "JetBrains Mono", "monospace"],
+        "editorial-serif": ["Newsreader", "Georgia", "serif"],
+        "editorial-sans": ["Hanken Grotesk", "sans-serif"],
+        "mono-archive": ["JetBrains Mono", "monospace"],
       },
     },
   },
