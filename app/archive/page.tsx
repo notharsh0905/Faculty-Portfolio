@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ScholarlyArchive } from '@/components/archive/ScholarlyArchive';
 
 export const metadata: Metadata = {
-  title: 'Scholarly Archive & Publications Ledger — Gayatri Rajpoot',
+  title: 'Scholarly Archive — Gayatri Rajpoot',
   description:
     'Archival ledger and institutional publication verification registry for Gayatri Rajpoot at CSJM University, Kanpur.',
 };

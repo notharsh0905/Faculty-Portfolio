@@ -7,7 +7,7 @@ import { ResearchChapters } from '@/components/research/ResearchChapters';
 import { Methodology } from '@/components/research/Methodology';
 
 export const metadata: Metadata = {
-  title: 'Research Continuum & Explorations — Gayatri Rajpoot',
+  title: 'Research Interests — Gayatri Rajpoot',
   description:
     'Documented faculty research interests in Deep Learning, Machine Learning, AI, Data Structures & Algorithms, alongside portfolio research explorations at CSJM University, Kanpur.',
 };

@@ -5,7 +5,7 @@ import { Pedagogy } from '@/components/academic/Pedagogy';
 import { facultyData } from '@/content/faculty';
 
 export const metadata: Metadata = {
-  title: 'Instructional Pedagogy & Curriculum — Gayatri Rajpoot',
+  title: 'Pedagogy & Curriculum — Gayatri Rajpoot',
   description:
     'Documented undergraduate curriculum subjects and instructional syllabus in Computer Science at UIET, CSJM University, Kanpur.',
 };

@@ -5,9 +5,9 @@ import { Footer } from '@/components/layout/Footer';
 import { ScrollTracker } from '@/components/layout/ScrollTracker';
 
 export const metadata: Metadata = {
-  title: 'Gayatri Rajpoot, M.Tech — Assistant Professor, Computer Science, UIET CSJMU Kanpur',
+  title: 'Gayatri Rajpoot — Assistant Professor, Computer Science',
   description:
-    'Academic faculty profile and research portfolio of Gayatri Rajpoot, M.Tech, Assistant Professor in Computer Science at UIET, Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur. Official research interests: Deep Learning, Machine Learning, AI, Data Structures & Algorithms.',
+    'Academic faculty profile and research monograph of Gayatri Rajpoot, M.Tech, Assistant Professor in Computer Science at UIET, Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur.',
   keywords: [
     'Gayatri Rajpoot',
     'Assistant Professor',
