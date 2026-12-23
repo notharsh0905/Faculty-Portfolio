@@ -2,130 +2,207 @@ import React from 'react';
 import Link from 'next/link';
 import { conceptualDisciplinaryMap } from '@/content/research';
 
+const mapLinks = [
+  { id: 'artificial-intelligence', label: 'Artificial Intelligence' },
+  { id: 'machine-learning', label: 'Machine Learning' },
+  { id: 'deep-learning', label: 'Deep Learning' },
+  { id: 'data-structures-algorithms', label: 'Data Structures & Algorithms' },
+];
+
 export const DisciplinaryMap: React.FC = () => {
   return (
-    <div className="border border-paper-border bg-paper-surface/50 p-6 sm:p-10 mb-16 coord-mark coord-tl coord-tr">
-      {/* Editorial Classification */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-paper-border pb-4 mb-8 gap-2">
-        <div>
-          <span className="font-mono-archive text-[10px] text-telemetry-cerulean uppercase tracking-[0.2em] font-semibold block mb-1">
-            {conceptualDisciplinaryMap.label}
-          </span>
-          <h3 className="font-editorial-serif text-2xl sm:text-3xl text-charcoal-ink font-normal">
-            {conceptualDisciplinaryMap.title}
-          </h3>
-        </div>
-        <span className="font-mono-archive text-[10px] text-slate-500 uppercase tracking-wider">
-          ACADEMIC TAXONOMY SCHEMA
-        </span>
-      </div>
-
-      <p className="font-editorial-sans text-xs sm:text-sm text-charcoal-muted leading-relaxed max-w-3xl mb-8">
-        {conceptualDisciplinaryMap.description}
-      </p>
-
-      {/* Visual Containment Flow & Algorithmic Substrate Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        {/* Left 3 Containment Layers (AI -> ML -> DL) */}
-        <div className="lg:col-span-8 space-y-4">
-          <div className="border border-paper-border bg-paper-base p-5 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="font-mono-archive text-[10px] text-slate-500 uppercase tracking-widest">
-                LEVEL 01 // OVERARCHING PARADIGM
-              </span>
-              <Link
-                href="/observatory?domain=artificial-intelligence"
-                className="font-mono-archive text-[10px] text-telemetry-cerulean hover:underline uppercase tracking-wider"
-              >
-                Explore Spatial Domain →
-              </Link>
-            </div>
-            <div className="font-editorial-serif text-xl sm:text-2xl text-charcoal-ink font-medium">
-              Artificial Intelligence
-            </div>
-            <p className="font-editorial-sans text-xs text-charcoal-muted">
-              Broader computational discipline governing synthetic perception, heuristic state-space
-              search, and autonomous agent coordination.
+    <section
+      id="disciplinary-map"
+      aria-labelledby="disciplinary-map-heading"
+      className="bg-surface-secondary text-ink-primary border-b border-border-structural"
+    >
+      <div className="editorial-container editorial-section">
+        <div className="editorial-grid items-start gap-y-10 lg:gap-x-12 xl:gap-x-16">
+          {/* Editorial Context */}
+          <header className="col-span-4 md:col-span-6 lg:col-span-4 space-y-4">
+            <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
+              Conceptual taxonomy
             </p>
-          </div>
-
-          <div className="ml-4 sm:ml-8 border-l-2 border-telemetry-cerulean/60 pl-4 sm:pl-6 space-y-4">
-            <div className="border border-paper-border bg-paper-base p-5 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="font-mono-archive text-[10px] text-slate-500 uppercase tracking-widest">
-                  LEVEL 02 // INDUCTIVE LEARNING ENGINE
-                </span>
-                <Link
-                  href="/observatory?domain=machine-learning"
-                  className="font-mono-archive text-[10px] text-telemetry-cerulean hover:underline uppercase tracking-wider"
-                >
-                  Explore Spatial Domain →
-                </Link>
-              </div>
-              <div className="font-editorial-serif text-xl sm:text-2xl text-charcoal-ink font-medium">
-                Machine Learning
-              </div>
-              <p className="font-editorial-sans text-xs text-charcoal-muted">
-                Mathematical learning theory, statistical inference, empirical risk minimization, and
-                automated predictive classification under uncertainty.
-              </p>
-            </div>
-
-            <div className="ml-4 sm:ml-8 border-l-2 border-sky-400 pl-4 sm:pl-6">
-              <div className="border border-paper-border bg-paper-base p-5 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono-archive text-[10px] text-slate-500 uppercase tracking-widest">
-                    LEVEL 03 // REPRESENTATIONAL CORE
-                  </span>
-                  <Link
-                    href="/observatory?domain=deep-learning"
-                    className="font-mono-archive text-[10px] text-telemetry-cerulean hover:underline uppercase tracking-wider"
-                  >
-                    Explore Spatial Domain →
-                  </Link>
-                </div>
-                <div className="font-editorial-serif text-xl sm:text-2xl text-charcoal-ink font-medium">
-                  Deep Learning
-                </div>
-                <p className="font-editorial-sans text-xs text-charcoal-muted">
-                  Multi-layer artificial neural architectures learning non-linear hierarchical
-                  representations directly from raw high-dimensional sensory tensors.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Pillar: Foundational Substrate (Data Structures & Algorithms) */}
-        <div className="lg:col-span-4 border border-paper-border bg-paper-base p-6 flex flex-col justify-between space-y-4">
-          <div className="space-y-3">
-            <span className="font-mono-archive text-[10px] text-telemetry-cerulean uppercase tracking-widest font-semibold block">
-              FOUNDATIONAL COMPUTATIONAL SUBSTRATE
-            </span>
-            <div className="font-editorial-serif text-2xl text-charcoal-ink font-normal">
-              Data Structures &amp; Algorithms
-            </div>
-            <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed font-light">
-              Underlying theoretical core providing asymptotic complexity bounds, spatial indexing,
-              tree hierarchies, and memory layout optimization supporting all artificial intelligence
-              and statistical learning pipelines.
-            </p>
-          </div>
-
-          <div className="pt-4 border-t border-paper-border space-y-3">
-            <div className="font-mono-archive text-[10px] text-slate-500 uppercase">
-              STATUS: UNIVERSITY-DOCUMENTED INTEREST
-            </div>
-            <Link
-              href="/observatory?domain=data-structures-algorithms"
-              className="inline-flex items-center gap-1.5 font-mono-archive text-xs text-telemetry-cerulean hover:underline uppercase tracking-wider font-semibold"
+            <h2
+              id="disciplinary-map-heading"
+              className="type-section-heading font-normal text-ink-primary"
             >
-              <span>View In Observatory</span>
-              <span>→</span>
-            </Link>
+              {conceptualDisciplinaryMap.title}
+            </h2>
+            <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[36ch]">
+              {conceptualDisciplinaryMap.description}
+            </p>
+            <p className="font-editorial-sans text-[13px] text-ink-muted leading-relaxed pt-2 border-t border-border-structural max-w-[34ch]">
+              Illustrative relationship between computer science fields only. Does not indicate
+              quantified similarity, citations, or documented personal research collaborations.
+            </p>
+          </header>
+
+          {/* Bespoke Restrained SVG Containment Diagram */}
+          <div className="col-span-4 md:col-span-6 lg:col-span-8 space-y-6">
+            <figure className="bg-surface-document border border-border-structural p-6 sm:p-10">
+              <svg
+                viewBox="0 0 760 390"
+                fill="none"
+                role="img"
+                aria-labelledby="disc-map-svg-title disc-map-svg-desc"
+                className="w-full h-auto"
+              >
+                <title id="disc-map-svg-title">
+                  Conceptual disciplinary containment map of AI, Machine Learning, Deep Learning, and Data Structures and Algorithms
+                </title>
+                <desc id="disc-map-svg-desc">
+                  Artificial Intelligence forms the outermost domain containing Machine Learning, which in turn contains Deep Learning. All three rest above a horizontal foundational layer labelled Data Structures and Algorithms.
+                </desc>
+
+                {/* Nested Containment Planes */}
+                {/* Level 01: Artificial Intelligence */}
+                <rect
+                  x="20"
+                  y="20"
+                  width="720"
+                  height="252"
+                  fill="#F7F6F2"
+                  stroke="#111820"
+                  strokeWidth="1"
+                  strokeOpacity="0.28"
+                />
+                <text
+                  x="44"
+                  y="52"
+                  fill="#111820"
+                  fontSize="20"
+                  fontFamily="Newsreader, Georgia, serif"
+                >
+                  Artificial Intelligence
+                </text>
+                <text
+                  x="44"
+                  y="74"
+                  fill="#626B75"
+                  fontSize="12"
+                  fontFamily="Hanken Grotesk, sans-serif"
+                >
+                  Synthetic perception, heuristic search, and reasoning
+                </text>
+
+                {/* Level 02: Machine Learning */}
+                <rect
+                  x="110"
+                  y="98"
+                  width="540"
+                  height="154"
+                  fill="#FFFFFF"
+                  stroke="#111820"
+                  strokeWidth="1"
+                  strokeOpacity="0.34"
+                />
+                <text
+                  x="134"
+                  y="128"
+                  fill="#111820"
+                  fontSize="19"
+                  fontFamily="Newsreader, Georgia, serif"
+                >
+                  Machine Learning
+                </text>
+                <text
+                  x="134"
+                  y="148"
+                  fill="#626B75"
+                  fontSize="12"
+                  fontFamily="Hanken Grotesk, sans-serif"
+                >
+                  Statistical inference and predictive modelling
+                </text>
+
+                {/* Level 03: Deep Learning */}
+                <rect
+                  x="230"
+                  y="168"
+                  width="300"
+                  height="64"
+                  fill="#005B96"
+                  fillOpacity="0.06"
+                  stroke="#005B96"
+                  strokeWidth="1.25"
+                />
+                <text
+                  x="380"
+                  y="196"
+                  textAnchor="middle"
+                  fill="#005B96"
+                  fontSize="18"
+                  fontFamily="Newsreader, Georgia, serif"
+                >
+                  Deep Learning
+                </text>
+                <text
+                  x="380"
+                  y="216"
+                  textAnchor="middle"
+                  fill="#4B5563"
+                  fontSize="11.5"
+                  fontFamily="Hanken Grotesk, sans-serif"
+                >
+                  Hierarchical neural representations
+                </text>
+
+                {/* Vertical structural connectors to foundational substrate */}
+                <g stroke="#DADBD6" strokeWidth="1" strokeDasharray="3 4">
+                  <line x1="110" y1="272" x2="110" y2="306" />
+                  <line x1="380" y1="272" x2="380" y2="306" />
+                  <line x1="650" y1="272" x2="650" y2="306" />
+                </g>
+
+                {/* Foundational Substrate: Data Structures & Algorithms */}
+                <rect
+                  x="20"
+                  y="306"
+                  width="720"
+                  height="66"
+                  fill="#111820"
+                />
+                <text
+                  x="44"
+                  y="336"
+                  fill="#F1F5F9"
+                  fontSize="19"
+                  fontFamily="Newsreader, Georgia, serif"
+                >
+                  Data Structures &amp; Algorithms
+                </text>
+                <text
+                  x="44"
+                  y="356"
+                  fill="#CBD5E1"
+                  fontSize="12"
+                  fontFamily="Hanken Grotesk, sans-serif"
+                >
+                  Foundational substrate · Asymptotic bounds, indexing, and memory efficiency
+                </text>
+              </svg>
+
+              <figcaption className="mt-6 pt-4 border-t border-border-structural flex flex-wrap items-center justify-between gap-4">
+                <span className="font-editorial-sans text-[13px] text-ink-muted">
+                  Select a domain to open in the interactive Research Observatory:
+                </span>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {mapLinks.map((domain) => (
+                    <Link
+                      key={domain.id}
+                      href={`/observatory?domain=${domain.id}`}
+                      className="font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline transition-colors duration-micro ease-editorial"
+                    >
+                      {domain.label} →
+                    </Link>
+                  ))}
+                </div>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

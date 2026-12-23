@@ -1,42 +1,44 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Publications } from '@/components/academic/Publications';
-import { Credentials } from '@/components/academic/Credentials';
 import { ScholarlyArchive } from '@/components/archive/ScholarlyArchive';
 
 export const metadata: Metadata = {
-  title: 'Publications, Awards & Archive — Gayatri Rajpoot',
+  title: 'Scholarly Archive — Gayatri Rajpoot | CSJMU Kanpur',
   description:
-    'Verified journal publication (IJDDT, Scopus Q3), ICICCC-2026 conference presentation, TCS APEX Faculty Forward recognition, SVNIT Generative & Agentic AI FDP, and GI Ventures/NVIDIA Partner AI & ML certification.',
+    'Searchable archive of verified journal publication, conference presentation, TCS APEX recognition, SVNIT Generative & Agentic AI FDP, and GI Ventures AI & ML training certification.',
 };
 
 export default function ArchivePage() {
   return (
-    <div className="bg-paper-base text-charcoal-ink min-h-screen">
-      {/* Route Header Banner */}
-      <div className="bg-[#0a0e13] text-white border-b border-grid-dark py-16 sm:py-20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-4">
-          <div className="flex items-center gap-2 font-mono-archive text-xs text-telemetry-cyan uppercase tracking-widest">
-            <Link href="/" className="hover:underline">
+    <div className="bg-bg-primary text-ink-primary min-h-screen">
+      {/* Editorial Route Opening */}
+      <header className="bg-bg-primary border-b border-border-structural">
+        <div className="editorial-container pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20 space-y-6">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 font-editorial-sans text-[13px] text-ink-muted"
+          >
+            <Link href="/" className="hover:text-accent-primary transition-colors">
               Home
             </Link>
-            <span>/</span>
-            <span>Publications &amp; Archive</span>
-          </div>
-          <h1 className="font-editorial-serif text-4xl sm:text-6xl font-light tracking-tight">
-            Publications, Credentials &amp; Scholarly Archive
+            <span aria-hidden="true">/</span>
+            <span className="text-ink-primary">Archive</span>
+          </nav>
+
+          <h1 className="type-page-heading font-normal text-ink-primary max-w-[16ch]">
+            Scholarly archive
           </h1>
-          <p className="font-editorial-sans text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed font-light">
-            Verified journal publication, conference presentation, faculty awards, FDPs, and
-            technical certifications with inspectable primary certificate records.
+
+          <p className="font-editorial-sans text-lead font-light text-ink-secondary leading-[1.58] max-w-[60ch]">
+            A searchable index of primary certificate-supported publications, conference
+            presentations, recognition, faculty development programmes, and technical training
+            records.
           </p>
         </div>
-      </div>
+      </header>
 
-      <Publications />
-      <Credentials />
-      <ScholarlyArchive />
+      <ScholarlyArchive mode="full" />
     </div>
   );
 }

@@ -1,58 +1,90 @@
 import React from 'react';
 
+const sourceClassifications = [
+  {
+    term: 'University-documented',
+    detail:
+      'Faculty designation, qualification (M.Tech), department, institutional email, and four research interests published on the official CSJMU faculty portal (ID 15971).',
+  },
+  {
+    term: 'Certificate-supported',
+    detail:
+      'Journal publication, conference presentation, TCS recognition, national FDP, and AI/ML training entries documented by primary certificates held in this monograph.',
+  },
+  {
+    term: 'General disciplinary context',
+    detail:
+      'Foundational explanations of computer science fields included for scholarly orientation. They do not represent personal methodology claims or project outcomes.',
+  },
+  {
+    term: 'Conceptual research explorations',
+    detail:
+      'Curated problem formulations and visual study themes presented for portfolio context and maintained separately from verified institutional publications.',
+  },
+  {
+    term: 'Requiring further verification',
+    detail:
+      'Items awaiting primary documentary confirmation, including the legacy service entry date (11 August 2015), from which no years of tenure are inferred.',
+  },
+];
+
 export const IntegrityPolicy: React.FC = () => {
   return (
-    <div className="border border-paper-border bg-paper-surface/60 p-6 sm:p-8 mb-16 coord-mark coord-tl coord-tr">
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-paper-border pb-3 mb-6 gap-2">
-        <span className="font-mono-archive text-xs text-telemetry-cerulean font-semibold uppercase tracking-[0.2em]">
-          RESEARCH RECORD POLICY // ACADEMIC INTEGRITY
-        </span>
-        <span className="font-mono-archive text-[10px] text-slate-500 uppercase">
-          STANDARD // TRANSPARENT RECORD CLASSIFICATION
-        </span>
+    <aside
+      aria-label="Source and verification notes"
+      className="mt-16 sm:mt-20 pt-10 border-t border-border-structural"
+    >
+      <div className="editorial-grid items-start gap-y-4 lg:gap-x-12 xl:gap-x-16">
+        <div className="col-span-4 md:col-span-6 lg:col-span-4">
+          <h3 className="font-editorial-sans text-meta font-medium text-ink-muted tracking-[0.04em]">
+            Source &amp; verification notes
+          </h3>
+        </div>
+
+        <div className="col-span-4 md:col-span-6 lg:col-span-8 space-y-4">
+          <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[66ch]">
+            Information in this monograph is separated by provenance: official CSJMU directory
+            entries, certificate-supported academic records, general disciplinary context, and
+            conceptual study themes. Unverified dates are noted explicitly and never extrapolated.
+          </p>
+
+          <details className="group">
+            <summary className="cursor-pointer list-none inline-flex items-center gap-2 min-h-[44px] font-editorial-sans text-[14px] font-medium text-accent-primary hover:text-accent-hover transition-colors duration-micro ease-editorial select-none [&::-webkit-details-marker]:hidden">
+              <span>Classification methodology</span>
+              <svg
+                className="w-4 h-4 transition-transform duration-standard ease-editorial group-open:rotate-180"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 6l4 4 4-4"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </summary>
+
+            <dl className="mt-2 divide-y divide-border-structural border-y border-border-structural max-w-[68ch]">
+              {sourceClassifications.map((item) => (
+                <div
+                  key={item.term}
+                  className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline"
+                >
+                  <dt className="sm:col-span-4 font-editorial-sans text-[14px] font-medium text-ink-primary">
+                    {item.term}
+                  </dt>
+                  <dd className="sm:col-span-8 font-editorial-sans text-[14px] text-ink-secondary leading-[1.6]">
+                    {item.detail}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        </div>
       </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono-archive text-xs">
-        <div className="p-4 bg-paper-base border border-paper-border space-y-2">
-          <div className="flex items-center gap-1.5 text-emerald-800 font-semibold text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
-            VERIFIED
-          </div>
-          <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed">
-            Directly supported by an authoritative university source (CSJMU faculty portal).
-          </p>
-        </div>
-
-        <div className="p-4 bg-paper-base border border-paper-border space-y-2">
-          <div className="flex items-center gap-1.5 text-sky-800 font-semibold text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-sky-500"></span>
-            DOMAIN CONTEXT
-          </div>
-          <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed">
-            General disciplinary explanations of academic computer science fields; not personal claims.
-          </p>
-        </div>
-
-        <div className="p-4 bg-paper-base border border-paper-border space-y-2">
-          <div className="flex items-center gap-1.5 text-amber-800 font-semibold text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-            PORTFOLIO EXPLORATION
-          </div>
-          <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed">
-            Curated problem formulations and observation plates developed for this portfolio.
-          </p>
-        </div>
-
-        <div className="p-4 bg-paper-base border border-paper-border space-y-2">
-          <div className="flex items-center gap-1.5 text-slate-700 font-semibold text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-slate-400"></span>
-            DOCUMENTATION PENDING
-          </div>
-          <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed">
-            Information requiring primary institutional records before public indexing.
-          </p>
-        </div>
-      </div>
-    </div>
+    </aside>
   );
 };

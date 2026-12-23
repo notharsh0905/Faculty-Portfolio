@@ -5,34 +5,70 @@ import { Pedagogy } from '@/components/academic/Pedagogy';
 import { facultyData } from '@/content/faculty';
 
 export const metadata: Metadata = {
-  title: 'Pedagogy & Curriculum — Gayatri Rajpoot',
+  title: 'Teaching & Curriculum — Gayatri Rajpoot | CSJMU Kanpur',
   description:
-    'Documented undergraduate curriculum subjects and instructional syllabus in Computer Science at UIET, CSJM University, Kanpur.',
+    'Departmental undergraduate curriculum subjects in Computer Science at UIET, Chhatrapati Shahu Ji Maharaj University, Kanpur.',
 };
 
 export default function TeachingPage() {
   return (
-    <div className="bg-paper-base text-charcoal-ink min-h-screen">
-      {/* Route Header Banner */}
-      <div className="bg-[#0a0e13] text-white border-b border-grid-dark py-16 sm:py-20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-4">
-          <div className="flex items-center gap-2 font-mono-archive text-xs text-telemetry-cyan uppercase tracking-widest">
-            <Link href="/" className="hover:underline">
+    <div className="bg-bg-primary text-ink-primary min-h-screen">
+      {/* Editorial Route Opening */}
+      <header className="bg-bg-primary border-b border-border-structural">
+        <div className="editorial-container pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20 space-y-6">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 font-editorial-sans text-[13px] text-ink-muted"
+          >
+            <Link href="/" className="hover:text-accent-primary transition-colors">
               Home
             </Link>
-            <span>/</span>
-            <span>Instructional Pedagogy</span>
-          </div>
-          <h1 className="font-editorial-serif text-4xl sm:text-6xl font-light tracking-tight">
-            Curriculum &amp; Pedagogical Instruction
+            <span aria-hidden="true">/</span>
+            <span className="text-ink-primary">Teaching</span>
+          </nav>
+
+          <h1 className="type-page-heading font-normal text-ink-primary max-w-[18ch]">
+            Curriculum &amp; academic context
           </h1>
-          <p className="font-editorial-sans text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed font-light">
-            Departmental subjects within the undergraduate computer science curriculum at {facultyData.constituentUnit}, {facultyData.institution}.
+
+          <p className="font-editorial-sans text-lead font-light text-ink-secondary leading-[1.58] max-w-[58ch]">
+            Documented undergraduate syllabus subjects within the {facultyData.department} at{' '}
+            {facultyData.constituentUnit}, {facultyData.institution}.
           </p>
         </div>
-      </div>
+      </header>
 
-      <Pedagogy />
+      <Pedagogy mode="full" />
+
+      {/* Quiet Related Links Band */}
+      <section className="bg-surface-secondary border-b border-border-structural">
+        <div className="editorial-container py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="space-y-2">
+            <p className="font-editorial-sans text-meta text-ink-muted">Related research</p>
+            <Link
+              href="/research"
+              className="group inline-flex items-center gap-2 font-editorial-serif text-[24px] text-ink-primary hover:text-accent-primary transition-colors"
+            >
+              <span>Research domains &amp; methodology</span>
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          </div>
+          <div className="space-y-2">
+            <p className="font-editorial-sans text-meta text-ink-muted">Professional development</p>
+            <Link
+              href="/archive"
+              className="group inline-flex items-center gap-2 font-editorial-serif text-[24px] text-ink-primary hover:text-accent-primary transition-colors"
+            >
+              <span>FDPs, training &amp; scholarly archive</span>
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

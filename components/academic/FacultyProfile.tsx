@@ -1,190 +1,207 @@
 import React from 'react';
+import Link from 'next/link';
 import { facultyData } from '@/content/faculty';
-import { SectionLabel } from '@/components/ui/SectionLabel';
+import { researchInterestsList } from '@/content/research';
 import { IntegrityPolicy } from '@/components/academic/IntegrityPolicy';
 
 export const FacultyProfile: React.FC = () => {
   return (
-    <section className="border-b border-paper-border py-20 sm:py-28 relative" id="profile">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionLabel
-          category="Institutional Register // Academic Dossier"
-          title="Faculty Profile &amp; Governance"
-          classification="SOURCE // CSJMU FACULTY ID: 15971"
-        />
-
-        {/* Academic Integrity Classification Policy */}
-        <IntegrityPolicy />
-
-        {/* Editorial Academic Dossier (2-Column Architectural Layout) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Monumental Faculty Record */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="border border-paper-border bg-paper-base p-8 space-y-6 coord-mark coord-tl">
-              <div className="flex items-center justify-between border-b border-paper-border pb-3">
-                <span className="font-mono-archive text-xs text-telemetry-cerulean font-semibold uppercase tracking-widest">
-                  FACULTY RECORD // AUTHENTICATED ENTRY
-                </span>
-                <span className="font-mono-archive text-[10px] text-emerald-800 bg-emerald-50 px-2 py-0.5 border border-emerald-200">
-                  VERIFIED RECORD
-                </span>
-              </div>
-
-              <div className="flex items-start gap-5">
-                <img
-                  src={facultyData.portraitSrc}
-                  alt={facultyData.portraitAlt}
-                  className="w-20 h-20 sm:w-24 sm:h-24 object-cover object-top border border-paper-border shrink-0 bg-paper-surface"
-                />
-                <div className="min-w-0">
-                  <h3 className="font-editorial-serif text-3xl sm:text-5xl text-charcoal-ink font-normal tracking-tight">
-                    {facultyData.name}
-                  </h3>
-                  <div className="flex flex-wrap items-center gap-3 mt-2">
-                    <span className="font-editorial-serif text-xl sm:text-2xl text-charcoal-muted italic">
-                      {facultyData.designation}
-                    </span>
-                    <span className="px-2 py-0.5 bg-paper-surface border border-paper-border text-charcoal-ink font-mono-archive text-xs font-semibold">
-                      {facultyData.qualification}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="font-editorial-sans text-sm text-charcoal-muted leading-relaxed pt-2 border-t border-paper-border space-y-1">
-                <div className="text-charcoal-ink font-medium">{facultyData.department}</div>
-                <div>{facultyData.constituentUnit}</div>
-                <div>{facultyData.institution}</div>
-                <div className="text-xs text-slate-500 pt-1">{facultyData.campusLocation}</div>
-              </div>
-
-              {/* Structured Metadata Register Column */}
-              <div className="border-t border-paper-border pt-4 divide-y divide-paper-border font-mono-archive text-xs">
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-charcoal-muted uppercase text-[11px]">Qualification</span>
-                  <span className="font-semibold text-charcoal-ink flex items-center gap-1.5">
-                    {facultyData.qualification}
-                    <span className="text-[9px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 border border-emerald-200">
-                      VERIFIED
-                    </span>
-                  </span>
-                </div>
-
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-charcoal-muted uppercase text-[11px]">Designation</span>
-                  <span className="font-semibold text-charcoal-ink flex items-center gap-1.5">
-                    {facultyData.designation}
-                    <span className="text-[9px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 border border-emerald-200">
-                      VERIFIED
-                    </span>
-                  </span>
-                </div>
-
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-charcoal-muted uppercase text-[11px]">Research Interests</span>
-                  <span className="text-charcoal-ink flex items-center gap-1.5">
-                    04 Documented Domains
-                    <span className="text-[9px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 border border-emerald-200">
-                      VERIFIED
-                    </span>
-                  </span>
-                </div>
-
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-charcoal-muted uppercase text-[11px]">Institution</span>
-                  <span className="text-charcoal-ink flex items-center gap-1.5">
-                    CSJM University
-                    <span className="text-[9px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 border border-emerald-200">
-                      VERIFIED
-                    </span>
-                  </span>
-                </div>
-
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-charcoal-muted uppercase text-[11px]">Official Email</span>
-                  <a
-                    className="text-telemetry-cerulean hover:underline flex items-center gap-1.5"
-                    href={`mailto:${facultyData.officialEmail}`}
-                  >
-                    {facultyData.officialEmail}
-                    <span className="text-[9px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 border border-emerald-200">
-                      VERIFIED
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Academic Practice & Institutional Alignment */}
-          <div className="lg:col-span-6 space-y-6">
-            <h3 className="font-editorial-serif text-2xl sm:text-3xl text-charcoal-ink font-normal border-b border-paper-border pb-3">
-              Academic Practice &amp; Orientation
-            </h3>
-
-            <p className="font-editorial-serif text-xl sm:text-2xl text-charcoal-ink font-light leading-snug italic">
-              &ldquo;Operating within the Department of Computer Science at UIET CSJMU Kanpur, with
-              instructional and analytical practice structured around computational intelligence, machine
-              learning, and fundamental algorithms.&rdquo;
+    <section
+      id="profile"
+      aria-labelledby="profile-heading"
+      className="bg-bg-primary text-ink-primary border-b border-border-structural"
+    >
+      <div className="editorial-container editorial-section">
+        {/* Asymmetric 12-Column Editorial Profile Composition */}
+        <div className="editorial-grid items-start gap-y-10 lg:gap-x-12 xl:gap-x-16">
+          {/* Columns 1–4: Section Identity */}
+          <header className="col-span-4 md:col-span-6 lg:col-span-4 space-y-4">
+            <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
+              01 — Academic profile
             </p>
+            <h2
+              id="profile-heading"
+              className="type-section-heading font-normal text-ink-primary"
+            >
+              Academic profile
+            </h2>
+            <p className="font-editorial-sans text-[14px] text-ink-muted leading-relaxed max-w-[30ch]">
+              Chhatrapati Shahu Ji Maharaj University, Kanpur · Faculty reference{' '}
+              <span className="font-mono-archive text-[13px] text-ink-secondary">15971</span>
+            </p>
+          </header>
 
-            <div className="space-y-4 font-editorial-sans text-sm sm:text-base text-charcoal-muted font-light leading-relaxed">
-              <p>
-                Gayatri Rajpoot serves as an Assistant Professor in Computer Science at the University
-                Institute of Engineering and Technology (UIET), Chhatrapati Shahu Ji Maharaj University,
-                Kanpur. Her authenticated academic qualification is M.Tech.
+          {/* Columns 5–12: Academic Narrative, Register & Interests Index */}
+          <div className="col-span-4 md:col-span-6 lg:col-span-8 space-y-14 sm:space-y-16">
+            {/* Academic Narrative */}
+            <div className="space-y-6">
+              <p className="font-editorial-serif text-[clamp(1.375rem,1.25vw+0.95rem,1.875rem)] font-normal leading-[1.38] tracking-[-0.01em] text-ink-primary max-w-[38ch]">
+                {facultyData.name} is an {facultyData.designation} in the{' '}
+                {facultyData.department} at the University Institute of Engineering and Technology,
+                {` `}{facultyData.institution}.
               </p>
-              <p>
-                Her documented university research interests encompass Deep Learning, Machine Learning,
-                Artificial Intelligence, and Data Structures &amp; Algorithms. Recent scholarly
-                publications, conference presentations, and certifications emphasize Explainable AI
-                (XAI), CNN-Transformer and MobileNetV3 architectures, healthcare and solar fault
-                diagnostics, AI Agents, and Generative AI.
+
+              <p className="editorial-prose">
+                Her authenticated qualification is {facultyData.qualification}. Alongside her four
+                university-documented research interests, her certificate-supported publication,
+                conference presentation, and professional development records reflect work in
+                Explainable AI (XAI), CNN-Transformer and MobileNetV3 architectures, healthcare and
+                solar fault diagnostics, AI agents, and generative AI.
               </p>
             </div>
 
-            {/* Active Technical & Research Focus Tags */}
-            <div className="border border-paper-border bg-paper-surface/50 p-5 space-y-3">
-              <div className="font-mono-archive text-[10px] text-telemetry-cerulean uppercase tracking-widest font-semibold">
-                CORE RESEARCH &amp; TECHNICAL FOCUS AREAS
-              </div>
-              <div className="flex flex-wrap gap-2 font-mono-archive text-[11px]">
-                {facultyData.focusAreas.map((area) => (
+            {/* Institutional Register (Semantic Definition List) */}
+            <div>
+              <h3 className="font-editorial-sans text-meta font-medium text-ink-muted tracking-[0.04em] pb-3 border-b border-border-structural">
+                Institutional register
+              </h3>
+
+              <dl className="divide-y divide-border-structural border-b border-border-structural">
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline">
+                  <dt className="sm:col-span-4 font-editorial-sans text-[14px] text-ink-muted">
+                    Designation
+                  </dt>
+                  <dd className="sm:col-span-8 font-editorial-sans text-[16px] font-medium text-ink-primary">
+                    {facultyData.designation}
+                  </dd>
+                </div>
+
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline">
+                  <dt className="sm:col-span-4 font-editorial-sans text-[14px] text-ink-muted">
+                    Qualification
+                  </dt>
+                  <dd className="sm:col-span-8 font-editorial-sans text-[16px] font-medium text-ink-primary">
+                    {facultyData.qualification}
+                  </dd>
+                </div>
+
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline">
+                  <dt className="sm:col-span-4 font-editorial-sans text-[14px] text-ink-muted">
+                    Department
+                  </dt>
+                  <dd className="sm:col-span-8 font-editorial-sans text-[16px] text-ink-primary">
+                    {facultyData.department}
+                  </dd>
+                </div>
+
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline">
+                  <dt className="sm:col-span-4 font-editorial-sans text-[14px] text-ink-muted">
+                    Institution
+                  </dt>
+                  <dd className="sm:col-span-8 font-editorial-sans text-[16px] text-ink-primary space-y-1">
+                    <div>{facultyData.constituentUnit}</div>
+                    <div className="text-ink-secondary">{facultyData.institution}</div>
+                    <div className="text-[14px] text-ink-muted">{facultyData.campusLocation}</div>
+                  </dd>
+                </div>
+
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline">
+                  <dt className="sm:col-span-4 font-editorial-sans text-[14px] text-ink-muted">
+                    Faculty reference
+                  </dt>
+                  <dd className="sm:col-span-8 font-mono-archive text-[14px] text-ink-primary">
+                    CSJMU ID 15971
+                  </dd>
+                </div>
+
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline">
+                  <dt className="sm:col-span-4 font-editorial-sans text-[14px] text-ink-muted">
+                    Official profile
+                  </dt>
+                  <dd className="sm:col-span-8 font-editorial-sans text-[15px] min-w-0">
+                    <a
+                      href={facultyData.officialProfileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline break-words transition-colors duration-micro ease-editorial"
+                    >
+                      csjmu.ac.in/all-faculty/gayatri-rajpoot/ ↗
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline">
+                  <dt className="sm:col-span-4 font-editorial-sans text-[14px] text-ink-muted">
+                    Institutional email
+                  </dt>
+                  <dd className="sm:col-span-8 font-editorial-sans text-[15px] min-w-0">
+                    <a
+                      href={`mailto:${facultyData.officialEmail}`}
+                      className="text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline break-all transition-colors duration-micro ease-editorial"
+                    >
+                      {facultyData.officialEmail}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+
+              <p className="font-editorial-sans text-[13px] text-ink-muted leading-relaxed mt-4 max-w-[62ch]">
+                Affiliation note: NIT Jalandhar appears exclusively as the presenter affiliation on
+                the ICICCC-2026 conference presentation certificate and is annotated separately in
+                the publications record.
+              </p>
+            </div>
+
+            {/* Documented Research Interests Index */}
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-4 pb-3 border-b border-border-structural">
+                <h3 className="font-editorial-sans text-meta font-medium text-ink-muted tracking-[0.04em]">
+                  Documented research interests
+                </h3>
+                <Link
+                  href="/research"
+                  className="group inline-flex items-center gap-1.5 font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover transition-colors duration-micro ease-editorial"
+                >
+                  <span>View research overview</span>
                   <span
-                    key={area}
-                    className="px-2.5 py-1 bg-paper-base border border-paper-border text-charcoal-ink font-medium"
+                    aria-hidden="true"
+                    className="transition-transform duration-micro ease-editorial group-hover:translate-x-0.5"
                   >
-                    {area}
+                    →
                   </span>
-                ))}
+                </Link>
               </div>
-            </div>
 
-            <div className="p-4 bg-paper-surface border border-paper-border font-mono-archive text-xs text-charcoal-muted flex items-start gap-3">
-              <span className="text-telemetry-cerulean font-bold">●</span>
-              <div className="space-y-1">
-                <span className="font-semibold text-charcoal-ink uppercase tracking-wider block">
-                  OFFICIAL INSTITUTIONAL DOSSIER &amp; AFFILIATION CLARIFICATION
-                </span>
-                <span className="block">
-                  Primary university record:{' '}
-                  <a
-                    href={facultyData.officialProfileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-telemetry-cerulean hover:underline"
-                  >
-                    csjmu.ac.in/all-faculty/gayatri-rajpoot/ ↗
-                  </a>
-                </span>
-                <span className="block text-[11px] text-slate-600">
-                  Note: NIT Jalandhar appears exclusively as the presenter affiliation on the
-                  ICICCC-2026 conference presentation certificate and is annotated there accordingly.
-                </span>
-              </div>
+              <ol className="divide-y divide-border-structural border-b border-border-structural">
+                {researchInterestsList.map((interest) => (
+                  <li key={interest.id}>
+                    <Link
+                      href={`/observatory?domain=${interest.observatoryDomainId}`}
+                      className="group flex items-baseline justify-between gap-4 py-4 sm:py-5 min-h-[48px] transition-colors duration-micro ease-editorial"
+                    >
+                      <span className="flex items-baseline gap-4 sm:gap-6 min-w-0">
+                        <span className="font-mono-archive text-[13px] text-ink-muted tabular-nums shrink-0">
+                          {interest.number}
+                        </span>
+                        <span className="font-editorial-serif text-[21px] sm:text-[25px] leading-snug text-ink-primary group-hover:text-accent-primary transition-colors duration-micro ease-editorial">
+                          {interest.title}
+                        </span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 font-editorial-sans text-[13px] text-ink-muted group-hover:text-accent-primary shrink-0 transition-colors duration-micro ease-editorial">
+                        <span className="hidden sm:inline">Observatory</span>
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform duration-micro ease-editorial group-hover:translate-x-0.5"
+                        >
+                          →
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="font-editorial-sans text-[13px] text-ink-muted leading-relaxed mt-4 max-w-[62ch]">
+                Listed areas correspond to the official CSJMU faculty portal record. Observatory
+                links provide general disciplinary context rather than claims of completed personal
+                projects.
+              </p>
             </div>
           </div>
         </div>
+
+        {/* Restrained Editorial Source Notes */}
+        <IntegrityPolicy />
       </div>
     </section>
   );

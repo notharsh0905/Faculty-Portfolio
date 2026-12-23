@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { ScrollTracker } from '@/components/layout/ScrollTracker';
 
 export const metadata: Metadata = {
   title: 'Gayatri Rajpoot — Assistant Professor, CSJMU Kanpur | Academic Portfolio',
@@ -26,6 +25,10 @@ export const metadata: Metadata = {
     'Machine Learning',
   ],
   authors: [{ name: 'Gayatri Rajpoot' }],
+  icons: {
+    icon: [{ url: '/icons/gr-monogram.svg', type: 'image/svg+xml' }],
+    shortcut: '/icons/gr-monogram.svg',
+  },
   openGraph: {
     title: 'Gayatri Rajpoot, M.Tech — Assistant Professor, UIET CSJMU Kanpur',
     description:
@@ -69,7 +72,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-immersive-bg text-ink-primary font-editorial-sans antialiased selection:bg-accent-primary selection:text-white">
+      <body className="bg-bg-primary text-ink-primary font-editorial-sans antialiased selection:bg-accent-primary selection:text-white">
         {/* Accessibility Skip Link */}
         <a
           href="#main-content"
@@ -78,7 +81,6 @@ export default function RootLayout({
           Skip to main academic content
         </a>
 
-        <ScrollTracker />
         <Header />
         <main id="main-content">{children}</main>
         <Footer />

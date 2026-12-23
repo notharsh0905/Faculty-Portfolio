@@ -1,51 +1,65 @@
 import React from 'react';
 import { methodologyStages, methodologyNotice } from '@/content/research';
-import { SectionLabel } from '@/components/ui/SectionLabel';
 
 export const Methodology: React.FC = () => {
   return (
     <section
-      className="py-20 sm:py-28 border-b border-paper-border relative bg-paper-surface/30"
       id="methodology"
+      aria-labelledby="methodology-heading"
+      className="bg-bg-primary text-ink-primary"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionLabel
-          category="Methodological Framework // Computational Progression"
-          title={methodologyNotice.title}
-          classification={methodologyNotice.subtitle}
-        />
-
-        {/* Methodology Integrity Disclaimer Banner */}
-        <div className="p-4 bg-paper-base border border-paper-border font-mono-archive text-xs text-charcoal-muted mb-8 flex items-start gap-3">
-          <span className="text-telemetry-cerulean font-bold">ℹ</span>
-          <p>
-            <span className="font-semibold text-charcoal-ink uppercase">METHODOLOGY SPECIFICATION:</span>{' '}
-            {methodologyNotice.disclaimer}
-          </p>
-        </div>
-
-        {/* 6-Stage Illustrative Analytical Workflow Sequence */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 relative">
-          {methodologyStages.map((stage) => (
-            <div
-              key={stage.number}
-              className="border border-paper-border p-5 bg-paper-base space-y-3 coord-mark coord-tl"
+      <div className="editorial-container editorial-section">
+        <div className="editorial-grid items-start gap-y-10 lg:gap-x-12 xl:gap-x-16">
+          {/* Header Column */}
+          <header className="col-span-4 md:col-span-6 lg:col-span-4 space-y-4">
+            <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
+              General framework
+            </p>
+            <h2
+              id="methodology-heading"
+              className="type-section-heading font-normal text-ink-primary"
             >
-              <div className="flex items-center justify-between font-mono-archive text-xs text-telemetry-cerulean font-semibold">
-                <span>STAGE {stage.number}</span>
-                <span className="text-slate-400 font-normal uppercase text-[10px]">PHASE</span>
-              </div>
-              <h3 className="font-editorial-serif text-lg text-charcoal-ink font-medium">
-                {stage.title}
-              </h3>
-              <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed font-light">
-                {stage.description}
-              </p>
-              <div className="pt-2 border-t border-paper-border font-mono-archive text-[10px] text-slate-400 truncate">
-                SPEC: {stage.input}
-              </div>
-            </div>
-          ))}
+              Computational methodology
+            </h2>
+            <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[34ch]">
+              {methodologyNotice.disclaimer}
+            </p>
+          </header>
+
+          {/* Editorial Numbered Sequence (Clean hairline timeline, zero repetitive cards) */}
+          <div className="col-span-4 md:col-span-6 lg:col-span-8">
+            <ol className="relative divide-y divide-border-structural border-y border-border-structural">
+              {methodologyStages.map((stage, idx) => (
+                <li
+                  key={stage.number}
+                  className="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
+                >
+                  <div className="sm:col-span-4 flex items-baseline gap-4">
+                    <span className="font-mono-archive text-[13px] text-accent-primary tabular-nums shrink-0">
+                      {stage.number}
+                    </span>
+                    <h3 className="font-editorial-serif text-[23px] sm:text-[26px] leading-tight text-ink-primary font-normal">
+                      {stage.title}
+                    </h3>
+                  </div>
+
+                  <div className="sm:col-span-8 space-y-2 pl-8 sm:pl-0">
+                    <p className="font-editorial-sans text-[15px] sm:text-[16px] text-ink-secondary leading-[1.65] max-w-[58ch]">
+                      {stage.description}
+                    </p>
+                    <p className="font-mono-archive text-[12px] text-ink-muted flex items-center gap-2">
+                      <span>Output: {stage.input.toLowerCase()}</span>
+                      {idx < methodologyStages.length - 1 && (
+                        <span aria-hidden="true" className="text-border-structural">
+                          → Stage 0{idx + 2}
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

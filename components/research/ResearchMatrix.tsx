@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { analyticalMatrix } from '@/content/research';
-import { SectionLabel } from '@/components/ui/SectionLabel';
 
 export const ResearchMatrix: React.FC = () => {
   const [expandedRowId, setExpandedRowId] = useState<string | null>(null);
@@ -13,133 +12,111 @@ export const ResearchMatrix: React.FC = () => {
   };
 
   return (
-    <section className="border-b border-paper-border py-20 sm:py-28 relative" id="matrix">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionLabel
-          category="Methodological Index // Research Matrix"
-          title="Academic Research Index"
-          classification="STRUCTURED TAXONOMY // EXPANDABLE LEDGER"
-        />
+    <section
+      id="matrix"
+      aria-labelledby="research-matrix-heading"
+      className="bg-bg-primary text-ink-primary border-b border-border-structural"
+    >
+      <div className="editorial-container editorial-section">
+        <header className="editorial-grid items-end gap-y-4 mb-12">
+          <div className="col-span-4 md:col-span-6 lg:col-span-7 space-y-3">
+            <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
+              Research index
+            </p>
+            <h2
+              id="research-matrix-heading"
+              className="type-section-heading font-normal text-ink-primary"
+            >
+              Domains &amp; exploration alignment
+            </h2>
+          </div>
+          <p className="col-span-4 md:col-span-6 lg:col-span-5 font-editorial-sans text-[14px] text-ink-muted leading-relaxed lg:text-right">
+            Cross-reference of university-documented research domains with conceptual study themes.
+            Select any domain button to read additional notes.
+          </p>
+        </header>
 
-        {/* Academic Research Index Table */}
-        <div className="border border-paper-border bg-paper-base overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left font-mono-archive text-xs border-collapse">
-              <thead>
-                <tr className="bg-paper-surface border-b border-paper-border text-[11px] text-charcoal-muted uppercase tracking-wider">
-                  <th className="p-4 sm:px-6 font-semibold">Domain</th>
-                  <th className="p-4 sm:px-6 font-semibold">Classification</th>
-                  <th className="p-4 sm:px-6 font-semibold">Domain Context</th>
-                  <th className="p-4 sm:px-6 font-semibold">Portfolio Exploration</th>
-                  <th className="p-4 sm:px-6 font-semibold text-right">Status / Expand</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-paper-border font-editorial-sans text-xs">
-                {analyticalMatrix.map((row) => {
-                  const isExpanded = expandedRowId === row.id;
+        {/* Semantic Table (Native table semantics preserved — no role="button" on <tr>) */}
+        <div className="overflow-x-auto border-y border-border-structural">
+          <table className="w-full min-w-[680px] text-left border-collapse">
+            <thead>
+              <tr className="border-b border-border-structural text-[13px] font-editorial-sans font-medium text-ink-muted">
+                <th scope="col" className="py-4 pr-6 font-medium">
+                  Research domain
+                </th>
+                <th scope="col" className="py-4 pr-6 font-medium">
+                  Disciplinary context
+                </th>
+                <th scope="col" className="py-4 pr-6 font-medium">
+                  Related exploration theme
+                </th>
+                <th scope="col" className="py-4 text-right font-medium">
+                  Notes
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-structural">
+              {analyticalMatrix.map((row) => {
+                const isExpanded = expandedRowId === row.id;
+                const detailsId = `matrix-details-${row.id}`;
 
-                  return (
-                    <React.Fragment key={row.id}>
-                      <tr
-                        onClick={() => toggleRow(row.id)}
-                        className={`cursor-pointer transition-colors ${
-                          isExpanded
-                            ? 'bg-paper-surface/60'
-                            : 'hover:bg-paper-surface/40'
-                        }`}
-                        role="button"
-                        aria-expanded={isExpanded}
-                        tabIndex={0}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            toggleRow(row.id);
-                          }
-                        }}
+                return (
+                  <React.Fragment key={row.id}>
+                    <tr className={isExpanded ? 'bg-surface-secondary' : ''}>
+                      <th
+                        scope="row"
+                        className="py-5 pr-6 font-editorial-serif text-[19px] font-normal text-ink-primary align-top"
                       >
-                        <td className="p-4 sm:px-6 font-mono-archive text-xs text-charcoal-ink font-semibold whitespace-nowrap">
-                          {row.domain}
-                        </td>
-                        <td className="p-4 sm:px-6 font-mono-archive text-[10px] text-slate-500 uppercase">
-                          {row.classification}
-                        </td>
-                        <td className="p-4 sm:px-6 text-charcoal-muted max-w-xs truncate font-light">
-                          {row.domainContext}
-                        </td>
-                        <td className="p-4 sm:px-6 text-charcoal-muted max-w-xs truncate font-light">
-                          {row.portfolioExploration}
-                        </td>
-                        <td className="p-4 sm:px-6 font-mono-archive text-[10px] text-right whitespace-nowrap">
-                          <span className="inline-flex items-center gap-2">
-                            <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200">
-                              {row.statusTag}
-                            </span>
-                            <span className="text-telemetry-cerulean font-bold">
-                              {isExpanded ? '−' : '+'}
-                            </span>
-                          </span>
+                        {row.domain}
+                      </th>
+                      <td className="py-5 pr-6 font-editorial-sans text-[14px] text-ink-secondary leading-[1.6] align-top max-w-[30ch]">
+                        {row.domainContext}
+                      </td>
+                      <td className="py-5 pr-6 font-editorial-sans text-[14px] text-ink-secondary leading-[1.6] align-top max-w-[28ch]">
+                        {row.portfolioExploration}
+                      </td>
+                      <td className="py-5 text-right align-top whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => toggleRow(row.id)}
+                          aria-expanded={isExpanded}
+                          aria-controls={detailsId}
+                          className="inline-flex items-center gap-1.5 min-h-[40px] px-2 font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover transition-colors duration-micro ease-editorial"
+                        >
+                          <span>{isExpanded ? 'Hide' : 'Details'}</span>
+                          <span aria-hidden="true">{isExpanded ? '−' : '+'}</span>
+                        </button>
+                      </td>
+                    </tr>
+
+                    {isExpanded && (
+                      <tr id={detailsId} className="bg-surface-secondary">
+                        <td colSpan={4} className="py-5 px-4 sm:px-6">
+                          <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+                            <div className="space-y-1.5 max-w-[68ch]">
+                              <p className="font-editorial-sans text-[12px] font-medium text-ink-muted tracking-[0.03em]">
+                                Record basis: CSJMU faculty portal (ID 15971)
+                              </p>
+                              <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65]">
+                                {row.extendedDetails}
+                              </p>
+                            </div>
+                            <Link
+                              href={`/observatory?domain=${row.observatoryDomainId}`}
+                              className="inline-flex items-center gap-1.5 shrink-0 font-editorial-sans text-[14px] font-medium text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline"
+                            >
+                              <span>Open in Observatory</span>
+                              <span aria-hidden="true">→</span>
+                            </Link>
+                          </div>
                         </td>
                       </tr>
-
-                      {/* Expandable Ledger Row */}
-                      {isExpanded && (
-                        <tr className="bg-paper-surface/30">
-                          <td colSpan={5} className="p-6 sm:px-10 border-b border-paper-border space-y-4">
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono-archive text-xs">
-                              <div className="space-y-1">
-                                <div className="text-[10px] text-telemetry-cerulean uppercase tracking-widest font-semibold">
-                                  DISCIPLINARY CONTEXT
-                                </div>
-                                <p className="font-editorial-sans text-xs text-charcoal-ink leading-relaxed">
-                                  {row.domainContext}
-                                </p>
-                              </div>
-
-                              <div className="space-y-1">
-                                <div className="text-[10px] text-telemetry-cerulean uppercase tracking-widest font-semibold">
-                                  PORTFOLIO INQUIRY THEME
-                                </div>
-                                <p className="font-editorial-sans text-xs text-charcoal-ink leading-relaxed">
-                                  {row.portfolioExploration}
-                                </p>
-                              </div>
-
-                              <div className="space-y-2 flex flex-col justify-between">
-                                <div>
-                                  <div className="text-[10px] text-telemetry-cerulean uppercase tracking-widest font-semibold mb-1">
-                                    SPATIAL REPOSITORY LINK
-                                  </div>
-                                  <Link
-                                    href={`/observatory?domain=${row.observatoryDomainId}`}
-                                    className="inline-flex items-center gap-1.5 text-xs text-telemetry-cerulean hover:underline uppercase tracking-wider font-semibold"
-                                  >
-                                    <span>Open In Observatory</span>
-                                    <span>→</span>
-                                  </Link>
-                                </div>
-                                <div className="text-[10px] text-slate-500">
-                                  STATUS: VERIFIED ON UNIVERSITY REGISTER
-                                </div>
-                              </div>
-                            </div>
-
-                            <div className="pt-2 text-xs font-editorial-sans text-charcoal-muted leading-relaxed border-t border-paper-border/60">
-                              {row.extendedDetails}
-                            </div>
-                          </td>
-                        </tr>
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="pt-4 font-mono-archive text-[11px] text-slate-500 flex items-center justify-between">
-          <span>INTERACTION // CLICK ROW TO EXPAND ACADEMIC SPECIFICATION LEDGER</span>
-          <span className="hidden sm:inline-block">SOURCE // CSJMU REGISTER ID: 15971</span>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

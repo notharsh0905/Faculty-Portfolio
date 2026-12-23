@@ -187,8 +187,7 @@ export const explorationsList: ResearchExploration[] = [
     targetApplication:
       'Clean energy infrastructure maintenance, solar farm efficiency retention, and defect localization.',
     imageRef: 'REF — PV-01',
-    imageSrc:
-      'https://lh3.googleusercontent.com/aida/AEtjO1WXC1Ke8reZxj9xtZqVxPULzyHYntvgBcuzlkwJAb21NKzMT_6Zr8MJVRQtgmvIZBI2OfRPvk9GDJdNH1Az7-q3JBG1UQD5sWmbojENcKShxAlkq5z-EEddyybye008TUzvHcFPfP_kRGKu8NBJjWE3bscyX46EtHvjkeywL2HI_j75UagqIsP2HdlWQ-IlH3gKimXqRFdNdZkRgzblm0ar60Lpz4bncXCIzdWdEpcPOY45wArcl3hQzDdo',
+    imageSrc: '/images/plate-solar-pv-01.webp',
     imageAlt:
       'Observation Plate PV-01: Photovoltaic silicon crystalline matrix with optical diagnostic inspection beam',
     imageCaption:
@@ -215,8 +214,7 @@ export const explorationsList: ResearchExploration[] = [
     targetApplication:
       'Autonomous wildfire early warning, ecological preservation, and disaster response alerting.',
     imageRef: 'REF — EN-02',
-    imageSrc:
-      'https://lh3.googleusercontent.com/aida/AEtjO1WUfzS-PoV5fifwXphTqrXI0bS5Vmy1wqaou5ZZaEO9x3sviqZIXyr5sAfyPnTwB-ySftu-XsN2YxjoyUeG2UO2McW_xiInm8CQg60I4-pRKoaGFYNOXZsMXArXRGzjbRDpUiR8vkxucU41-JuFsd1FHDQ0Nc2ryxezt2HewpXWjGYc_7IsQqIBHZZ5hiyuOuqFAyGbIcCPzdwk07-RAGzDrvbwOiDK-yXgkfro0B7iWIqFeBW40VGMJO9y',
+    imageSrc: '/images/plate-forest-fire-02.webp',
     imageAlt:
       'Observation Plate EN-02: Atmospheric high-altitude aerial view of forest canopy with nascent smoke plume',
     imageCaption:
@@ -243,8 +241,7 @@ export const explorationsList: ResearchExploration[] = [
     targetApplication:
       'Smart campus security management, institutional monitoring, and automated spatial alerting.',
     imageRef: 'REF — SP-03',
-    imageSrc:
-      'https://lh3.googleusercontent.com/aida/AEtjO1WQODLe7X8rJgJzfGW4JmBgqd3uh0urqssftCQe5PAV644JskuKu3dpMFReltxbvtOAiPLXdpwdkDaH2wChDMMOASW-llsKYS7OJPki6SpTyljb1RdnhfdrK34JmAEYxsubcYbzXv9UYxa58YXvFvk0Uvw7uB7p9wKQjtMC4YBWZDMy23IfD0kfJUYhOvS5qrxgYlWJ9jGQ3H1KXhWrjLOaN1oFWKmQhtJLJcFKiZ1aTeIMU35DGZ2i04Ss',
+    imageSrc: '/images/plate-surveillance-03.webp',
     imageAlt:
       'Observation Plate SP-03: Computational spatial perception study with multi-angle perspective sightlines',
     imageCaption:

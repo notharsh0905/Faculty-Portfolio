@@ -1,79 +1,171 @@
 import React from 'react';
+import Link from 'next/link';
 import { coursesList, teachingContextNotice } from '@/content/teaching';
-import { SectionLabel } from '@/components/ui/SectionLabel';
 
-export const Pedagogy: React.FC = () => {
+interface PedagogyProps {
+  mode?: 'overview' | 'full';
+}
+
+export const Pedagogy: React.FC<PedagogyProps> = ({ mode = 'full' }) => {
+  const isOverview = mode === 'overview';
+
   return (
-    <section className="py-20 sm:py-28 border-b border-paper-border" id="pedagogy">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionLabel
-          category="Curriculum Context // Institutional Syllabus"
-          title={teachingContextNotice.header}
-          classification={teachingContextNotice.subheading}
-        />
-
-        {/* Curricular Disclaimer Banner */}
-        <div className="p-4 bg-paper-surface border border-paper-border font-mono-archive text-xs text-charcoal-muted mb-8 flex items-start gap-3">
-          <span className="text-telemetry-cerulean font-bold">●</span>
-          <p>
-            <span className="font-semibold text-charcoal-ink uppercase">CURRICULUM SPECIFICATION:</span>{' '}
-            {teachingContextNotice.disclaimer}
-          </p>
-        </div>
-
-        {/* Curriculum Subjects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {coursesList.map((course) => (
-            <div
-              key={course.number}
-              className={`border border-paper-border bg-paper-surface/50 p-6 space-y-4 hover:border-telemetry-cerulean/50 transition-colors ${
-                course.isHighlighted ? 'ring-1 ring-emerald-600/30' : ''
-              }`}
+    <section
+      id="pedagogy"
+      aria-labelledby="pedagogy-heading"
+      className="bg-bg-primary text-ink-primary border-b border-border-structural"
+    >
+      <div className="editorial-container editorial-section">
+        <div className="editorial-grid items-start gap-y-10 lg:gap-x-12 xl:gap-x-16">
+          {/* Left Column: Section Identity & Provenance Caveat */}
+          <header className="col-span-4 md:col-span-6 lg:col-span-4 space-y-5">
+            <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
+              {isOverview ? '05 — Teaching & curriculum' : 'Departmental curriculum'}
+            </p>
+            <h2
+              id="pedagogy-heading"
+              className="type-section-heading font-normal text-ink-primary"
             >
-              <div className="flex items-center justify-between font-mono-archive text-xs">
-                <span className="text-telemetry-cerulean font-semibold">
-                  SUBJECT {course.number}
-                </span>
-                <span className="text-slate-400 text-[10px]">{course.area}</span>
-              </div>
-              <h3 className="font-editorial-serif text-2xl text-charcoal-ink font-normal">
-                {course.title}
-              </h3>
-              <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed font-light">
-                {course.description}
-              </p>
-              <div className="pt-3 border-t border-paper-border flex items-center justify-between font-mono-archive text-[10px] text-slate-500">
-                <span>{course.level}</span>
-                <span
-                  className={
-                    course.isHighlighted
-                      ? 'text-emerald-800 font-semibold'
-                      : 'text-slate-600'
-                  }
+              Teaching &amp; learning
+            </h2>
+            <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[36ch]">
+              {teachingContextNotice.disclaimer}
+            </p>
+            {isOverview && (
+              <div className="pt-1">
+                <Link
+                  href="/teaching"
+                  className="group inline-flex items-center gap-2 min-h-[44px] font-editorial-sans text-[15px] font-medium text-accent-primary hover:text-accent-hover transition-colors duration-micro ease-editorial"
                 >
-                  {course.status}
-                </span>
+                  <span>View curriculum overview</span>
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-micro ease-editorial group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </Link>
               </div>
-            </div>
-          ))}
+            )}
+          </header>
 
-          {/* Institutional Syllabus Archive Card */}
-          <div className="border border-dashed border-paper-border bg-paper-base p-6 space-y-4 flex flex-col justify-between">
-            <div className="space-y-2">
-              <span className="font-mono-archive text-xs text-slate-400 uppercase">
-                INSTITUTIONAL ARCHIVE
-              </span>
-              <h3 className="font-editorial-serif text-xl text-charcoal-ink font-normal">
-                Departmental Syllabus Context
-              </h3>
-              <p className="font-editorial-sans text-xs text-charcoal-muted leading-relaxed font-light">
-                Undergraduate instructional sequences are administered under the Department of
-                Computer Science at UIET, CSJM University, Kanpur.
+          {/* Right Column: Editorial Numbered Subject Index */}
+          <div className="col-span-4 md:col-span-6 lg:col-span-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-border-structural">
+              <p className="font-editorial-sans text-meta font-medium text-ink-muted tracking-[0.03em]">
+                Undergraduate syllabus subjects · UIET, CSJMU Kanpur
               </p>
+              <span className="font-mono-archive text-[12px] text-ink-muted">
+                0{coursesList.length} subjects
+              </span>
             </div>
-            <div className="font-mono-archive text-[10px] text-slate-400 border-t border-paper-border pt-3">
-              UIET CSJMU · DEPARTMENTAL CURRICULUM
-            </div>
+
+            <ol className="divide-y divide-border-structural border-b border-border-structural">
+              {coursesList.map((course) => {
+                const discipline = course.area
+                  .toLowerCase()
+                  .replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+                return (
+                  <li key={course.number} className="py-5 sm:py-6">
+                    {isOverview ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                        <div className="sm:col-span-6 flex items-baseline gap-4">
+                          <span className="font-mono-archive text-[13px] text-ink-muted tabular-nums shrink-0">
+                            {course.number}
+                          </span>
+                          <h3 className="font-editorial-serif text-[22px] sm:text-[24px] leading-snug text-ink-primary font-normal">
+                            {course.title}
+                          </h3>
+                        </div>
+                        <div className="sm:col-span-6 pl-8 sm:pl-0 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                          <span className="font-editorial-sans text-[14px] text-ink-secondary">
+                            {discipline}
+                          </span>
+                          {course.isHighlighted && (
+                            <span className="font-editorial-sans text-[12px] text-accent-primary font-medium">
+                              Aligned with research interest
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <details className="group">
+                        <summary className="cursor-pointer list-none grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline [&::-webkit-details-marker]:hidden">
+                          <div className="md:col-span-6 flex items-baseline gap-4">
+                            <span className="font-mono-archive text-[13px] text-ink-muted tabular-nums shrink-0">
+                              {course.number}
+                            </span>
+                            <h3 className="font-editorial-serif text-[24px] sm:text-[28px] leading-tight text-ink-primary font-normal group-hover:text-accent-primary transition-colors duration-micro ease-editorial">
+                              {course.title}
+                            </h3>
+                          </div>
+                          <div className="md:col-span-6 pl-8 md:pl-0 flex items-baseline justify-between gap-4">
+                            <span className="font-editorial-sans text-[14px] text-ink-muted">
+                              {discipline}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 font-editorial-sans text-[13px] font-medium text-accent-primary shrink-0">
+                              <span className="group-open:hidden">Read</span>
+                              <span className="hidden group-open:inline">Close</span>
+                              <svg
+                                className="w-3.5 h-3.5 transition-transform duration-standard ease-editorial group-open:rotate-180"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="M4 6l4 4 4-4"
+                                  stroke="currentColor"
+                                  strokeWidth="1.5"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </span>
+                          </div>
+                        </summary>
+
+                        <div className="mt-4 pl-0 md:pl-10 space-y-4 max-w-[64ch]">
+                          <p className="font-editorial-sans text-[16px] text-ink-secondary leading-[1.68]">
+                            {course.description}
+                          </p>
+                          <dl className="flex flex-wrap gap-x-8 gap-y-2 pt-3 border-t border-border-structural font-editorial-sans text-[13px]">
+                            <div className="flex gap-2">
+                              <dt className="text-ink-muted">Level:</dt>
+                              <dd className="text-ink-primary">Undergraduate syllabus</dd>
+                            </div>
+                            <div className="flex gap-2">
+                              <dt className="text-ink-muted">Classification:</dt>
+                              <dd className="text-ink-primary">
+                                {course.isHighlighted
+                                  ? 'Curriculum subject · Aligned with documented research interest'
+                                  : 'General curriculum context'}
+                              </dd>
+                            </div>
+                          </dl>
+                          {course.isHighlighted && (
+                            <p className="font-editorial-sans text-[14px]">
+                              <Link
+                                href="/observatory?domain=data-structures-algorithms"
+                                className="text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline"
+                              >
+                                Explore Data Structures &amp; Algorithms in Observatory →
+                              </Link>
+                            </p>
+                          )}
+                        </div>
+                      </details>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+
+            <p className="font-editorial-sans text-[13px] text-ink-muted leading-relaxed mt-5 max-w-[64ch]">
+              Source note: Listed subjects document departmental curriculum scope at UIET, CSJMU
+              Kanpur. They do not represent confirmed personal teaching allocations or semester
+              assignments.
+            </p>
           </div>
         </div>
       </div>

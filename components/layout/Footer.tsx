@@ -2,70 +2,104 @@ import React from 'react';
 import Link from 'next/link';
 import { facultyData } from '@/content/faculty';
 
+const footerLinks = [
+  { label: 'Profile', href: '/#profile' },
+  { label: 'Research', href: '/research' },
+  { label: 'Teaching', href: '/teaching' },
+  { label: 'Archive', href: '/archive' },
+  { label: 'Observatory', href: '/observatory' },
+  { label: 'Contact', href: '/#contact' },
+];
+
 export const Footer: React.FC = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer
-      className="bg-obsidian-surface border-t border-grid-dark/80 text-slate-400 py-14 font-mono-archive text-xs"
       role="contentinfo"
+      data-surface="immersive"
+      className="bg-ink-primary text-immersive-fg border-t border-immersive-border"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-        <div className="space-y-2">
-          <div className="text-white font-editorial-serif text-xl tracking-normal">
-            {facultyData.name}, {facultyData.qualification}
-          </div>
-          <div className="text-[11px] text-slate-400 leading-relaxed">
-            {facultyData.designation} · Department of Computer Science
-            <br />
-            {facultyData.constituentUnit} · {facultyData.institution}
-            <br />
-            Official Email:{' '}
-            <a
-              className="text-telemetry-cyan hover:underline"
-              href={`mailto:${facultyData.officialEmail}`}
+      <div className="editorial-container py-16 sm:py-20 lg:py-24">
+        {/* Monograph Colophon Top Band */}
+        <div className="editorial-grid items-start gap-y-12 lg:gap-x-12">
+          {/* Identity Wordmark & Institutional Attribution */}
+          <div className="col-span-4 md:col-span-6 lg:col-span-7 space-y-5">
+            <Link
+              href="/"
+              className="inline-block font-editorial-serif text-[clamp(2.25rem,3.6vw+1rem,3.75rem)] leading-[1.02] tracking-[-0.025em] font-normal text-immersive-fg hover:text-scientific-highlight transition-colors duration-micro ease-editorial"
             >
-              {facultyData.officialEmail}
-            </a>
+              {facultyData.name}
+            </Link>
+
+            <div className="space-y-1 font-editorial-sans text-[15px] text-immersive-muted leading-[1.6] max-w-[52ch]">
+              <p>
+                {facultyData.designation} · {facultyData.qualification} · {facultyData.department}
+              </p>
+              <p>
+                {facultyData.constituentUnit}, {facultyData.institution}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 font-editorial-sans text-[14px]">
+              <a
+                href={`mailto:${facultyData.officialEmail}`}
+                className="text-scientific-highlight hover:underline underline-offset-4 break-all"
+              >
+                {facultyData.officialEmail}
+              </a>
+              <a
+                href={facultyData.officialProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-immersive-muted hover:text-immersive-fg underline-offset-4 hover:underline transition-colors"
+              >
+                Official CSJMU profile ↗
+              </a>
+            </div>
           </div>
-          <div className="text-[10px] text-slate-500 pt-1">
-            Institutional Registry:{' '}
-            <a
-              className="text-slate-400 hover:underline"
-              href={facultyData.officialProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              csjmu.ac.in/all-faculty/gayatri-rajpoot/ ↗
-            </a>
-          </div>
+
+          {/* Restrained Navigation Index */}
+          <nav
+            aria-label="Footer Navigation"
+            className="col-span-4 md:col-span-6 lg:col-span-5 lg:justify-self-end w-full lg:w-auto"
+          >
+            <p className="font-editorial-sans text-[12px] font-medium text-immersive-muted tracking-[0.04em] mb-4">
+              Monograph index
+            </p>
+            <ul className="grid grid-cols-2 gap-x-10 gap-y-1">
+              {footerLinks.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center min-h-[40px] font-editorial-sans text-[15px] text-immersive-fg hover:text-scientific-highlight transition-colors duration-micro ease-editorial"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        <div className="flex flex-col md:items-end gap-3 font-mono-archive text-[11px] uppercase tracking-wider text-slate-400">
-          <div className="flex flex-wrap gap-5">
-            <Link className="hover:text-white transition-colors" href="/#profile">
-              Profile
-            </Link>
-            <Link className="hover:text-white transition-colors" href="/#publications">
-              Publications
-            </Link>
-            <Link className="hover:text-white transition-colors" href="/#credentials">
-              Awards
-            </Link>
-            <Link className="hover:text-white transition-colors" href="/research">
-              Research
-            </Link>
-            <Link className="hover:text-white transition-colors" href="/teaching">
-              Pedagogy
-            </Link>
-            <Link className="hover:text-white transition-colors" href="/archive">
-              Archive
-            </Link>
-            <Link className="text-telemetry-cyan hover:underline transition-colors" href="/observatory">
-              Research Observatory (3D) →
-            </Link>
-          </div>
-          <div className="text-[10px] text-slate-600">
-            CHHATRAPATI SHAHU JI MAHARAJ UNIVERSITY, KANPUR · ACADEMIC RECORD
-          </div>
+        {/* Bottom Colophon Attribution & Back-to-Top */}
+        <div className="mt-14 pt-6 border-t border-immersive-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-editorial-sans text-[13px] text-immersive-muted">
+          <p>
+            © {currentYear} {facultyData.name} · Academic portfolio (not an official
+            university-operated website)
+          </p>
+          <a
+            href="#main-content"
+            className="group inline-flex items-center gap-1.5 min-h-[40px] text-immersive-fg hover:text-scientific-highlight transition-colors duration-micro ease-editorial self-start sm:self-auto"
+          >
+            <span>Back to top</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-micro ease-editorial group-hover:-translate-y-0.5"
+            >
+              ↑
+            </span>
+          </a>
         </div>
       </div>
     </footer>

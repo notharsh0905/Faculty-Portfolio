@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 interface RailItem {
   id: string;
@@ -24,9 +25,12 @@ const railItems: RailItem[] = [
 ];
 
 export const ScrollTracker: React.FC = () => {
+  const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<string>('hero');
 
   useEffect(() => {
+    if (pathname !== '/') return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -44,7 +48,12 @@ export const ScrollTracker: React.FC = () => {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
+
+  // Prevent rendering on routes where homepage section anchors do not exist
+  if (pathname !== '/') {
+    return null;
+  }
 
   return (
     <aside
