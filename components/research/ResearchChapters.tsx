@@ -72,21 +72,18 @@ export const ResearchChapters: React.FC<ResearchChaptersProps> = ({
       aria-labelledby="explorations-heading"
       className="bg-surface-document text-ink-primary border-b border-border-structural"
     >
-      <div className="editorial-container editorial-section">
+      <div className="editorial-container band-editorial">
         {/* Section Editorial Opening */}
-        <header className="editorial-grid items-end gap-y-6 pb-12 sm:pb-16 border-b border-border-structural">
-          <div className="col-span-4 md:col-span-6 lg:col-span-7 space-y-3">
-            <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
-              Conceptual explorations
-            </p>
+        <header className="editorial-grid items-end gap-y-5 pb-10 sm:pb-12 border-b border-border-structural">
+          <div className="col-span-4 md:col-span-6 lg:col-span-7">
             <h2
               id="explorations-heading"
-              className="type-page-heading font-normal text-ink-primary"
+              className="type-section font-normal text-ink-primary"
             >
               Applied study themes
             </h2>
           </div>
-          <p className="col-span-4 md:col-span-6 lg:col-span-5 font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[44ch] lg:justify-self-end">
+          <p className="col-span-4 md:col-span-6 lg:col-span-5 font-editorial-sans text-[15px] text-ink-secondary leading-[1.62] max-w-[44ch] lg:justify-self-end">
             Three problem formulations developed as conceptual context for this portfolio. Any
             accompanying visuals are illustrative and do not represent experimental photographs,
             measured datasets, or published results.
@@ -97,7 +94,7 @@ export const ResearchChapters: React.FC<ResearchChaptersProps> = ({
         {showIndex && (
           <nav
             aria-label="Exploration Chapters"
-            className="hidden lg:flex items-center gap-10 py-4 border-b border-border-structural sticky top-[72px] z-20 bg-surface-document"
+            className="hidden lg:flex items-center gap-10 py-3.5 border-b border-border-structural sticky top-[72px] z-20 bg-surface-document"
           >
             {explorationsList.map((exp) => {
               const isActive = activeChapter === exp.id;
@@ -105,7 +102,7 @@ export const ResearchChapters: React.FC<ResearchChaptersProps> = ({
                 <a
                   key={exp.id}
                   href={`#${exp.id}`}
-                  className={`inline-flex items-baseline gap-2.5 font-editorial-sans text-[14px] py-1 transition-colors duration-micro ease-editorial ${
+                  className={`motion-underline motion-surface inline-flex items-baseline gap-2.5 font-editorial-sans text-[14px] py-1 ${
                     isActive
                       ? 'text-accent-primary font-medium'
                       : 'text-ink-muted hover:text-ink-primary'
@@ -133,7 +130,7 @@ export const ResearchChapters: React.FC<ResearchChaptersProps> = ({
               <article
                 key={exp.id}
                 id={exp.id}
-                className="research-chapter scroll-mt-28 py-16 sm:py-20 lg:py-24"
+                className="research-chapter scroll-mt-28 py-12 sm:py-16 lg:py-20"
               >
                 {isWideChapter ? (
                   /* Chapter 03: Wide plate above composed supporting text */
@@ -156,20 +153,23 @@ export const ResearchChapters: React.FC<ResearchChaptersProps> = ({
                           <button
                             type="button"
                             onClick={() => openInspectionModal(exp)}
-                            className="font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline"
+                            className="motion-underline motion-surface min-h-[44px] sm:min-h-[34px] font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover"
                           >
-                            Enlarge plate ↗
+                            Enlarge plate
                           </button>
                         )}
                       </figcaption>
                     </figure>
 
                     <div className="editorial-grid items-start gap-y-6 lg:gap-x-12">
-                      <div className="col-span-4 md:col-span-6 lg:col-span-5 space-y-3">
-                        <p className="font-mono-archive text-[13px] text-accent-primary tabular-nums">
-                          {exp.chapterNumber} — Conceptual theme
+                      <div className="col-span-4 md:col-span-6 lg:col-span-5 space-y-2.5">
+                        <p className="font-editorial-sans text-[13px] text-accent-primary">
+                          <span className="font-mono-archive tabular-nums mr-1.5">
+                            {exp.chapterNumber}
+                          </span>
+                          Conceptual theme
                         </p>
-                        <h3 className="type-section-heading font-normal text-ink-primary">
+                        <h3 className="type-compact font-normal text-ink-primary">
                           {exp.title}
                         </h3>
                       </div>
@@ -224,24 +224,27 @@ export const ResearchChapters: React.FC<ResearchChaptersProps> = ({
                           <button
                             type="button"
                             onClick={() => openInspectionModal(exp)}
-                            className="font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline"
+                            className="motion-underline motion-surface min-h-[44px] sm:min-h-[34px] font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover"
                           >
-                            Enlarge plate ↗
+                            Enlarge plate
                           </button>
                         )}
                       </figcaption>
                     </figure>
 
                     <div
-                      className={`col-span-4 md:col-span-6 lg:col-span-5 space-y-6 ${
+                      className={`col-span-4 md:col-span-6 lg:col-span-5 space-y-5 ${
                         isImageRight ? 'lg:order-1' : 'lg:order-2'
                       }`}
                     >
-                      <div className="space-y-3">
-                        <p className="font-mono-archive text-[13px] text-accent-primary tabular-nums">
-                          {exp.chapterNumber} — Conceptual theme
+                      <div className="space-y-2.5">
+                        <p className="font-editorial-sans text-[13px] text-accent-primary">
+                          <span className="font-mono-archive tabular-nums mr-1.5">
+                            {exp.chapterNumber}
+                          </span>
+                          Conceptual theme
                         </p>
-                        <h3 className="type-section-heading font-normal text-ink-primary">
+                        <h3 className="type-compact font-normal text-ink-primary">
                           {exp.title}
                         </h3>
                       </div>

@@ -97,40 +97,40 @@ const chronologyEntries: ChronologyEntry[] = [
 export const Timeline: React.FC = () => {
   return (
     <section
-      id="timeline"
+      id="chronology"
       aria-labelledby="chronology-heading"
-      className="bg-surface-secondary text-ink-primary border-b border-border-structural"
+      className="bg-surface-secondary text-ink-primary border-b border-border-structural scroll-mt-20"
     >
-      <div className="editorial-container editorial-section">
-        <div className="editorial-grid items-start gap-y-10 lg:gap-x-12 xl:gap-x-16">
+      <div className="editorial-container band-editorial">
+        <div className="editorial-grid items-start gap-y-8 lg:gap-x-10 xl:gap-x-14">
           {/* Header Column */}
-          <header className="col-span-4 md:col-span-6 lg:col-span-4 space-y-5">
-            <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
-              06 — Institutional record
+          <header className="col-span-4 md:col-span-6 lg:col-span-4 space-y-3.5">
+            <p className="type-meta-supporting text-accent-primary tracking-[0.04em]">
+              Chronological record
             </p>
             <h2
               id="chronology-heading"
-              className="type-section-heading font-normal text-ink-primary"
+              className="type-section font-normal text-ink-primary"
             >
               Academic chronology
             </h2>
-            <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[34ch]">
+            <p className="font-editorial-sans text-[14px] sm:text-[15px] text-ink-secondary leading-[1.6] max-w-[34ch]">
               Documented dates compiled strictly from the official CSJMU portal and primary
               certificates. Unverified entries are marked clearly; intermediate milestones and
               tenure duration are never inferred.
             </p>
           </header>
 
-          {/* Typeset Chronological Register */}
+          {/* Compact Typeset Chronological Register */}
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
             <ol className="divide-y divide-border-structural border-y border-border-structural">
               {chronologyEntries.map((entry) => (
                 <li
                   key={entry.id}
-                  className="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
+                  className="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
                 >
                   {/* Narrow Date Column */}
-                  <div className="sm:col-span-3 space-y-1">
+                  <div className="sm:col-span-3 space-y-0.5">
                     <div className="font-mono-archive text-[13px] text-ink-primary tabular-nums">
                       {entry.dateLabel}
                     </div>
@@ -144,14 +144,14 @@ export const Timeline: React.FC = () => {
                   </div>
 
                   {/* Event Title, Description & Source */}
-                  <div className="sm:col-span-9 space-y-2">
-                    <h3 className="font-editorial-serif text-[21px] sm:text-[24px] leading-snug text-ink-primary font-normal">
+                  <div className="sm:col-span-9 space-y-1.5">
+                    <h3 className="font-editorial-serif text-[20px] sm:text-[22px] leading-snug text-ink-primary font-normal">
                       {entry.title}
                     </h3>
-                    <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[60ch]">
+                    <p className="font-editorial-sans text-[14px] sm:text-[15px] text-ink-secondary leading-[1.6] max-w-[60ch]">
                       {entry.description}
                     </p>
-                    <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 pt-1 font-editorial-sans text-[13px]">
+                    <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 pt-0.5 font-editorial-sans text-[13px]">
                       <span className="text-ink-muted">Source: {entry.source}</span>
                       {entry.linkHref &&
                         (entry.external ? (
@@ -159,14 +159,14 @@ export const Timeline: React.FC = () => {
                             href={entry.linkHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline"
+                            className="motion-underline font-medium text-accent-primary hover:text-accent-hover"
                           >
                             {entry.linkLabel}
                           </a>
                         ) : (
                           <Link
                             href={entry.linkHref}
-                            className="font-medium text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline"
+                            className="motion-underline font-medium text-accent-primary hover:text-accent-hover"
                           >
                             {entry.linkLabel}
                           </Link>
@@ -180,28 +180,28 @@ export const Timeline: React.FC = () => {
         </div>
 
         {/* Institutional Structure Footnote Band */}
-        <div className="mt-14 pt-10 border-t border-border-structural grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="space-y-1.5">
-            <p className="font-editorial-sans text-[12px] font-medium text-ink-muted tracking-[0.03em]">
+        <div className="mt-10 pt-8 border-t border-border-structural grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="space-y-1">
+            <p className="font-editorial-sans text-[12px] font-medium text-ink-muted">
               Academic department
             </p>
-            <p className="font-editorial-serif text-[20px] text-ink-primary">
+            <p className="font-editorial-serif text-[19px] text-ink-primary">
               {facultyData.department}
             </p>
           </div>
-          <div className="space-y-1.5">
-            <p className="font-editorial-sans text-[12px] font-medium text-ink-muted tracking-[0.03em]">
+          <div className="space-y-1">
+            <p className="font-editorial-sans text-[12px] font-medium text-ink-muted">
               Constituent institute
             </p>
-            <p className="font-editorial-serif text-[20px] text-ink-primary">
+            <p className="font-editorial-serif text-[19px] text-ink-primary">
               {facultyData.constituentUnit}
             </p>
           </div>
-          <div className="space-y-1.5">
-            <p className="font-editorial-sans text-[12px] font-medium text-ink-muted tracking-[0.03em]">
+          <div className="space-y-1">
+            <p className="font-editorial-sans text-[12px] font-medium text-ink-muted">
               University
             </p>
-            <p className="font-editorial-serif text-[20px] text-ink-primary">
+            <p className="font-editorial-serif text-[19px] text-ink-primary">
               {facultyData.institution}
             </p>
             <p className="font-editorial-sans text-[13px] text-ink-muted">

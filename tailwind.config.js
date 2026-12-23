@@ -58,6 +58,12 @@ export default {
         body: ["var(--text-body)", { lineHeight: "1.68" }],
         ui: ["var(--text-ui)", { lineHeight: "1.5" }],
         meta: ["var(--text-meta)", { lineHeight: "1.45" }],
+        "type-monumental": ["var(--text-type-monumental)", { lineHeight: "0.96" }],
+        "type-feature": ["var(--text-type-feature)", { lineHeight: "1.04" }],
+        "type-section": ["var(--text-type-section)", { lineHeight: "1.1" }],
+        "type-compact": ["var(--text-type-compact)", { lineHeight: "1.18" }],
+        "type-entry": ["var(--text-type-entry)", { lineHeight: "1.25" }],
+        "type-meta": ["var(--text-type-meta)", { lineHeight: "1.45" }],
       },
       maxWidth: {
         editorial: "var(--container-editorial)",
@@ -67,6 +73,9 @@ export default {
       spacing: {
         gutter: "var(--gutter-editorial)",
         section: "var(--space-section)",
+        "band-compact": "var(--space-band-compact)",
+        "band-editorial": "var(--space-band-editorial)",
+        "band-feature": "var(--space-band-feature)",
       },
       borderRadius: {
         editorial: "var(--radius-editorial)",
@@ -75,7 +84,11 @@ export default {
       },
       transitionDuration: {
         micro: "var(--duration-micro)",
+        "micro-max": "var(--duration-micro-max)",
         standard: "var(--duration-standard)",
+        "standard-max": "var(--duration-standard-max)",
+        entrance: "var(--duration-entrance)",
+        "image-reveal": "var(--duration-image-reveal)",
         reveal: "var(--duration-reveal)",
         cinematic: "var(--duration-cinematic)",
       },

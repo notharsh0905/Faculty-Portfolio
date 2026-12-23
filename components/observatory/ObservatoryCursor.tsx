@@ -63,34 +63,30 @@ export const ObservatoryCursor: React.FC<ObservatoryCursorProps> = ({
     >
       {/* Center reticle dot */}
       <span
-        className={`w-1 h-1 rounded-full transition-transform duration-150 ${
-          isHoveringNode
-            ? 'bg-telemetry-highlight scale-150 shadow-[0_0_8px_#38bdf8]'
-            : 'bg-telemetry-cyan/80'
-        }`}
+        className={`w-1 h-1 rounded-full transition-transform duration-150 ${isHoveringNode
+          ? 'bg-telemetry-highlight scale-150 shadow-[0_0_8px_#38bdf8]'
+          : 'bg-telemetry-cyan/80'
+          }`}
       />
 
       {/* Crosshair precision ticks */}
       <span
-        className={`absolute w-3 h-[1px] bg-telemetry-cyan/60 transition-all duration-200 ${
-          isHoveringNode ? 'w-5 scale-125 bg-telemetry-highlight' : ''
-        }`}
+        className={`absolute w-3 h-[1px] bg-telemetry-cyan/60 transition-all duration-200 ${isHoveringNode ? 'w-5 scale-125 bg-telemetry-highlight' : ''
+          }`}
       />
       <span
-        className={`absolute h-3 w-[1px] bg-telemetry-cyan/60 transition-all duration-200 ${
-          isHoveringNode ? 'h-5 scale-125 bg-telemetry-highlight' : ''
-        }`}
+        className={`absolute h-3 w-[1px] bg-telemetry-cyan/60 transition-all duration-200 ${isHoveringNode ? 'h-5 scale-125 bg-telemetry-highlight' : ''
+          }`}
       />
 
       {/* Hover measurement circle */}
       <span
-        className={`absolute rounded-full border transition-all duration-300 ${
-          isClicking
-            ? 'w-7 h-7 border-telemetry-highlight/90 scale-90'
-            : isHoveringNode
+        className={`absolute rounded-full border transition-all duration-300 ${isClicking
+          ? 'w-7 h-7 border-telemetry-highlight/90 scale-90'
+          : isHoveringNode
             ? 'w-6 h-6 border-telemetry-cyan/80 scale-110 animate-spin-slow'
             : 'w-4 h-4 border-telemetry-cyan/25 scale-75'
-        }`}
+          }`}
         style={{ animationDuration: '8s' }}
       />
     </div>

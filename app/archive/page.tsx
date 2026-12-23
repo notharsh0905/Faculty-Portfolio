@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ScholarlyArchive } from '@/components/archive/ScholarlyArchive';
+import { Timeline } from '@/components/academic/Timeline';
 
 export const metadata: Metadata = {
   title: 'Scholarly Archive — Gayatri Rajpoot | CSJMU Kanpur',
@@ -33,12 +34,22 @@ export default function ArchivePage() {
           <p className="font-editorial-sans text-lead font-light text-ink-secondary leading-[1.58] max-w-[60ch]">
             A searchable index of primary certificate-supported publications, conference
             presentations, recognition, faculty development programmes, and technical training
-            records.
+            records, followed by the documented academic chronology.
           </p>
+
+          <nav aria-label="Archive Sections" className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 font-editorial-sans text-[14px]">
+            <a href="#archive" className="motion-underline text-accent-primary hover:text-accent-hover">
+              Document register ↓
+            </a>
+            <a href="#chronology" className="motion-underline text-accent-primary hover:text-accent-hover">
+              Academic chronology ↓
+            </a>
+          </nav>
         </div>
       </header>
 
       <ScholarlyArchive mode="full" />
+      <Timeline />
     </div>
   );
 }

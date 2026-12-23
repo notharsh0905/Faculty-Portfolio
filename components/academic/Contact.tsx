@@ -82,46 +82,37 @@ export const Contact: React.FC = () => {
       aria-labelledby="contact-heading"
       className="bg-bg-primary text-ink-primary"
     >
-      <div className="editorial-container editorial-section">
-        <div className="editorial-grid items-start gap-y-12 lg:gap-x-12 xl:gap-x-16">
-          {/* Left Column: Primary Institutional Contact & Address */}
-          <div className="col-span-4 md:col-span-6 lg:col-span-5 space-y-10">
-            <header className="space-y-4">
-              <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
-                08 — Correspondence
-              </p>
-              <h2
-                id="contact-heading"
-                className="type-section-heading font-normal text-ink-primary"
+      <div className="editorial-container band-compact">
+        <div className="editorial-grid items-start gap-y-8 lg:gap-x-12 xl:gap-x-16">
+          {/* Primary Correspondence Column */}
+          <div className="col-span-4 md:col-span-6 lg:col-span-7 space-y-5 min-w-0">
+            <h2
+              id="contact-heading"
+              className="type-section font-normal text-ink-primary"
+            >
+              Academic correspondence
+            </h2>
+
+            {/* Primary Email Action */}
+            <div className="space-y-3 pt-1 min-w-0">
+              <a
+                href={`mailto:${facultyData.officialEmail}`}
+                className="motion-underline inline-block max-w-full font-editorial-serif text-[clamp(1.2rem,1.4vw+0.88rem,1.875rem)] leading-snug text-ink-primary hover:text-accent-primary break-all select-all"
               >
-                Academic correspondence
-              </h2>
-              <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[40ch]">
-                For scholarly inquiries, academic collaboration, or departmental matters, please
-                write directly to the official institutional email address below.
-              </p>
-            </header>
-
-            {/* Primary Email Block */}
-            <div className="space-y-4 pt-6 border-t border-border-structural">
-              <p className="font-editorial-sans text-[12px] font-medium text-ink-muted tracking-[0.03em]">
-                Official institutional email
-              </p>
-              <p className="font-editorial-serif text-[clamp(1.25rem,1.2vw+0.9rem,1.7rem)] leading-snug text-ink-primary break-all select-all">
                 {facultyData.officialEmail}
-              </p>
+              </a>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
                 <a
                   href={`mailto:${facultyData.officialEmail}`}
-                  className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-subtle bg-accent-primary hover:bg-accent-hover text-white font-editorial-sans text-[14px] font-medium transition-colors duration-standard ease-editorial"
+                  className="motion-surface inline-flex items-center justify-center min-h-[44px] px-5 rounded-subtle bg-accent-primary hover:bg-accent-hover text-white font-editorial-sans text-[14px] font-medium"
                 >
-                  Write directly ↗
+                  Write directly
                 </a>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-subtle border border-border-structural bg-surface-document text-ink-primary hover:border-accent-primary hover:text-accent-primary font-editorial-sans text-[14px] font-medium transition-colors duration-micro ease-editorial"
+                  className="motion-surface inline-flex items-center justify-center min-h-[44px] px-4 rounded-subtle border border-border-structural bg-surface-document text-ink-primary hover:border-accent-primary hover:text-accent-primary font-editorial-sans text-[14px] font-medium"
                 >
                   {copyStatus === 'copied' ? 'Copied' : 'Copy address'}
                 </button>
@@ -140,176 +131,177 @@ export const Contact: React.FC = () => {
               </p>
             </div>
 
-            {/* Documented Institutional Details */}
-            <dl className="divide-y divide-border-structural border-y border-border-structural">
-              <div className="py-3.5 space-y-0.5">
-                <dt className="font-editorial-sans text-[12px] text-ink-muted">Faculty</dt>
-                <dd className="font-editorial-sans text-[15px] text-ink-primary">
-                  {facultyData.name} · {facultyData.designation}, {facultyData.qualification}
-                </dd>
-              </div>
-              <div className="py-3.5 space-y-0.5">
-                <dt className="font-editorial-sans text-[12px] text-ink-muted">Affiliation</dt>
-                <dd className="font-editorial-sans text-[14px] text-ink-primary leading-[1.6]">
-                  {facultyData.department}
-                  <br />
-                  {facultyData.constituentUnit}
-                  <br />
-                  {facultyData.institution}
-                </dd>
-              </div>
-              <div className="py-3.5 space-y-0.5">
-                <dt className="font-editorial-sans text-[12px] text-ink-muted">Campus address</dt>
-                <dd className="font-editorial-sans text-[14px] text-ink-secondary">
-                  {facultyData.campusLocation}
-                </dd>
-              </div>
-              <div className="py-3.5 space-y-0.5">
-                <dt className="font-editorial-sans text-[12px] text-ink-muted">
-                  Official university profile
-                </dt>
-                <dd className="font-editorial-sans text-[14px]">
-                  <a
-                    href={facultyData.officialProfileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline break-words"
-                  >
-                    csjmu.ac.in/all-faculty/gayatri-rajpoot/ ↗
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </div>
+            {/* Restrained Disclosure for Functional Mailto Draft Composer */}
+            <details className="group border-t border-border-structural pt-3 max-w-[58ch]">
+              <summary className="cursor-pointer list-none inline-flex items-center gap-2 min-h-[44px] font-editorial-sans text-[14px] font-medium text-accent-primary hover:text-accent-hover select-none [&::-webkit-details-marker]:hidden">
+                <span>Prepare an email draft</span>
+                <svg
+                  className="w-4 h-4 transition-transform duration-standard ease-editorial group-open:rotate-180"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6l4 4 4-4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </summary>
 
-          {/* Right Column: Honest Mailto Email Draft Composer */}
-          <div className="col-span-4 md:col-span-6 lg:col-span-7 lg:pl-8 xl:pl-14">
-            <div className="space-y-2 pb-6 border-b border-border-structural">
-              <h3 className="font-editorial-serif text-[26px] sm:text-[30px] leading-tight text-ink-primary font-normal">
-                Prepare an email draft
-              </h3>
-              <p className="font-editorial-sans text-[14px] text-ink-secondary leading-[1.6] max-w-[54ch]">
-                This helper opens a pre-filled draft in your email client. You send the message
-                directly from your own inbox — nothing is submitted to a server.
+              <p className="font-editorial-sans text-[13px] text-ink-secondary leading-[1.6] mt-1 mb-5">
+                Opens a pre-filled draft in your own email application. You send the message
+                directly — this site does not transmit or store correspondence.
               </p>
-            </div>
 
-            <form
-              onSubmit={handleOpenDraft}
-              noValidate
-              className="pt-8 space-y-6"
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
+              <form onSubmit={handleOpenDraft} noValidate className="space-y-5 pb-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-name"
+                      className="block font-editorial-sans text-[13px] font-medium text-ink-primary"
+                    >
+                      Your name <span className="text-ink-muted font-normal">(required)</span>
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      autoComplete="name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full min-h-[44px] bg-transparent border-b border-ink-muted focus:border-accent-primary py-2 font-editorial-sans text-[15px] text-ink-primary focus:outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-email"
+                      className="block font-editorial-sans text-[13px] font-medium text-ink-primary"
+                    >
+                      Your email <span className="text-ink-muted font-normal">(required)</span>
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full min-h-[44px] bg-transparent border-b border-ink-muted focus:border-accent-primary py-2 font-editorial-sans text-[15px] text-ink-primary focus:outline-none transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
                   <label
-                    htmlFor="contact-name"
+                    htmlFor="contact-subject"
                     className="block font-editorial-sans text-[13px] font-medium text-ink-primary"
                   >
-                    Your name <span className="text-ink-muted font-normal">(required)</span>
+                    Subject <span className="text-ink-muted font-normal">(required)</span>
                   </label>
                   <input
-                    id="contact-name"
-                    name="name"
+                    id="contact-subject"
+                    name="subject"
                     type="text"
                     required
-                    autoComplete="name"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     className="w-full min-h-[44px] bg-transparent border-b border-ink-muted focus:border-accent-primary py-2 font-editorial-sans text-[15px] text-ink-primary focus:outline-none transition-colors"
                   />
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <label
-                    htmlFor="contact-email"
+                    htmlFor="contact-message"
                     className="block font-editorial-sans text-[13px] font-medium text-ink-primary"
                   >
-                    Your email <span className="text-ink-muted font-normal">(required)</span>
+                    Message <span className="text-ink-muted font-normal">(required)</span>
                   </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
                     required
-                    autoComplete="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full min-h-[44px] bg-transparent border-b border-ink-muted focus:border-accent-primary py-2 font-editorial-sans text-[15px] text-ink-primary focus:outline-none transition-colors"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full bg-surface-document border border-border-structural focus:border-accent-primary p-3 font-editorial-sans text-[15px] text-ink-primary leading-[1.55] focus:outline-none transition-colors resize-y"
                   />
                 </div>
-              </div>
 
-              <div className="space-y-2">
-                <label
-                  htmlFor="contact-subject"
-                  className="block font-editorial-sans text-[13px] font-medium text-ink-primary"
-                >
-                  Subject <span className="text-ink-muted font-normal">(required)</span>
-                </label>
-                <input
-                  id="contact-subject"
-                  name="subject"
-                  type="text"
-                  required
-                  value={formData.subject}
-                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full min-h-[44px] bg-transparent border-b border-ink-muted focus:border-accent-primary py-2 font-editorial-sans text-[15px] text-ink-primary focus:outline-none transition-colors"
-                />
-              </div>
+                {formError && (
+                  <p
+                    role="alert"
+                    className="font-editorial-sans text-[14px] text-ink-primary pl-3.5 border-l-2 border-accent-primary py-1"
+                  >
+                    {formError}
+                  </p>
+                )}
 
-              <div className="space-y-2">
-                <label
-                  htmlFor="contact-message"
-                  className="block font-editorial-sans text-[13px] font-medium text-ink-primary"
-                >
-                  Message <span className="text-ink-muted font-normal">(required)</span>
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={5}
-                  required
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-surface-document border border-border-structural focus:border-accent-primary p-3.5 font-editorial-sans text-[15px] text-ink-primary leading-[1.6] focus:outline-none transition-colors resize-y"
-                />
-              </div>
+                {draftNotice && (
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className="font-editorial-sans text-[13px] text-ink-secondary pl-3.5 border-l-2 border-accent-primary py-1 leading-[1.55]"
+                  >
+                    {draftNotice}
+                  </p>
+                )}
 
-              {formError && (
-                <p
-                  role="alert"
-                  className="font-editorial-sans text-[14px] text-ink-primary pl-4 border-l-2 border-accent-primary py-1"
-                >
-                  {formError}
-                </p>
-              )}
-
-              {draftNotice && (
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className="font-editorial-sans text-[14px] text-ink-secondary pl-4 border-l-2 border-accent-primary py-1 leading-[1.6]"
-                >
-                  {draftNotice}
-                </p>
-              )}
-
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-subtle bg-ink-primary hover:bg-accent-primary text-white font-editorial-sans text-[15px] font-medium transition-colors duration-standard ease-editorial"
-                >
-                  Open email draft
-                </button>
-                <a
-                  href={`mailto:${facultyData.officialEmail}`}
-                  className="font-editorial-sans text-[14px] text-ink-muted hover:text-accent-primary underline-offset-4 hover:underline transition-colors"
-                >
-                  Open blank email instead
-                </a>
-              </div>
-            </form>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+                  <button
+                    type="submit"
+                    className="motion-surface inline-flex items-center justify-center min-h-[44px] px-5 rounded-subtle bg-ink-primary hover:bg-accent-primary text-white font-editorial-sans text-[14px] font-medium"
+                  >
+                    Open email draft
+                  </button>
+                  <a
+                    href={`mailto:${facultyData.officialEmail}`}
+                    className="motion-underline font-editorial-sans text-[13px] text-ink-muted hover:text-accent-primary"
+                  >
+                    Open blank email
+                  </a>
+                </div>
+              </form>
+            </details>
           </div>
+
+          {/* Right Quiet Institutional Details */}
+          <dl className="col-span-4 md:col-span-6 lg:col-span-5 lg:border-l lg:border-border-structural lg:pl-10 divide-y divide-border-structural border-y border-border-structural min-w-0">
+            <div className="py-3.5 space-y-0.5">
+              <dt className="font-editorial-sans text-[12px] text-ink-muted">Affiliation</dt>
+              <dd className="font-editorial-sans text-[14px] text-ink-primary leading-[1.55]">
+                {facultyData.department}, {facultyData.constituentUnit}
+                <br />
+                {facultyData.institution}
+              </dd>
+            </div>
+            <div className="py-3.5 space-y-0.5">
+              <dt className="font-editorial-sans text-[12px] text-ink-muted">Campus address</dt>
+              <dd className="font-editorial-sans text-[14px] text-ink-secondary">
+                {facultyData.campusLocation}
+              </dd>
+            </div>
+            <div className="py-3.5 space-y-0.5">
+              <dt className="font-editorial-sans text-[12px] text-ink-muted">
+                Official university profile
+              </dt>
+              <dd className="font-editorial-sans text-[14px] min-w-0">
+                <a
+                  href={facultyData.officialProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="motion-underline text-accent-primary hover:text-accent-hover break-words"
+                >
+                  csjmu.ac.in/all-faculty/gayatri-rajpoot/ ↗
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>

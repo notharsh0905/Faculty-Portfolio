@@ -139,6 +139,17 @@ const FILTER_OPTIONS: { key: ArchiveFilterCategory; label: string }[] = [
   { key: 'training', label: 'Technical training' },
 ];
 
+const ARCHIVE_STATUS_DISPLAY: Record<string, string> = {
+  '01 VERIFIED RECORD INTEGRATED': '1 certificate-supported record',
+  '03 VERIFIED RECORDS INTEGRATED': '3 certificate-supported records',
+  'PENDING INSTITUTIONAL RECORD': 'Pending institutional record',
+  'VERIFIED REGISTRY ACTIVE': 'Active CSJMU registry',
+};
+
+function formatLedgerStatus(raw: string): string {
+  return ARCHIVE_STATUS_DISPLAY[raw] || raw.charAt(0) + raw.slice(1).toLowerCase();
+}
+
 interface ScholarlyArchiveProps {
   mode?: 'overview' | 'full';
 }
@@ -189,34 +200,25 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
         aria-labelledby="archive-overview-heading"
         className="bg-bg-primary text-ink-primary border-b border-border-structural"
       >
-        <div className="editorial-container editorial-section">
-          <div className="editorial-grid items-start gap-y-10 lg:gap-x-12 xl:gap-x-16">
-            <header className="col-span-4 md:col-span-6 lg:col-span-4 space-y-5">
-              <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
-                07 — Scholarly archive
-              </p>
+        <div className="editorial-container band-compact">
+          <div className="editorial-grid items-start gap-y-8 lg:gap-x-12 xl:gap-x-16">
+            <header className="col-span-4 md:col-span-6 lg:col-span-4 space-y-4">
               <h2
                 id="archive-overview-heading"
-                className="type-section-heading font-normal text-ink-primary"
+                className="type-section font-normal text-ink-primary"
               >
                 Document archive
               </h2>
-              <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[34ch]">
+              <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.62] max-w-[34ch]">
                 Search and filter all five certificate-supported scholarly and professional
                 records alongside institutional ledger statuses.
               </p>
               <div className="pt-1">
                 <Link
                   href="/archive"
-                  className="group inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-subtle bg-accent-primary hover:bg-accent-hover text-white font-editorial-sans text-[14px] font-medium transition-colors duration-standard ease-editorial"
+                  className="motion-surface inline-flex items-center justify-center min-h-[44px] px-5 rounded-subtle bg-accent-primary hover:bg-accent-hover text-white font-editorial-sans text-[14px] font-medium"
                 >
-                  <span>Search full archive</span>
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-micro ease-editorial group-hover:translate-x-0.5"
-                  >
-                    →
-                  </span>
+                  Search full archive
                 </Link>
               </div>
             </header>
@@ -265,11 +267,11 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
       aria-label="Searchable Scholarly Archive"
       className="bg-bg-primary text-ink-primary border-b border-border-structural"
     >
-      <div className="editorial-container editorial-section space-y-12">
+      <div className="editorial-container band-editorial space-y-10">
         {/* Search & Category Filter Toolbar */}
-        <div className="space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="w-full max-w-md space-y-2">
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <div className="w-full max-w-md space-y-1.5">
               <label
                 htmlFor="archive-search"
                 className="block font-editorial-sans text-[13px] font-medium text-ink-muted"
@@ -283,13 +285,13 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Title, author, venue, year, or certificate ID"
-                  className="w-full bg-transparent py-2.5 pr-16 font-editorial-sans text-[15px] text-ink-primary placeholder:text-ink-muted focus:outline-none"
+                  className="w-full min-h-[44px] bg-transparent py-2 pr-16 font-editorial-sans text-[15px] text-ink-primary placeholder:text-ink-muted focus:outline-none"
                 />
                 {query.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    className="absolute right-0 min-h-[40px] px-2 font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover"
+                    className="motion-surface absolute right-0 min-h-[44px] px-2 font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover"
                   >
                     Clear
                   </button>
@@ -299,7 +301,7 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
 
             <p
               aria-live="polite"
-              className="font-mono-archive text-[13px] text-ink-muted tabular-nums"
+              className="font-editorial-sans text-[13px] text-ink-muted tabular-nums"
             >
               Showing {filteredRecords.length} of {ALL_RECORDS.length} records
             </p>
@@ -308,7 +310,7 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
           {/* Horizontal Underline Category Tabs */}
           <nav
             aria-label="Archive Categories"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-border-structural"
+            className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border-structural"
           >
             {FILTER_OPTIONS.map((opt) => {
               const isActive = activeCategory === opt.key;
@@ -318,7 +320,7 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
                   type="button"
                   onClick={() => setActiveCategory(opt.key)}
                   aria-pressed={isActive}
-                  className={`min-h-[44px] pb-3 border-b-2 -mb-[1px] font-editorial-sans text-[14px] whitespace-nowrap transition-colors duration-micro ease-editorial ${
+                  className={`motion-surface min-h-[44px] pb-2.5 border-b-2 -mb-[1px] font-editorial-sans text-[14px] whitespace-nowrap ${
                     isActive
                       ? 'border-accent-primary text-ink-primary font-medium'
                       : 'border-transparent text-ink-muted hover:text-ink-primary'
@@ -336,8 +338,8 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
 
         {/* Filtered Archive Index */}
         {filteredRecords.length === 0 ? (
-          <div className="py-16 border-b border-border-structural space-y-4">
-            <h2 className="font-editorial-serif text-[26px] text-ink-primary font-normal">
+          <div className="py-12 border-b border-border-structural space-y-4">
+            <h2 className="type-compact font-normal text-ink-primary">
               No matching records
             </h2>
             <p className="font-editorial-sans text-[15px] text-ink-secondary max-w-[52ch]">
@@ -347,7 +349,7 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-subtle bg-accent-primary hover:bg-accent-hover text-white font-editorial-sans text-[14px] font-medium transition-colors"
+              className="motion-surface inline-flex items-center justify-center min-h-[44px] px-5 rounded-subtle bg-accent-primary hover:bg-accent-hover text-white font-editorial-sans text-[14px] font-medium"
             >
               Reset filters
             </button>
@@ -370,14 +372,20 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
               {filteredRecords.map((rec) => (
                 <li
                   key={rec.id}
-                  className="py-7 md:grid md:grid-cols-12 gap-y-3 md:gap-x-6 items-baseline"
+                  className="py-6 md:grid md:grid-cols-12 gap-y-2.5 md:gap-x-6 items-baseline"
                 >
-                  <div className="md:col-span-2 font-mono-archive text-[13px] text-ink-primary tabular-nums">
-                    {rec.date}
+                  {/* Clean paired date + category on mobile; separated columns on desktop */}
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 md:block md:col-span-2">
+                    <span className="font-mono-archive text-[13px] text-ink-primary tabular-nums">
+                      {rec.date}
+                    </span>
+                    <span className="md:hidden font-editorial-sans text-[12px] text-ink-muted">
+                      {rec.categoryLabel}
+                    </span>
                   </div>
 
                   <div className="md:col-span-5 space-y-1.5 min-w-0">
-                    <h3 className="font-editorial-serif text-[21px] sm:text-[23px] leading-[1.3] text-ink-primary font-normal">
+                    <h3 className="font-editorial-serif text-[20px] sm:text-[22px] leading-[1.3] text-ink-primary font-normal">
                       {rec.title}
                     </h3>
                     {rec.authors && (
@@ -385,7 +393,7 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
                         {rec.authors}
                       </p>
                     )}
-                    <p className="font-editorial-sans text-[14px] text-ink-secondary leading-[1.6]">
+                    <p className="font-editorial-sans text-[14px] text-ink-secondary leading-[1.58]">
                       {rec.summary}
                     </p>
                     {rec.affiliationNote && (
@@ -399,24 +407,24 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
                     {rec.venueOrIssuer}
                   </div>
 
-                  <div className="md:col-span-2 font-editorial-sans text-[13px] text-ink-muted">
+                  <div className="hidden md:block md:col-span-2 font-editorial-sans text-[13px] text-ink-muted">
                     {rec.categoryLabel}
                   </div>
 
-                  <div className="md:col-span-1 flex md:flex-col md:items-end gap-x-5 gap-y-1.5 pt-2 md:pt-0">
+                  <div className="md:col-span-1 flex md:flex-col md:items-end gap-x-5 gap-y-1 pt-1 md:pt-0">
                     <button
                       type="button"
                       onClick={() => setSelected(rec)}
-                      className="min-h-[36px] font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline whitespace-nowrap"
+                      className="motion-underline motion-surface min-h-[44px] md:min-h-[34px] font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover whitespace-nowrap"
                     >
-                      Inspect ↗
+                      Inspect
                     </button>
                     {rec.verificationUrl && (
                       <a
                         href={rec.verificationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-h-[36px] inline-flex items-center font-editorial-sans text-[13px] text-ink-muted hover:text-ink-primary underline-offset-4 hover:underline whitespace-nowrap"
+                        className="motion-underline motion-surface min-h-[44px] md:min-h-[34px] inline-flex items-center font-editorial-sans text-[13px] text-ink-muted hover:text-ink-primary whitespace-nowrap"
                       >
                         Verify ↗
                       </a>
@@ -428,25 +436,25 @@ export const ScholarlyArchive: React.FC<ScholarlyArchiveProps> = ({ mode = 'full
           </div>
         )}
 
-        {/* Institutional Ledger Categories Status (Preserves all archive.ts categories) */}
-        <div className="pt-8 space-y-6">
-          <h2 className="font-editorial-sans text-meta font-medium text-ink-muted tracking-[0.04em]">
-            Institutional archive ledger
+        {/* Quiet Archive Scope Summary (Sentence-case statuses, no dashboard uppercase) */}
+        <div className="pt-4 space-y-4">
+          <h2 className="font-editorial-sans text-[13px] font-medium text-ink-muted">
+            Archive scope
           </h2>
           <dl className="divide-y divide-border-structural border-y border-border-structural">
             {archiveCategories.map((cat) => (
               <div
                 key={cat.categoryKey}
-                className="py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
+                className="py-4 grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-6 items-baseline"
               >
-                <dt className="md:col-span-4 font-editorial-serif text-[20px] text-ink-primary font-normal">
+                <dt className="md:col-span-4 font-editorial-serif text-[19px] text-ink-primary font-normal">
                   {cat.title}
                 </dt>
-                <dd className="md:col-span-5 font-editorial-sans text-[14px] text-ink-secondary leading-[1.6]">
+                <dd className="md:col-span-5 font-editorial-sans text-[14px] text-ink-secondary leading-[1.58]">
                   {cat.description}
                 </dd>
-                <dd className="md:col-span-3 md:text-right font-mono-archive text-[12px] text-ink-muted">
-                  {cat.status}
+                <dd className="md:col-span-3 md:text-right font-editorial-sans text-[13px] text-ink-muted">
+                  {formatLedgerStatus(cat.status)}
                 </dd>
               </div>
             ))}

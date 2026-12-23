@@ -16,31 +16,28 @@ export const DisciplinaryMap: React.FC = () => {
       aria-labelledby="disciplinary-map-heading"
       className="bg-surface-secondary text-ink-primary border-b border-border-structural"
     >
-      <div className="editorial-container editorial-section">
-        <div className="editorial-grid items-start gap-y-10 lg:gap-x-12 xl:gap-x-16">
-          {/* Editorial Context */}
-          <header className="col-span-4 md:col-span-6 lg:col-span-4 space-y-4">
-            <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
-              Conceptual taxonomy
-            </p>
+      <div className="editorial-container band-editorial space-y-8 sm:space-y-10">
+        {/* Centered / Wide Editorial Plate Opening */}
+        <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="space-y-3 max-w-[54ch]">
             <h2
               id="disciplinary-map-heading"
-              className="type-section-heading font-normal text-ink-primary"
+              className="type-section font-normal text-ink-primary"
             >
               {conceptualDisciplinaryMap.title}
             </h2>
-            <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[36ch]">
+            <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.62]">
               {conceptualDisciplinaryMap.description}
             </p>
-            <p className="font-editorial-sans text-[13px] text-ink-muted leading-relaxed pt-2 border-t border-border-structural max-w-[34ch]">
-              Illustrative relationship between computer science fields only. Does not indicate
-              quantified similarity, citations, or documented personal research collaborations.
-            </p>
-          </header>
+          </div>
+          <p className="font-editorial-sans text-[13px] text-ink-muted leading-relaxed max-w-[38ch]">
+            Illustrative relationship between computer science fields only — not quantified
+            similarity, citations, or documented personal research collaborations.
+          </p>
+        </header>
 
-          {/* Bespoke Restrained SVG Containment Diagram */}
-          <div className="col-span-4 md:col-span-6 lg:col-span-8 space-y-6">
-            <figure className="bg-surface-document border border-border-structural p-6 sm:p-10">
+        {/* Prominent Full-Width Scientific Plate (Preserves corrected local SVG font variables) */}
+        <figure className="bg-surface-document border border-border-structural p-4 sm:p-8 lg:p-12">
               <svg
                 viewBox="0 0 760 390"
                 fill="none"
@@ -71,8 +68,8 @@ export const DisciplinaryMap: React.FC = () => {
                   x="44"
                   y="52"
                   fill="#111820"
-                  fontSize="20"
-                  fontFamily="Newsreader, Georgia, serif"
+                  fontSize="21"
+                  style={{ fontFamily: 'var(--font-editorial-serif)' }}
                 >
                   Artificial Intelligence
                 </text>
@@ -80,8 +77,8 @@ export const DisciplinaryMap: React.FC = () => {
                   x="44"
                   y="74"
                   fill="#626B75"
-                  fontSize="12"
-                  fontFamily="Hanken Grotesk, sans-serif"
+                  fontSize="13"
+                  style={{ fontFamily: 'var(--font-editorial-sans)' }}
                 >
                   Synthetic perception, heuristic search, and reasoning
                 </text>
@@ -101,8 +98,8 @@ export const DisciplinaryMap: React.FC = () => {
                   x="134"
                   y="128"
                   fill="#111820"
-                  fontSize="19"
-                  fontFamily="Newsreader, Georgia, serif"
+                  fontSize="20"
+                  style={{ fontFamily: 'var(--font-editorial-serif)' }}
                 >
                   Machine Learning
                 </text>
@@ -110,8 +107,8 @@ export const DisciplinaryMap: React.FC = () => {
                   x="134"
                   y="148"
                   fill="#626B75"
-                  fontSize="12"
-                  fontFamily="Hanken Grotesk, sans-serif"
+                  fontSize="13"
+                  style={{ fontFamily: 'var(--font-editorial-sans)' }}
                 >
                   Statistical inference and predictive modelling
                 </text>
@@ -132,8 +129,8 @@ export const DisciplinaryMap: React.FC = () => {
                   y="196"
                   textAnchor="middle"
                   fill="#005B96"
-                  fontSize="18"
-                  fontFamily="Newsreader, Georgia, serif"
+                  fontSize="19"
+                  style={{ fontFamily: 'var(--font-editorial-serif)' }}
                 >
                   Deep Learning
                 </text>
@@ -142,8 +139,8 @@ export const DisciplinaryMap: React.FC = () => {
                   y="216"
                   textAnchor="middle"
                   fill="#4B5563"
-                  fontSize="11.5"
-                  fontFamily="Hanken Grotesk, sans-serif"
+                  fontSize="12.5"
+                  style={{ fontFamily: 'var(--font-editorial-sans)' }}
                 >
                   Hierarchical neural representations
                 </text>
@@ -165,10 +162,10 @@ export const DisciplinaryMap: React.FC = () => {
                 />
                 <text
                   x="44"
-                  y="336"
+                  y="335"
                   fill="#F1F5F9"
-                  fontSize="19"
-                  fontFamily="Newsreader, Georgia, serif"
+                  fontSize="20"
+                  style={{ fontFamily: 'var(--font-editorial-serif)' }}
                 >
                   Data Structures &amp; Algorithms
                 </text>
@@ -176,8 +173,8 @@ export const DisciplinaryMap: React.FC = () => {
                   x="44"
                   y="356"
                   fill="#CBD5E1"
-                  fontSize="12"
-                  fontFamily="Hanken Grotesk, sans-serif"
+                  fontSize="13"
+                  style={{ fontFamily: 'var(--font-editorial-sans)' }}
                 >
                   Foundational substrate · Asymptotic bounds, indexing, and memory efficiency
                 </text>
@@ -185,23 +182,21 @@ export const DisciplinaryMap: React.FC = () => {
 
               <figcaption className="mt-6 pt-4 border-t border-border-structural flex flex-wrap items-center justify-between gap-4">
                 <span className="font-editorial-sans text-[13px] text-ink-muted">
-                  Select a domain to open in the interactive Research Observatory:
+                  Open a domain inside the Research Observatory:
                 </span>
-                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                <div className="flex flex-wrap gap-x-6 gap-y-1">
                   {mapLinks.map((domain) => (
                     <Link
                       key={domain.id}
                       href={`/observatory?domain=${domain.id}`}
-                      className="font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline transition-colors duration-micro ease-editorial"
+                      className="motion-underline motion-surface inline-flex items-center min-h-[44px] sm:min-h-[34px] font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover"
                     >
-                      {domain.label} →
+                      {domain.label}
                     </Link>
                   ))}
                 </div>
               </figcaption>
             </figure>
-          </div>
-        </div>
       </div>
     </section>
   );

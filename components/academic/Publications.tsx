@@ -2,13 +2,14 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { publicationsList } from '@/content/publications';
 import { PublicationRecord } from '@/types/academic';
 import { Modal } from '@/components/ui/Modal';
 
 const CERT_DIMENSIONS: Record<string, { width: number; height: number; maxWidth: string }> = {
-  'pub-ijddt-2026': { width: 616, height: 452, maxWidth: 'max-w-[360px]' },
-  'conf-iciccc-2026': { width: 1209, height: 756, maxWidth: 'max-w-[420px]' },
+  'pub-ijddt-2026': { width: 616, height: 452, maxWidth: 'max-w-[230px]' },
+  'conf-iciccc-2026': { width: 1209, height: 756, maxWidth: 'max-w-[250px]' },
 };
 
 export const Publications: React.FC = () => {
@@ -20,33 +21,31 @@ export const Publications: React.FC = () => {
       aria-labelledby="publications-heading"
       className="bg-bg-primary text-ink-primary border-b border-border-structural"
     >
-      <div className="editorial-container editorial-section">
-        {/* Section Editorial Opening */}
-        <header className="editorial-grid items-end gap-y-5 pb-12 sm:pb-14">
-          <div className="col-span-4 md:col-span-6 lg:col-span-7 space-y-3">
-            <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
-              02 — Scholarly record
-            </p>
-            <h2
-              id="publications-heading"
-              className="type-section-heading font-normal text-ink-primary"
-            >
-              Selected publications
-            </h2>
-          </div>
-          <p className="col-span-4 md:col-span-6 lg:col-span-5 font-editorial-sans text-[15px] text-ink-secondary leading-[1.65] max-w-[44ch] lg:justify-self-end">
-            Journal publication and conference presentation documented through primary certificates.
-            Each entry distinguishes publication type, authorship, venue, and printed provenance.
-          </p>
+      <div className="editorial-container band-editorial">
+        {/* Section Header */}
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 sm:pb-10">
+          <h2
+            id="publications-heading"
+            className="type-section font-normal text-ink-primary"
+          >
+            Selected publications
+          </h2>
+
+          <Link
+            href="/archive"
+            className="motion-underline motion-surface inline-flex items-center min-h-[44px] md:min-h-[36px] font-editorial-sans text-[14px] font-medium text-accent-primary hover:text-accent-hover self-start md:self-auto"
+          >
+            Explore scholarly archive
+          </Link>
         </header>
 
-        {/* Scholarly Publication Index */}
+        {/* Compact Editorial Publication Index */}
         <div className="divide-y divide-border-structural border-y border-border-structural">
           {publicationsList.map((pub) => {
             const dims = CERT_DIMENSIONS[pub.id] || {
               width: 1200,
               height: 800,
-              maxWidth: 'max-w-[400px]',
+              maxWidth: 'max-w-[240px]',
             };
             const isJournal = pub.type === 'journal';
             const yearMatch = pub.date.match(/\d{4}/);
@@ -55,11 +54,11 @@ export const Publications: React.FC = () => {
             return (
               <article
                 key={pub.id}
-                className="py-12 sm:py-16 editorial-grid items-start gap-y-8 lg:gap-x-10 xl:gap-x-12"
+                className="py-8 sm:py-10 editorial-grid items-start gap-y-6 lg:gap-x-8 xl:gap-x-10"
               >
                 {/* Narrow Year & Publication Type Column */}
-                <div className="col-span-4 md:col-span-6 lg:col-span-2 flex lg:flex-col items-baseline gap-x-4 gap-y-2">
-                  <span className="font-editorial-serif text-[28px] sm:text-[32px] leading-none text-ink-primary tabular-nums">
+                <div className="col-span-4 md:col-span-6 lg:col-span-2 flex lg:flex-col items-baseline gap-x-4 gap-y-1.5">
+                  <span className="font-editorial-serif text-[26px] sm:text-[30px] leading-none text-ink-primary tabular-nums">
                     {year}
                   </span>
                   <span className="font-editorial-sans text-[13px] font-medium text-ink-muted">
@@ -67,9 +66,9 @@ export const Publications: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Title & Full Bibliographic Citation Column */}
-                <div className="col-span-4 md:col-span-6 lg:col-span-6 space-y-4 min-w-0">
-                  <h3 className="font-editorial-serif text-[23px] sm:text-[28px] leading-[1.28] text-ink-primary font-normal">
+                {/* Dominant Title, Authors & Bibliographic Metadata */}
+                <div className="col-span-4 md:col-span-4 lg:col-span-7 space-y-2.5 min-w-0">
+                  <h3 className="type-entry font-normal text-ink-primary">
                     {pub.title}
                   </h3>
 
@@ -79,46 +78,40 @@ export const Publications: React.FC = () => {
                     </p>
                   )}
 
-                  <p className="font-editorial-sans text-[15px] sm:text-[16px] text-ink-secondary leading-[1.6]">
+                  <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.55]">
                     <span className="italic">{pub.venue}</span> · {pub.date}
                   </p>
 
-                  <p className="font-editorial-sans text-[14px] text-ink-muted leading-[1.65]">
+                  <p className="font-editorial-sans text-[13px] sm:text-[14px] text-ink-muted leading-[1.55]">
                     {pub.details.join(' · ')}
                   </p>
 
                   {pub.indexing && pub.indexing.length > 0 && (
-                    <p className="font-mono-archive text-[12px] text-ink-muted pt-1">
-                      Certificate notes: {pub.indexing.join(' · ')}
+                    <p className="font-mono-archive text-[12px] text-ink-muted">
+                      Printed on certificate: {pub.indexing.join(' · ')}
                     </p>
                   )}
 
                   {pub.affiliationNote && (
-                    <p className="font-editorial-sans text-[13px] text-ink-secondary leading-[1.6] pl-4 border-l border-border-structural max-w-[58ch]">
+                    <p className="font-editorial-sans text-[13px] text-ink-secondary leading-[1.55] pl-3.5 border-l border-border-structural max-w-[56ch]">
                       {pub.affiliationNote}
                     </p>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-1 pt-1">
                     <button
                       type="button"
                       onClick={() => setSelected(pub)}
-                      className="group inline-flex items-center gap-1.5 min-h-[40px] font-editorial-sans text-[14px] font-medium text-accent-primary hover:text-accent-hover transition-colors duration-micro ease-editorial"
+                      className="motion-underline motion-surface inline-flex items-center min-h-[44px] sm:min-h-[36px] font-editorial-sans text-[14px] font-medium text-accent-primary hover:text-accent-hover"
                     >
-                      <span>Inspect certificate</span>
-                      <span
-                        aria-hidden="true"
-                        className="transition-transform duration-micro ease-editorial group-hover:translate-x-0.5"
-                      >
-                        ↗
-                      </span>
+                      Inspect certificate
                     </button>
 
                     <a
                       href={pub.certificateSrc}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 min-h-[40px] font-editorial-sans text-[14px] text-ink-muted hover:text-ink-primary underline-offset-4 hover:underline transition-colors duration-micro ease-editorial"
+                      className="motion-underline motion-surface inline-flex items-center gap-1 min-h-[44px] sm:min-h-[36px] font-editorial-sans text-[13px] text-ink-muted hover:text-ink-primary"
                     >
                       <span>Open original</span>
                       <span aria-hidden="true">↗</span>
@@ -126,41 +119,41 @@ export const Publications: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Supporting Authentic Certificate Document */}
-                <div className="col-span-4 md:col-span-6 lg:col-span-4 flex lg:justify-end">
-                  <figure className={`w-full ${dims.maxWidth}`}>
+                {/* Compact Authentic Document Thumbnail */}
+                <figure
+                  className={`col-span-4 md:col-span-2 lg:col-span-3 flex lg:justify-end ${dims.maxWidth} w-full md:max-w-full lg:max-w-none`}
+                >
+                  <div className={`w-full ${dims.maxWidth}`}>
                     <button
                       type="button"
                       onClick={() => setSelected(pub)}
                       aria-label={`Inspect ${pub.venueShort} certificate for ${pub.title}`}
-                      className="group block w-full bg-surface-document border border-border-structural p-2.5 shadow-sm hover:border-accent-primary transition-colors duration-standard ease-editorial focus-visible:outline-accent-primary"
+                      className="motion-lift block w-full bg-surface-document border border-border-structural p-1.5 hover:border-accent-primary"
                     >
                       <Image
                         src={pub.certificateSrc}
                         alt={pub.certificateAlt}
                         width={dims.width}
                         height={dims.height}
-                        sizes="(max-width: 1023px) 90vw, 380px"
-                        className="w-full h-auto object-contain transition-opacity duration-standard ease-editorial group-hover:opacity-95"
+                        sizes="(max-width: 767px) 230px, 250px"
+                        className="w-full h-auto object-contain"
                       />
                     </button>
-                    <figcaption className="flex items-baseline justify-between gap-2 pt-2 font-editorial-sans text-[12px] text-ink-muted">
-                      <span>{pub.venueShort} certificate</span>
-                      <span>
-                        {isJournal ? 'Certificate of publication' : 'Certificate of presentation'}
-                      </span>
+                    <figcaption className="flex items-baseline justify-between gap-2 pt-1.5 font-editorial-sans text-[12px] text-ink-muted">
+                      <span>{pub.venueShort}</span>
+                      <span>{isJournal ? 'Publication cert.' : 'Presentation cert.'}</span>
                     </figcaption>
-                  </figure>
-                </div>
+                  </div>
+                </figure>
               </article>
             );
           })}
         </div>
 
-        <p className="font-editorial-sans text-[13px] text-ink-muted leading-relaxed mt-6 max-w-[70ch]">
-          Provenance note: Entries above reflect details printed on the attached publication and
-          presentation certificates. Certificates confirm publication or presentation as stated and
-          do not independently establish citation counts, acceptance rates, or journal metrics.
+        <p className="font-editorial-sans text-[13px] text-ink-muted leading-[1.55] mt-5 max-w-[70ch]">
+          Details above reflect information printed on the attached publication and presentation
+          certificates. Certificates do not independently establish citation counts, acceptance
+          rates, or journal rankings.
         </p>
       </div>
 

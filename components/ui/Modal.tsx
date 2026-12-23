@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 
 interface ModalProps {
   isOpen: boolean;
@@ -27,14 +27,23 @@ export const Modal: React.FC<ModalProps> = ({
   externalUrl,
   externalLabel,
 }) => {
+  const titleId = useId();
+  const descId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const [imgFailed, setImgFailed] = useState(false);
+
+  // Reset image error state whenever a new document opens
+  useEffect(() => {
+    setImgFailed(false);
+  }, [imageSrc, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    triggerRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
@@ -82,39 +91,46 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 animate-fade-in"
-      style={{ backgroundColor: 'rgba(17, 24, 32, 0.72)' }}
+      className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-8"
+      style={{
+        backgroundColor: 'rgba(10, 14, 19, 0.78)',
+        paddingTop: 'max(0.75rem, env(safe-area-inset-top))',
+        paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
+        paddingLeft: 'max(0.75rem, env(safe-area-inset-left))',
+        paddingRight: 'max(0.75rem, env(safe-area-inset-right))',
+      }}
       role="dialog"
       aria-modal="true"
-      aria-labelledby="modal-title"
-      aria-describedby="modal-description"
+      aria-labelledby={titleId}
+      aria-describedby={descId}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         ref={dialogRef}
-        className="relative w-full max-w-5xl max-h-[92vh] bg-surface-document text-ink-primary border border-border-structural flex flex-col overflow-hidden shadow-xl"
+        className="modal-dialog-enter relative w-full max-w-5xl max-h-[92dvh] bg-surface-document text-ink-primary border border-border-structural flex flex-col overflow-hidden"
       >
-        {/* Archival Viewer Header */}
-        <div className="px-5 py-4 sm:px-7 bg-bg-primary border-b border-border-structural flex items-start justify-between gap-4">
-          <div className="space-y-1 min-w-0">
-            <p className="font-mono-archive text-[12px] text-ink-muted tracking-[0.02em]">
+        {/* Compact Archival Viewer Header */}
+        <div className="px-4 py-3.5 sm:px-6 bg-bg-primary border-b border-border-structural flex items-start justify-between gap-4 shrink-0">
+          <div className="space-y-0.5 min-w-0">
+            <p className="type-meta-supporting text-[12px] text-ink-muted tracking-[0.02em]">
               {reference}
             </p>
             <h3
-              id="modal-title"
-              className="font-editorial-serif text-[20px] sm:text-[24px] leading-snug text-ink-primary font-normal"
+              id={titleId}
+              className="font-editorial-serif text-[18px] sm:text-[22px] leading-snug text-ink-primary font-normal"
             >
               {title}
             </h3>
           </div>
+
           <button
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Close document viewer"
-            className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3 rounded-subtle border border-border-structural bg-surface-document text-ink-primary hover:border-accent-primary hover:text-accent-primary font-editorial-sans text-[13px] font-medium transition-colors duration-micro ease-editorial"
+            className="motion-surface shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3 rounded-subtle border border-border-structural bg-surface-document text-ink-primary hover:border-accent-primary hover:text-accent-primary font-editorial-sans text-[13px] font-medium"
           >
             <span className="hidden sm:inline">Close</span>
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -128,41 +144,55 @@ export const Modal: React.FC<ModalProps> = ({
           </button>
         </div>
 
-        {/* Complete Uncropped Document Framing */}
-        <div className="flex-1 overflow-auto bg-surface-secondary p-4 sm:p-8 flex items-center justify-center">
-          {imageSrc ? (
+        {/* Dominant Uncropped Document Stage */}
+        <div className="flex-1 min-h-0 overflow-auto bg-surface-secondary p-4 sm:p-6 lg:p-8 flex items-center justify-center">
+          {imageSrc && !imgFailed ? (
             <img
               src={imageSrc}
               alt={imageAlt}
-              className="block max-h-[66vh] max-w-full w-auto h-auto object-contain bg-surface-document border border-border-structural shadow-sm"
+              onError={() => setImgFailed(true)}
+              className="block max-h-[68dvh] max-w-full w-auto h-auto object-contain bg-surface-document border border-border-structural"
             />
           ) : (
-            <p className="font-editorial-sans text-[14px] text-ink-muted py-12">
-              Document preview unavailable.
-            </p>
+            <div className="text-center py-12 space-y-3 max-w-md">
+              <p className="font-editorial-sans text-[15px] text-ink-primary">
+                Document preview could not be loaded in this viewer.
+              </p>
+              {imageSrc && (
+                <a
+                  href={imageSrc}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="motion-underline inline-flex items-center gap-1 min-h-[44px] font-editorial-sans text-[14px] font-medium text-accent-primary hover:text-accent-hover"
+                >
+                  Open original document ↗
+                </a>
+              )}
+            </div>
           )}
         </div>
 
-        {/* Caption & Document Actions Footer */}
-        <div className="px-5 py-4 sm:px-7 bg-bg-primary border-t border-border-structural flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-1 max-w-[66ch]">
+        {/* Compact Caption & Actions Footer */}
+        <div className="px-4 py-3.5 sm:px-6 bg-bg-primary border-t border-border-structural flex flex-col sm:flex-row sm:items-end justify-between gap-4 shrink-0">
+          <div className="space-y-1 max-w-[66ch] min-w-0">
             <p className="font-editorial-sans text-[12px] font-medium text-ink-muted tracking-[0.03em]">
               {footerLabel}
             </p>
             <p
-              id="modal-description"
-              className="font-editorial-sans text-[13px] sm:text-[14px] text-ink-secondary leading-[1.6]"
+              id={descId}
+              className="font-editorial-sans text-[13px] text-ink-secondary leading-[1.55]"
             >
               {description}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             {imageSrc && (
               <a
                 href={imageSrc}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-subtle border border-border-structural bg-surface-document text-ink-primary hover:border-accent-primary hover:text-accent-primary font-editorial-sans text-[13px] font-medium transition-colors duration-micro ease-editorial"
+                className="motion-surface inline-flex items-center justify-center min-h-[44px] sm:min-h-[40px] px-4 rounded-subtle border border-border-structural bg-surface-document text-ink-primary hover:border-accent-primary hover:text-accent-primary font-editorial-sans text-[13px] font-medium"
               >
                 Open original ↗
               </a>
@@ -172,7 +202,7 @@ export const Modal: React.FC<ModalProps> = ({
                 href={externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-subtle bg-accent-primary hover:bg-accent-hover text-white font-editorial-sans text-[13px] font-medium transition-colors duration-micro ease-editorial"
+                className="motion-surface inline-flex items-center justify-center min-h-[44px] sm:min-h-[40px] px-4 rounded-subtle bg-accent-primary hover:bg-accent-hover text-white font-editorial-sans text-[13px] font-medium"
               >
                 {externalLabel || 'Verify online ↗'}
               </a>

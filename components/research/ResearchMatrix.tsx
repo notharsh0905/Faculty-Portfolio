@@ -17,22 +17,17 @@ export const ResearchMatrix: React.FC = () => {
       aria-labelledby="research-matrix-heading"
       className="bg-bg-primary text-ink-primary border-b border-border-structural"
     >
-      <div className="editorial-container editorial-section">
-        <header className="editorial-grid items-end gap-y-4 mb-12">
-          <div className="col-span-4 md:col-span-6 lg:col-span-7 space-y-3">
-            <p className="font-editorial-sans text-meta font-medium text-accent-primary tracking-[0.04em]">
-              Research index
-            </p>
-            <h2
-              id="research-matrix-heading"
-              className="type-section-heading font-normal text-ink-primary"
-            >
-              Domains &amp; exploration alignment
-            </h2>
-          </div>
-          <p className="col-span-4 md:col-span-6 lg:col-span-5 font-editorial-sans text-[14px] text-ink-muted leading-relaxed lg:text-right">
+      <div className="editorial-container band-compact space-y-8">
+        <header className="space-y-2.5 max-w-[60ch]">
+          <h2
+            id="research-matrix-heading"
+            className="type-compact font-normal text-ink-primary"
+          >
+            Domains &amp; exploration alignment
+          </h2>
+          <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.6]">
             Cross-reference of university-documented research domains with conceptual study themes.
-            Select any domain button to read additional notes.
+            Select any row&apos;s notes button for provenance context.
           </p>
         </header>
 
@@ -40,17 +35,17 @@ export const ResearchMatrix: React.FC = () => {
         <div className="overflow-x-auto border-y border-border-structural">
           <table className="w-full min-w-[680px] text-left border-collapse">
             <thead>
-              <tr className="border-b border-border-structural text-[13px] font-editorial-sans font-medium text-ink-muted">
-                <th scope="col" className="py-4 pr-6 font-medium">
+              <tr className="border-b border-border-structural text-[13px] font-editorial-sans text-ink-muted">
+                <th scope="col" className="py-3.5 pr-6 font-medium">
                   Research domain
                 </th>
-                <th scope="col" className="py-4 pr-6 font-medium">
+                <th scope="col" className="py-3.5 pr-6 font-medium">
                   Disciplinary context
                 </th>
-                <th scope="col" className="py-4 pr-6 font-medium">
+                <th scope="col" className="py-3.5 pr-6 font-medium">
                   Related exploration theme
                 </th>
-                <th scope="col" className="py-4 text-right font-medium">
+                <th scope="col" className="py-3.5 text-right font-medium">
                   Notes
                 </th>
               </tr>
@@ -65,23 +60,23 @@ export const ResearchMatrix: React.FC = () => {
                     <tr className={isExpanded ? 'bg-surface-secondary' : ''}>
                       <th
                         scope="row"
-                        className="py-5 pr-6 font-editorial-serif text-[19px] font-normal text-ink-primary align-top"
+                        className="py-4 pr-6 font-editorial-serif text-[19px] font-normal text-ink-primary align-top"
                       >
                         {row.domain}
                       </th>
-                      <td className="py-5 pr-6 font-editorial-sans text-[14px] text-ink-secondary leading-[1.6] align-top max-w-[30ch]">
+                      <td className="py-4 pr-6 font-editorial-sans text-[14px] text-ink-secondary leading-[1.58] align-top max-w-[32ch]">
                         {row.domainContext}
                       </td>
-                      <td className="py-5 pr-6 font-editorial-sans text-[14px] text-ink-secondary leading-[1.6] align-top max-w-[28ch]">
+                      <td className="py-4 pr-6 font-editorial-sans text-[14px] text-ink-secondary leading-[1.58] align-top max-w-[30ch]">
                         {row.portfolioExploration}
                       </td>
-                      <td className="py-5 text-right align-top whitespace-nowrap">
+                      <td className="py-4 text-right align-top whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => toggleRow(row.id)}
                           aria-expanded={isExpanded}
                           aria-controls={detailsId}
-                          className="inline-flex items-center gap-1.5 min-h-[40px] px-2 font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover transition-colors duration-micro ease-editorial"
+                          className="motion-surface inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-2 font-editorial-sans text-[13px] font-medium text-accent-primary hover:text-accent-hover"
                         >
                           <span>{isExpanded ? 'Hide' : 'Details'}</span>
                           <span aria-hidden="true">{isExpanded ? '−' : '+'}</span>
@@ -91,22 +86,21 @@ export const ResearchMatrix: React.FC = () => {
 
                     {isExpanded && (
                       <tr id={detailsId} className="bg-surface-secondary">
-                        <td colSpan={4} className="py-5 px-4 sm:px-6">
+                        <td colSpan={4} className="py-4 px-4 sm:px-6">
                           <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4">
-                            <div className="space-y-1.5 max-w-[68ch]">
-                              <p className="font-editorial-sans text-[12px] font-medium text-ink-muted tracking-[0.03em]">
+                            <div className="space-y-1 max-w-[68ch]">
+                              <p className="font-editorial-sans text-[12px] font-medium text-ink-muted">
                                 Record basis: CSJMU faculty portal (ID 15971)
                               </p>
-                              <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.65]">
+                              <p className="font-editorial-sans text-[15px] text-ink-secondary leading-[1.6]">
                                 {row.extendedDetails}
                               </p>
                             </div>
                             <Link
                               href={`/observatory?domain=${row.observatoryDomainId}`}
-                              className="inline-flex items-center gap-1.5 shrink-0 font-editorial-sans text-[14px] font-medium text-accent-primary hover:text-accent-hover underline-offset-4 hover:underline"
+                              className="motion-underline motion-surface inline-flex items-center min-h-[44px] sm:min-h-[34px] shrink-0 font-editorial-sans text-[14px] font-medium text-accent-primary hover:text-accent-hover"
                             >
-                              <span>Open in Observatory</span>
-                              <span aria-hidden="true">→</span>
+                              Open in Observatory
                             </Link>
                           </div>
                         </td>

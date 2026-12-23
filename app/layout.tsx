@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
+import { fontVariablesClass } from './fonts';
+import { SiteShell } from '@/components/layout/SiteShell';
 
 export const metadata: Metadata = {
   title: 'Gayatri Rajpoot — Assistant Professor, CSJMU Kanpur | Academic Portfolio',
@@ -52,38 +52,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        {/*
-          Font loading strategy (Phase 02):
-          next/font/google migration was evaluated, but external font fetching
-          is blocked (HTTP 403) in this offline build environment. Preserving
-          standard Google Fonts links; CSS variables in app/globals.css serve
-          as the swap point when building with network access.
-        */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`scroll-smooth ${fontVariablesClass}`}>
       <body className="bg-bg-primary text-ink-primary font-editorial-sans antialiased selection:bg-accent-primary selection:text-white">
-        {/* Accessibility Skip Link */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-subtle focus:bg-accent-primary focus:text-white focus:font-editorial-sans focus:text-meta focus:font-semibold focus:shadow-lg"
-        >
-          Skip to main academic content
-        </a>
-
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
