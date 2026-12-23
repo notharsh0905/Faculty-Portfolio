@@ -4,42 +4,239 @@
 
 @layer base {
   :root {
-    --color-obsidian-base: #0a0e13;
-    --color-obsidian-surface: #101419;
-    --color-obsidian-elevated: #171c23;
+    /* -----------------------------------------------------------------------
+     * 1. SEMANTIC DESIGN TOKENS (Single Source of Truth — Phase 02)
+     * ----------------------------------------------------------------------- */
+
+    /* Light Editorial Surfaces */
+    --bg-primary: #f7f6f2;
+    --surface-document: #ffffff;
+    --surface-secondary: #efeee9;
+
+    /* Light Editorial Inks (All WCAG 2.1 AA >= 4.5:1 on light surfaces) */
+    --ink-primary: #111820;
+    --ink-secondary: #4b5563;
+    --ink-muted: #626b75;
+
+    /* Structural Hairline Border */
+    --border-structural: #dadbd6;
+
+    /* Interactive Editorial Accent (WCAG AA >= 6.1:1 on light surfaces) */
+    --accent-primary: #005b96;
+    --accent-hover: #004573;
+
+    /* Immersive Dark Scientific Environments (Hero / Observatory / Modal) */
+    --immersive-bg: #0a0e13;
+    --immersive-surface: #101419;
+    --immersive-elevated: #171c23;
+    --immersive-fg: #f1f5f9;
+    --immersive-muted: #cbd5e1;
+    --immersive-border: #1e293b;
+    --immersive-border-subtle: rgba(30, 41, 59, 0.45);
+    --scientific-highlight: #38bdf8;
+
+    /* Typography Families (Swap point for future next/font/google migration) */
+    --font-editorial-serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --font-editorial-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono-archive: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Fluid Semantic Type Scale */
+    --text-display: clamp(3.25rem, 6.2vw + 1rem, 6.5rem);
+    --text-page-heading: clamp(2.75rem, 4.4vw + 0.9rem, 4.75rem);
+    --text-section-heading: clamp(2.25rem, 3vw + 0.9rem, 3.75rem);
+    --text-subheading: clamp(1.5rem, 1.2vw + 1rem, 2rem);
+    --text-lead: clamp(1.1875rem, 0.5vw + 1rem, 1.4375rem);
+    --text-body: clamp(1rem, 0.25vw + 0.92rem, 1.125rem);
+    --text-ui: clamp(0.875rem, 0.15vw + 0.82rem, 1rem);
+    --text-meta: clamp(0.75rem, 0.08vw + 0.72rem, 0.8125rem);
+
+    /* Reading Measure */
+    --measure-reading: 68ch;
+
+    /* Layout & Spacing Architecture */
+    --container-editorial: 90rem; /* 1440px */
+    --container-reading: 46rem;   /* 736px */
+    --gutter-editorial: clamp(1.25rem, 4.2vw, 5rem); /* 20px -> 32px -> 48-64px -> 80px */
+    --space-section: clamp(4rem, 7vw, 10rem);        /* 64px -> 80-112px -> 112-160px */
+
+    /* Surface Radii (Flat Editorial Discipline: 0px-4px) */
+    --radius-editorial: 0px;
+    --radius-subtle: 2px;
+    --radius-control: 4px;
+
+    /* Motion Tokens */
+    --duration-micro: 160ms;
+    --duration-standard: 240ms;
+    --duration-reveal: 500ms;
+    --duration-cinematic: 800ms;
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* -----------------------------------------------------------------------
+     * 2. BACKWARD-COMPATIBLE LEGACY ALIASES (Remove only as components migrate)
+     * ----------------------------------------------------------------------- */
+    --color-obsidian-base: var(--immersive-bg);
+    --color-obsidian-surface: var(--immersive-surface);
+    --color-obsidian-elevated: var(--immersive-elevated);
     --color-paper-base: #fcfbf9;
     --color-paper-surface: #f5f4ef;
     --color-paper-border: #e5e3dc;
     --color-charcoal-ink: #0f172a;
     --color-charcoal-muted: #475569;
+    --color-charcoal-light: #64748b;
+    --color-academic-slate: #334155;
+    --color-grid-dark: var(--immersive-border);
+    --color-grid-dark-subtle: var(--immersive-border-subtle);
     --color-telemetry-cerulean: #0284c7;
     --color-telemetry-cyan: #0ea5e9;
-    --color-telemetry-highlight: #38bdf8;
+    --color-telemetry-highlight: var(--scientific-highlight);
   }
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--color-obsidian-base);
-    color: var(--color-charcoal-ink);
-    font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+    color: var(--ink-primary);
+    font-family: var(--font-editorial-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 
   ::selection {
-    background-color: #0284c7;
+    background-color: var(--accent-primary);
     color: #ffffff;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * 3. REUSABLE EDITORIAL LAYOUT & TYPOGRAPHY PRIMITIVES (Phase 02)
+ * --------------------------------------------------------------------------- */
+@layer components {
+  .editorial-container {
+    width: 100%;
+    max-width: var(--container-editorial);
+    margin-inline: auto;
+    padding-inline: var(--gutter-editorial);
+  }
+
+  .reading-container {
+    width: 100%;
+    max-width: var(--container-reading);
+    margin-inline: auto;
+    padding-inline: var(--gutter-editorial);
+  }
+
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  @media (min-width: 768px) {
+    .editorial-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .editorial-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .editorial-section {
+    padding-block: var(--space-section);
+  }
+
+  .editorial-bleed {
+    width: 100%;
+    position: relative;
+  }
+
+  .editorial-surface {
+    background-color: var(--surface-document);
+    border: 1px solid var(--border-structural);
+    border-radius: var(--radius-editorial);
+  }
+
+  .editorial-rule {
+    border-color: var(--border-structural);
+  }
+
+  .editorial-prose {
+    max-width: var(--measure-reading);
+    font-family: var(--font-editorial-sans);
+    font-size: var(--text-body);
+    line-height: 1.68;
+    color: var(--ink-secondary);
+  }
+
+  .type-display {
+    font-family: var(--font-editorial-serif);
+    font-size: var(--text-display);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .type-page-heading {
+    font-family: var(--font-editorial-serif);
+    font-size: var(--text-page-heading);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .type-section-heading {
+    font-family: var(--font-editorial-serif);
+    font-size: var(--text-section-heading);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  .type-subheading {
+    font-family: var(--font-editorial-serif);
+    font-size: var(--text-subheading);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+
+  .type-lead {
+    font-family: var(--font-editorial-sans);
+    font-size: var(--text-lead);
+    line-height: 1.55;
+  }
+
+  .type-body {
+    font-family: var(--font-editorial-sans);
+    font-size: var(--text-body);
+    line-height: 1.68;
+  }
+
+  .type-ui {
+    font-family: var(--font-editorial-sans);
+    font-size: var(--text-ui);
+    line-height: 1.5;
+  }
+
+  .type-meta {
+    font-family: var(--font-mono-archive);
+    font-size: var(--text-meta);
+    line-height: 1.45;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. LEGACY UTILITIES (Retained verbatim until component migration phases)
+ *    Note: animate-fade-in and animate-spin-slow are defined in tailwind.config.js
+ * --------------------------------------------------------------------------- */
 
 /* Coordinate marks & datum hairline details */
 .coord-mark::before {
   content: "+";
   position: absolute;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono-archive);
   font-size: 11px;
   line-height: 1;
   color: rgba(2, 132, 199, 0.45);
@@ -67,53 +264,67 @@
 
 /* Smooth state transitions for sticky index */
 .index-nav-item {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color var(--duration-standard) var(--ease-editorial),
+    border-color var(--duration-standard) var(--ease-editorial),
+    opacity var(--duration-standard) var(--ease-editorial),
+    padding-left var(--duration-standard) var(--ease-editorial);
 }
 
 .index-nav-item.active {
-  color: #0f172a;
-  border-left-color: #0284c7;
+  color: var(--ink-primary);
+  border-left-color: var(--accent-primary);
   opacity: 1;
   padding-left: 1.25rem;
 }
 
 .index-nav-item.inactive {
-  color: #94a3b8;
+  color: var(--ink-muted);
   border-left-color: transparent;
-  opacity: 0.6;
+  opacity: 0.72;
   padding-left: 0.75rem;
 }
 
 .index-nav-item:hover {
-  opacity: 0.95;
-  color: #0284c7;
+  opacity: 1;
+  color: var(--accent-primary);
 }
 
 /* Floating Scroll Tracker Rail */
 .scroll-rail-node {
-  transition: all 0.2s ease-out;
+  transition: color var(--duration-micro) var(--ease-editorial),
+    transform var(--duration-micro) var(--ease-editorial),
+    opacity var(--duration-micro) var(--ease-editorial);
 }
 
 .scroll-rail-node.active-rail {
-  color: #0ea5e9;
+  color: var(--color-telemetry-cyan);
   font-weight: 600;
 }
 
 .scroll-rail-node.active-rail .rail-dot {
-  background-color: #0ea5e9;
+  background-color: var(--color-telemetry-cyan);
   transform: scale(1.4);
   box-shadow: 0 0 8px rgba(14, 165, 233, 0.6);
 }
 
-/* Focus ring for accessibility */
+/* Accessible Focus Rings */
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #0ea5e9;
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Higher-contrast focus ring inside dark immersive zones */
+.bg-obsidian-base :is(a, button, input, select, textarea):focus-visible,
+.bg-obsidian-surface :is(a, button, input, select, textarea):focus-visible,
+[data-surface="immersive"] :is(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--scientific-highlight);
+}
 
+@media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after {

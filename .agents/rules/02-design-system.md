@@ -1,30 +1,51 @@
 # Rule 02: Design System & Visual Architecture
 
-## 1. Visual Direction: Dark + Light Hybrid Paradigm
-The website must feature an intentional, highly refined **Dark + Light Hybrid** design system rather than an ordinary flat toggle:
-- **Light Mode (Archival Paper & Scholarly Focus)**:
-  - Backgrounds: High-grade parchment and archival white (`#f8fafc`, `#f1f5f9`, `#ffffff`).
-  - Typography: Deep charcoal ink (`#0f172a`, `#1e293b`).
-  - Accents: Deep academic navy (`#1e40af`), heritage lapis (`#2563eb`), crisp hairline borders (`#e2e8f0`).
-- **Dark Mode (Observatory & Sensor Laboratory)**:
-  - Backgrounds: Obsidian space, midnight deep slate (`#070b12`, `#0b1120`, `#111827`).
-  - Typography: Frosted luminous white (`#f8fafc`, `#e2e8f0`, `#94a3b8`).
-  - Accents: Electric photon cyan (`#00e5ff`), solar fault amber/gold (`#f59e0b`), laser indigo (`#6366f1`).
-- **Hybrid Persistent Zones**:
-  - Interactive WebGL/3D simulation viewports (e.g. Solar Fault thermography scans, surveillance node graphs) retain a technical dark container frame even when viewed in light mode, preserving the scientific instrument experience.
+## 1. Visual Direction: Swiss Editorial Academic Monograph
+The website is an academic digital monograph combining contemporary Swiss editorial design, peer-reviewed publication typography, museum-quality hierarchy, and restrained scientific instrumentation.
 
-## 2. Typography Hierarchy
-Use high-quality Google Fonts (self-hosted or performantly loaded):
-- **Scholarly Heading Font**: Editorial serif such as `Newsreader` or `Playfair Display` for high-level headers, titles, and section overviews to evoke archival peer-reviewed authority.
-- **Interface & Analytical Sans**: Modern geometric sans such as `Inter` or `Outfit` for body text, navigation, meta tags, and interactive cards.
-- **Telemetry & Computational Mono**: `JetBrains Mono` or `Fira Code` for sensor data, coordinates, dates, status badges, and academic IDs.
+- **Primary Light Editorial Zones**: Calm, warm archival surfaces (`#F7F6F2`, `#FFFFFF`, `#EFEEE9`), crisp deep slate-ink typography (`#111820`), hairline rules (`#DADBD6`), and restrained institutional cobalt (`#005B96` / hover `#004573`).
+- **Immersive Dark Scientific Zones**: Reserved exclusively for scientific instrumentation and full-bleed WebGL viewports (Hero 3D canvas, `/observatory`, modal lightbox frame). Uses `#0A0E13` / `#101419`, `#F1F5F9` foreground, and `#38BDF8` scientific highlight.
+- **Strict Separation**: Scientific cyan (`#38BDF8`) must never be used for text or default accents on light editorial surfaces (fails contrast at `1.98:1`).
 
-## 3. Spatial System & Elevation
-- Fluid scaling: Utilize `clamp()` for responsive font sizes and spacing scales rather than abrupt breakpoint jumps.
-- Glassmorphism with Purpose: Subtle backdrop filters (`backdrop-filter: blur(12px)`) with frosted borders (`1px solid rgba(255, 255, 255, 0.08)` in dark, `1px solid rgba(15, 23, 42, 0.08)` in light).
-- Avoid flat, dull boxes: Every card element must have subtle ambient lighting, directional border gradients, and responsive elevation on cursor proximity.
+## 2. Semantic Colour Tokens (Single Source of Truth)
+All colours are defined as CSS custom properties in `app/globals.css` and mapped into `tailwind.config.js`:
 
-## 4. Color Palette Governance
-- **Strict Prohibition**: Never use default primitive colors (`#ff0000`, `#0000ff`, `#00ff00`, `#000000`).
-- Use cohesive HSL / OKLCH color token scales.
-- Contrast Ratio: Strict enforcement of WCAG AA compliance (contrast ratio ≥ 4.5:1 for normal text, ≥ 3:1 for large text) across both dark and light palettes.
+| Token | CSS Variable | Value | Role |
+| :--- | :--- | :--- | :--- |
+| Primary Background | `--bg-primary` | `#F7F6F2` | Main editorial canvas |
+| Document Surface | `--surface-document` | `#FFFFFF` | Primary document panels / plates |
+| Secondary Surface | `--surface-secondary` | `#EFEEE9` | Subtle recessed bands |
+| Primary Ink | `--ink-primary` | `#111820` | Headings and primary copy |
+| Secondary Ink | `--ink-secondary` | `#4B5563` | Body copy and summaries |
+| Muted Ink | `--ink-muted` | `#626B75` | Captions and metadata |
+| Structural Border | `--border-structural` | `#DADBD6` | Hairline rules and dividers |
+| Primary Accent | `--accent-primary` | `#005B96` | Interactive links, active states |
+| Accent Hover | `--accent-hover` | `#004573` | Hover/active interactive state |
+| Immersive Background | `--immersive-bg` | `#0A0E13` | Dark scientific viewports |
+| Immersive Surface | `--immersive-surface` | `#101419` | Elevated dark viewport overlays |
+| Immersive Foreground | `--immersive-fg` | `#F1F5F9` | Primary text inside dark zones |
+| Scientific Highlight | `--scientific-highlight` | `#38BDF8` | Dark-zone highlights only |
+
+Legacy aliases (`obsidian-*`, `paper-*`, `charcoal-*`, `telemetry-*`) are retained during incremental component migration and must not be used in newly refactored components.
+
+## 3. Typography Hierarchy
+- **Display / Editorial Serif**: `Newsreader` (`--font-editorial-serif`) — headings, monograph titles, section identifiers.
+- **Body / Interface Sans**: `Hanken Grotesk` (`--font-editorial-sans`) — prose, navigation, labels, controls.
+- **Restricted Technical Mono**: `JetBrains Mono` (`--font-mono-archive`) — IDs, certificate numbers, dates, archival references only.
+
+Fluid `clamp()` scale: Display (`52–104px`, `lh 1.0`), Page Heading (`44–76px`, `lh 1.05`), Section Heading (`36–60px`, `lh 1.08`), Subheading (`24–32px`, `lh 1.22`), Lead (`19–23px`, `lh 1.55`), Body (`16–18px`, `lh 1.68`), UI (`14–16px`, `lh 1.5`), Metadata (`12–13px`, `lh 1.45`). Never use `9px` or `10px` text for essential information. Long-form prose is constrained to `60–72ch` (`--measure-reading: 68ch`).
+
+## 4. Layout, Surfaces & Borders
+- Max editorial container: `1440px` (`--container-editorial`). Reading container: `~736px` (`--container-reading`).
+- Responsive grid: `4` cols mobile → `6` cols tablet → `12` cols desktop (`.editorial-grid`).
+- Fluid gutters: `20px` mobile → `32px` tablet → `48–64px` desktop → `80px` large desktop (`--gutter-editorial`).
+- Fluid section spacing: `64–80px` mobile → `80–112px` tablet → `112–160px` desktop (`--space-section`).
+- Predominantly flat editorial surfaces with `0px–4px` border radii, hairline separators instead of ubiquitous boxed cards, and restrained elevation.
+
+## 5. Motion Tokens
+- Micro: `160ms` · Standard: `240ms` · Editorial reveal: `500ms` · Cinematic: `800ms`.
+- Easing: `cubic-bezier(0.22, 1, 0.36, 1)` (`--ease-editorial`).
+- Prefer `opacity` and `transform`; avoid blanket `transition: all`; honor `prefers-reduced-motion`.
+
+## 6. Contrast Governance
+All normal text pairs must meet **WCAG 2.1 AA (≥ 4.5:1)** and large headings/UI controls **≥ 3:1**.

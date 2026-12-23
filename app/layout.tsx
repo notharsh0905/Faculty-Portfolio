@@ -51,6 +51,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
+        {/*
+          Font loading strategy (Phase 02):
+          next/font/google migration was evaluated, but external font fetching
+          is blocked (HTTP 403) in this offline build environment. Preserving
+          standard Google Fonts links; CSS variables in app/globals.css serve
+          as the swap point when building with network access.
+        */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -62,11 +69,11 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-obsidian-base text-charcoal-ink font-editorial-sans antialiased selection:bg-telemetry-cerulean selection:text-white">
+      <body className="bg-immersive-bg text-ink-primary font-editorial-sans antialiased selection:bg-accent-primary selection:text-white">
         {/* Accessibility Skip Link */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-telemetry-cyan focus:text-obsidian-base focus:font-mono-archive focus:text-xs focus:font-semibold focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-subtle focus:bg-accent-primary focus:text-white focus:font-editorial-sans focus:text-meta focus:font-semibold focus:shadow-lg"
         >
           Skip to main academic content
         </a>

@@ -17,41 +17,41 @@ export const SectionLabel: React.FC<SectionLabelProps> = ({
   isDark = false,
 }) => {
   return (
-    <div
+    <header
       className={cn(
-        'flex flex-col md:flex-row md:items-baseline justify-between border-b pb-6 mb-12 gap-4',
-        isDark ? 'border-grid-dark' : 'border-paper-border',
+        'flex flex-col md:flex-row md:items-end justify-between border-b pb-6 mb-12 gap-4',
+        isDark ? 'border-immersive-border' : 'border-border-structural',
         className
       )}
     >
-      <div>
-        <span
+      <div className="space-y-2.5 max-w-3xl">
+        <p
           className={cn(
-            'font-mono-archive text-xs uppercase tracking-[0.2em] block mb-2 font-semibold',
-            isDark ? 'text-telemetry-cyan' : 'text-telemetry-cerulean'
+            'font-editorial-sans text-meta font-medium tracking-[0.04em]',
+            isDark ? 'text-scientific-highlight' : 'text-accent-primary'
           )}
         >
           {category}
-        </span>
+        </p>
         <h2
           className={cn(
-            'font-editorial-serif text-3xl sm:text-5xl font-normal tracking-tight',
-            isDark ? 'text-white' : 'text-charcoal-ink'
+            'type-section-heading font-normal',
+            isDark ? 'text-immersive-fg' : 'text-ink-primary'
           )}
         >
           {title}
         </h2>
       </div>
       {classification && (
-        <div
+        <p
           className={cn(
-            'font-mono-archive text-xs uppercase tracking-wider',
-            isDark ? 'text-slate-400' : 'text-charcoal-muted'
+            'font-mono-archive text-meta tracking-[0.03em] shrink-0',
+            isDark ? 'text-immersive-muted' : 'text-ink-muted'
           )}
         >
           {classification}
-        </div>
+        </p>
       )}
-    </div>
+    </header>
   );
 };
