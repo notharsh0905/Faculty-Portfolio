@@ -5,28 +5,41 @@ import { Footer } from '@/components/layout/Footer';
 import { ScrollTracker } from '@/components/layout/ScrollTracker';
 
 export const metadata: Metadata = {
-  title: 'Gayatri Rajpoot — Assistant Professor, Computer Science',
+  title: 'Gayatri Rajpoot — Assistant Professor, CSJMU Kanpur | Academic Portfolio',
   description:
-    'Academic faculty profile and research monograph of Gayatri Rajpoot, M.Tech, Assistant Professor in Computer Science at UIET, Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur.',
+    'Academic portfolio of Gayatri Rajpoot, M.Tech, Assistant Professor in Computer Science at UIET, Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur. Research in Explainable AI (XAI), CNN-Transformer & MobileNetV3 architectures, healthcare & solar fault diagnostics, AI Agents, and Generative AI.',
   keywords: [
     'Gayatri Rajpoot',
     'Assistant Professor',
     'Computer Science',
     'UIET',
     'CSJMU Kanpur',
+    'Explainable AI',
+    'XAI',
+    'CNN-Transformer',
+    'MobileNetV3',
+    'Solar Fault Diagnostics',
+    'Oral Cancer Detection',
+    'AI Agents',
+    'Generative AI',
     'Deep Learning',
     'Machine Learning',
-    'Artificial Intelligence',
-    'Data Structures',
   ],
   authors: [{ name: 'Gayatri Rajpoot' }],
-  metadataBase: new URL('http://localhost:8000'),
   openGraph: {
-    title: 'Gayatri Rajpoot, M.Tech — Assistant Professor, Computer Science, UIET CSJMU Kanpur',
+    title: 'Gayatri Rajpoot, M.Tech — Assistant Professor, UIET CSJMU Kanpur',
     description:
-      'Academic faculty portfolio for Gayatri Rajpoot at Chhatrapati Shahu Ji Maharaj University, Kanpur.',
+      'Research publications, conference presentations, TCS APEX recognition, FDPs, and verified academic credentials of Gayatri Rajpoot at Chhatrapati Shahu Ji Maharaj University, Kanpur.',
     type: 'profile',
     url: 'https://csjmu.ac.in/all-faculty/gayatri-rajpoot/',
+    images: [
+      {
+        url: '/images/gayatri-rajpoot-portrait.jpg',
+        width: 800,
+        height: 800,
+        alt: 'Gayatri Rajpoot, Assistant Professor, UIET CSJMU Kanpur',
+      },
+    ],
   },
 };
 

@@ -1,12 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Publications } from '@/components/academic/Publications';
+import { Credentials } from '@/components/academic/Credentials';
 import { ScholarlyArchive } from '@/components/archive/ScholarlyArchive';
 
 export const metadata: Metadata = {
-  title: 'Scholarly Archive — Gayatri Rajpoot',
+  title: 'Publications, Awards & Archive — Gayatri Rajpoot',
   description:
-    'Archival ledger and institutional publication verification registry for Gayatri Rajpoot at CSJM University, Kanpur.',
+    'Verified journal publication (IJDDT, Scopus Q3), ICICCC-2026 conference presentation, TCS APEX Faculty Forward recognition, SVNIT Generative & Agentic AI FDP, and GI Ventures/NVIDIA Partner AI & ML certification.',
 };
 
 export default function ArchivePage() {
@@ -20,18 +22,20 @@ export default function ArchivePage() {
               Home
             </Link>
             <span>/</span>
-            <span>Scholarly Archive</span>
+            <span>Publications &amp; Archive</span>
           </div>
           <h1 className="font-editorial-serif text-4xl sm:text-6xl font-light tracking-tight">
-            Bibliographic Archive &amp; Publications Ledger
+            Publications, Credentials &amp; Scholarly Archive
           </h1>
           <p className="font-editorial-sans text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed font-light">
-            Formal institutional catalog schema. Individual publication metadata records are maintained
-            in compliance with university verification protocols.
+            Verified journal publication, conference presentation, faculty awards, FDPs, and
+            technical certifications with inspectable primary certificate records.
           </p>
         </div>
       </div>
 
+      <Publications />
+      <Credentials />
       <ScholarlyArchive />
     </div>
   );

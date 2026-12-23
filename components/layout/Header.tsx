@@ -30,11 +30,17 @@ export const Header: React.FC = () => {
 
         {/* Academic Monograph Index Links */}
         <nav
-          className="hidden xl:flex items-center gap-6 font-mono-archive text-[11px] uppercase tracking-widest text-slate-400"
+          className="hidden lg:flex items-center gap-5 xl:gap-6 font-mono-archive text-[11px] uppercase tracking-widest text-slate-400"
           aria-label="Monograph Index Navigation"
         >
-          <Link className="hover:text-telemetry-cyan transition-colors" href="/">
-            Index
+          <Link className="hover:text-telemetry-cyan transition-colors" href="/#profile">
+            Profile
+          </Link>
+          <Link className="hover:text-telemetry-cyan transition-colors" href="/#publications">
+            Publications
+          </Link>
+          <Link className="hover:text-telemetry-cyan transition-colors" href="/#credentials">
+            Awards
           </Link>
           <Link className="hover:text-telemetry-cyan transition-colors" href="/research">
             Research
@@ -46,7 +52,7 @@ export const Header: React.FC = () => {
             Archive
           </Link>
           <Link
-            className="hover:text-telemetry-cyan text-telemetry-cyan font-medium transition-colors"
+            className="hover:text-white text-telemetry-cyan font-medium transition-colors"
             href="/observatory"
           >
             Observatory
@@ -55,7 +61,7 @@ export const Header: React.FC = () => {
             className="text-white hover:text-telemetry-cyan border-b border-telemetry-cerulean pb-0.5 transition-colors"
             href="/#contact"
           >
-            Correspondence
+            Contact
           </Link>
         </nav>
 
@@ -63,7 +69,7 @@ export const Header: React.FC = () => {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="xl:hidden p-2 text-slate-400 hover:text-white focus:outline-none focus:ring-1 focus:ring-telemetry-cyan"
+          className="lg:hidden p-2 text-slate-400 hover:text-white focus:outline-none focus:ring-1 focus:ring-telemetry-cyan"
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-menu"
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -84,7 +90,7 @@ export const Header: React.FC = () => {
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="xl:hidden border-b border-grid-dark bg-obsidian-surface/98 backdrop-blur-xl px-6 py-8"
+          className="lg:hidden border-b border-grid-dark bg-obsidian-surface/98 backdrop-blur-xl px-6 py-8"
         >
           <div className="font-mono-archive text-[10px] uppercase tracking-[0.25em] text-telemetry-cyan mb-4">
             Academic Monograph Index
@@ -102,42 +108,56 @@ export const Header: React.FC = () => {
               className="py-1.5 border-b border-grid-dark/60 hover:text-telemetry-cyan transition-colors"
               href="/#profile"
             >
-              02 // Faculty Dossier
+              02 // Faculty Profile
+            </Link>
+            <Link
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-1.5 border-b border-grid-dark/60 hover:text-telemetry-cyan transition-colors"
+              href="/#publications"
+            >
+              03 // Publications &amp; Conferences
+            </Link>
+            <Link
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-1.5 border-b border-grid-dark/60 hover:text-telemetry-cyan transition-colors"
+              href="/#credentials"
+            >
+              04 // Awards, FDPs &amp; Certifications
             </Link>
             <Link
               onClick={() => setMobileMenuOpen(false)}
               className="py-1.5 border-b border-grid-dark/60 hover:text-telemetry-cyan transition-colors"
               href="/research"
             >
-              03 // Research Continuum
+              05 // Research Continuum
             </Link>
             <Link
               onClick={() => setMobileMenuOpen(false)}
               className="py-1.5 border-b border-grid-dark/60 hover:text-telemetry-cyan transition-colors"
               href="/teaching"
             >
-              04 // Pedagogy &amp; Syllabus
+              06 // Pedagogy &amp; Syllabus
             </Link>
             <Link
               onClick={() => setMobileMenuOpen(false)}
               className="py-1.5 border-b border-grid-dark/60 hover:text-telemetry-cyan transition-colors"
               href="/archive"
             >
-              05 // Scholarly Archive
+              07 // Scholarly Archive
             </Link>
             <Link
               onClick={() => setMobileMenuOpen(false)}
               className="py-1.5 border-b border-grid-dark/60 text-telemetry-cyan font-semibold hover:text-white transition-colors"
               href="/observatory"
             >
-              06 // Research Observatory (3D) →
+              08 // Research Observatory (3D) →
             </Link>
             <Link
               onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 text-white font-semibold text-telemetry-cyan"
+              className="py-1.5 text-telemetry-cyan font-semibold hover:text-white transition-colors"
               href="/#contact"
             >
-              07 // Institutional Correspondence →
+              09 // Institutional Correspondence →
             </Link>
           </nav>
         </div>

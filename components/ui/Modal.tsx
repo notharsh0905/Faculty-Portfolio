@@ -10,6 +10,9 @@ interface ModalProps {
   imageSrc: string;
   imageAlt: string;
   description: string;
+  footerLabel?: string;
+  externalUrl?: string;
+  externalLabel?: string;
 }
 
 export const Modal: React.FC<ModalProps> = ({
@@ -20,6 +23,9 @@ export const Modal: React.FC<ModalProps> = ({
   imageSrc,
   imageAlt,
   description,
+  footerLabel = 'PORTFOLIO EXPLORATION SPECIFICATION',
+  externalUrl,
+  externalLabel,
 }) => {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -56,12 +62,12 @@ export const Modal: React.FC<ModalProps> = ({
     >
       <div className="relative w-full max-w-5xl bg-obsidian-surface border border-slate-700 coord-mark coord-tl coord-tr coord-bl coord-br flex flex-col max-h-[90vh] overflow-hidden shadow-2xl">
         {/* Modal Header */}
-        <div className="p-4 sm:px-6 bg-obsidian-base border-b border-slate-800 flex items-center justify-between">
-          <div className="space-y-0.5">
-            <span className="font-mono-archive text-[11px] text-telemetry-cyan font-semibold uppercase tracking-widest">
+        <div className="p-4 sm:px-6 bg-obsidian-base border-b border-slate-800 flex items-center justify-between gap-4">
+          <div className="space-y-0.5 min-w-0">
+            <span className="font-mono-archive text-[11px] text-telemetry-cyan font-semibold uppercase tracking-widest block">
               {reference}
             </span>
-            <h3 id="modal-title" className="font-editorial-serif text-lg sm:text-xl text-white font-normal">
+            <h3 id="modal-title" className="font-editorial-serif text-lg sm:text-xl text-white font-normal leading-snug">
               {title}
             </h3>
           </div>
@@ -69,8 +75,8 @@ export const Modal: React.FC<ModalProps> = ({
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-white p-2 font-mono-archive text-sm focus:outline-none focus:ring-1 focus:ring-telemetry-cyan"
-            aria-label="Close plate inspection dialog"
+            className="shrink-0 text-slate-400 hover:text-white p-2 font-mono-archive text-sm focus:outline-none focus:ring-1 focus:ring-telemetry-cyan"
+            aria-label="Close inspection dialog"
           >
             ✕ ESC
           </button>
@@ -81,18 +87,40 @@ export const Modal: React.FC<ModalProps> = ({
           <img
             src={imageSrc}
             alt={imageAlt}
-            className="max-h-[60vh] w-auto object-contain border border-slate-800"
+            className="max-h-[62vh] w-auto object-contain border border-slate-800"
           />
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 sm:px-6 bg-obsidian-base border-t border-slate-800 space-y-1">
-          <div className="font-mono-archive text-[10px] text-slate-500 uppercase tracking-wider">
-            PORTFOLIO EXPLORATION SPECIFICATION
+        <div className="p-4 sm:px-6 bg-obsidian-base border-t border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1 max-w-3xl">
+            <div className="font-mono-archive text-[10px] text-slate-500 uppercase tracking-wider">
+              {footerLabel}
+            </div>
+            <p className="font-editorial-sans text-xs text-slate-300 leading-relaxed font-light">
+              {description}
+            </p>
           </div>
-          <p className="font-editorial-sans text-xs text-slate-300 leading-relaxed font-light">
-            {description}
-          </p>
+          <div className="flex flex-wrap items-center gap-3 shrink-0 font-mono-archive text-[11px]">
+            <a
+              href={imageSrc}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 uppercase tracking-wider transition-colors"
+            >
+              Full Image ↗
+            </a>
+            {externalUrl && (
+              <a
+                href={externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 bg-telemetry-cerulean text-white hover:bg-sky-600 uppercase tracking-wider font-medium transition-colors"
+              >
+                {externalLabel || 'Verify Online ↗'}
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>

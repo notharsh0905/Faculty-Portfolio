@@ -4,7 +4,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 
 export const ScholarlyArchive: React.FC = () => {
   return (
-    <section className="py-20 sm:py-28 border-b border-paper-border relative" id="publications">
+    <section className="py-20 sm:py-28 border-b border-paper-border relative" id="archive">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionLabel
           category="Scholarly Ledger // Bibliographic Archive"

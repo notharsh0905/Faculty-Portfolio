@@ -30,17 +30,24 @@ export const FacultyProfile: React.FC = () => {
                 </span>
               </div>
 
-              <div>
-                <h3 className="font-editorial-serif text-4xl sm:text-5xl text-charcoal-ink font-normal tracking-tight">
-                  {facultyData.name}
-                </h3>
-                <div className="flex items-center gap-3 mt-2">
-                  <span className="font-editorial-serif text-2xl text-charcoal-muted italic">
-                    {facultyData.designation}
-                  </span>
-                  <span className="px-2 py-0.5 bg-paper-surface border border-paper-border text-charcoal-ink font-mono-archive text-xs font-semibold">
-                    {facultyData.qualification}
-                  </span>
+              <div className="flex items-start gap-5">
+                <img
+                  src={facultyData.portraitSrc}
+                  alt={facultyData.portraitAlt}
+                  className="w-20 h-20 sm:w-24 sm:h-24 object-cover object-top border border-paper-border shrink-0 bg-paper-surface"
+                />
+                <div className="min-w-0">
+                  <h3 className="font-editorial-serif text-3xl sm:text-5xl text-charcoal-ink font-normal tracking-tight">
+                    {facultyData.name}
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-3 mt-2">
+                    <span className="font-editorial-serif text-xl sm:text-2xl text-charcoal-muted italic">
+                      {facultyData.designation}
+                    </span>
+                    <span className="px-2 py-0.5 bg-paper-surface border border-paper-border text-charcoal-ink font-mono-archive text-xs font-semibold">
+                      {facultyData.qualification}
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -129,20 +136,38 @@ export const FacultyProfile: React.FC = () => {
               </p>
               <p>
                 Her documented university research interests encompass Deep Learning, Machine Learning,
-                Artificial Intelligence, and Data Structures &amp; Algorithms. This academic monograph
-                articulates verified university records, general disciplinary domain contexts, and
-                structured portfolio research explorations.
+                Artificial Intelligence, and Data Structures &amp; Algorithms. Recent scholarly
+                publications, conference presentations, and certifications emphasize Explainable AI
+                (XAI), CNN-Transformer and MobileNetV3 architectures, healthcare and solar fault
+                diagnostics, AI Agents, and Generative AI.
               </p>
+            </div>
+
+            {/* Active Technical & Research Focus Tags */}
+            <div className="border border-paper-border bg-paper-surface/50 p-5 space-y-3">
+              <div className="font-mono-archive text-[10px] text-telemetry-cerulean uppercase tracking-widest font-semibold">
+                CORE RESEARCH &amp; TECHNICAL FOCUS AREAS
+              </div>
+              <div className="flex flex-wrap gap-2 font-mono-archive text-[11px]">
+                {facultyData.focusAreas.map((area) => (
+                  <span
+                    key={area}
+                    className="px-2.5 py-1 bg-paper-base border border-paper-border text-charcoal-ink font-medium"
+                  >
+                    {area}
+                  </span>
+                ))}
+              </div>
             </div>
 
             <div className="p-4 bg-paper-surface border border-paper-border font-mono-archive text-xs text-charcoal-muted flex items-start gap-3">
               <span className="text-telemetry-cerulean font-bold">●</span>
-              <div>
-                <span className="font-semibold text-charcoal-ink uppercase tracking-wider block mb-1">
-                  OFFICIAL INSTITUTIONAL DOSSIER
+              <div className="space-y-1">
+                <span className="font-semibold text-charcoal-ink uppercase tracking-wider block">
+                  OFFICIAL INSTITUTIONAL DOSSIER &amp; AFFILIATION CLARIFICATION
                 </span>
-                <span>
-                  Primary record accessible via the CSJMU institutional directory:{' '}
+                <span className="block">
+                  Primary university record:{' '}
                   <a
                     href={facultyData.officialProfileUrl}
                     target="_blank"
@@ -151,6 +176,10 @@ export const FacultyProfile: React.FC = () => {
                   >
                     csjmu.ac.in/all-faculty/gayatri-rajpoot/ ↗
                   </a>
+                </span>
+                <span className="block text-[11px] text-slate-600">
+                  Note: NIT Jalandhar appears exclusively as the presenter affiliation on the
+                  ICICCC-2026 conference presentation certificate and is annotated there accordingly.
                 </span>
               </div>
             </div>

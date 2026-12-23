@@ -11,14 +11,16 @@ interface RailItem {
 const railItems: RailItem[] = [
   { id: 'hero', label: '01 // OVERVIEW' },
   { id: 'profile', label: '02 // PROFILE' },
-  { id: 'interests', label: '03 // INTERESTS' },
-  { id: 'matrix', label: '04 // MATRIX' },
-  { id: 'research', label: '05 // EXPLORATIONS' },
-  { id: 'methodology', label: '06 // METHODOLOGY' },
-  { id: 'pedagogy', label: '07 // COURSES' },
-  { id: 'timeline', label: '08 // TIMELINE' },
-  { id: 'publications', label: '09 // ARCHIVE' },
-  { id: 'contact', label: '10 // CORRESPONDENCE' },
+  { id: 'publications', label: '03 // PUBLICATIONS' },
+  { id: 'credentials', label: '04 // AWARDS & FDPs' },
+  { id: 'interests', label: '05 // INTERESTS' },
+  { id: 'matrix', label: '06 // MATRIX' },
+  { id: 'research', label: '07 // EXPLORATIONS' },
+  { id: 'methodology', label: '08 // METHODOLOGY' },
+  { id: 'pedagogy', label: '09 // COURSES' },
+  { id: 'timeline', label: '10 // TIMELINE' },
+  { id: 'archive', label: '11 // ARCHIVE' },
+  { id: 'contact', label: '12 // CORRESPONDENCE' },
 ];
 
 export const ScrollTracker: React.FC = () => {
@@ -60,9 +62,8 @@ export const ScrollTracker: React.FC = () => {
             <Link
               key={item.id}
               href={`#${item.id}`}
-              className={`scroll-rail-node flex items-center gap-2 group hover:text-white transition-colors ${
-                isActive ? 'active-rail' : ''
-              }`}
+              className={`scroll-rail-node flex items-center gap-2 group hover:text-white transition-colors ${isActive ? 'active-rail' : ''
+                }`}
             >
               <span className="opacity-0 group-hover:opacity-100 transition-opacity text-[9px] tracking-widest text-slate-300">
                 {item.label}

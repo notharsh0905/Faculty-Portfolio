@@ -34,20 +34,18 @@ export const ObservatoryControls: React.FC<ObservatoryControlsProps> = ({
             onMouseLeave={() => onHoverDomain(null)}
             onFocus={() => onHoverDomain(domain.id)}
             onBlur={() => onHoverDomain(null)}
-            className={`px-3 sm:px-4 py-2 font-mono-archive text-[10px] sm:text-xs uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-2 ${
-              isSelected
-                ? 'bg-telemetry-cerulean text-white font-semibold shadow-md ring-1 ring-sky-300/40'
-                : isHovered
+            className={`px-3 sm:px-4 py-2 font-mono-archive text-[10px] sm:text-xs uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-2 ${isSelected
+              ? 'bg-telemetry-cerulean text-white font-semibold shadow-md ring-1 ring-sky-300/40'
+              : isHovered
                 ? 'bg-obsidian-elevated text-telemetry-cyan border border-slate-700'
                 : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent'
-            }`}
+              }`}
             aria-pressed={isSelected}
             aria-label={`Select domain ${domain.number}: ${domain.title}`}
           >
             <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                isSelected ? 'bg-white' : 'bg-telemetry-cyan'
-              }`}
+              className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-telemetry-cyan'
+                }`}
             ></span>
             <span>
               {domain.number} // {domain.shortLabel}

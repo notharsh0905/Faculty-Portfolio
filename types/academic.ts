@@ -15,9 +15,47 @@ export interface FacultyMember {
   campusLocation: string;
   officialEmail: string;
   officialProfileUrl: string;
+  portraitSrc: string;
+  portraitAlt: string;
   serviceRecordNote: string;
   serviceRecordDate: string;
   researchInterests: string[];
+  focusAreas: string[];
+}
+
+export interface PublicationRecord {
+  id: string;
+  type: 'journal' | 'conference';
+  badge: string;
+  title: string;
+  authors?: string;
+  venue: string;
+  venueShort: string;
+  details: string[];
+  date: string;
+  indexing?: string[];
+  affiliationNote?: string;
+  certificateSrc: string;
+  certificateAlt: string;
+  certificateRef: string;
+  certificateDescription: string;
+}
+
+export interface CredentialRecord {
+  id: string;
+  category: 'award' | 'fdp' | 'certification';
+  categoryLabel: string;
+  title: string;
+  issuer: string;
+  date: string;
+  summary: string;
+  meta: { label: string; value: string }[];
+  certificateSrc: string;
+  certificateAlt: string;
+  certificateRef: string;
+  certificateDescription: string;
+  verificationUrl?: string;
+  verificationLabel?: string;
 }
 
 export interface ResearchInterestDetail {

@@ -41,8 +41,14 @@ export const Footer: React.FC = () => {
 
         <div className="flex flex-col md:items-end gap-3 font-mono-archive text-[11px] uppercase tracking-wider text-slate-400">
           <div className="flex flex-wrap gap-5">
-            <Link className="hover:text-white transition-colors" href="/">
-              Index
+            <Link className="hover:text-white transition-colors" href="/#profile">
+              Profile
+            </Link>
+            <Link className="hover:text-white transition-colors" href="/#publications">
+              Publications
+            </Link>
+            <Link className="hover:text-white transition-colors" href="/#credentials">
+              Awards
             </Link>
             <Link className="hover:text-white transition-colors" href="/research">
               Research

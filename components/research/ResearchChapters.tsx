@@ -120,16 +120,14 @@ export const ResearchChapters: React.FC = () => {
                     <a
                       key={exp.id}
                       href={`#${exp.id}`}
-                      className={`index-nav-item block border-l-2 py-2 text-left group ${
-                        isActive
-                          ? 'active border-telemetry-cerulean pl-4'
-                          : 'inactive border-transparent pl-3'
-                      }`}
+                      className={`index-nav-item block border-l-2 py-2 text-left group ${isActive
+                        ? 'active border-telemetry-cerulean pl-4'
+                        : 'inactive border-transparent pl-3'
+                        }`}
                     >
                       <div
-                        className={`font-mono-archive text-[11px] uppercase tracking-widest mb-1 font-semibold ${
-                          isActive ? 'text-telemetry-cerulean' : 'text-slate-400'
-                        }`}
+                        className={`font-mono-archive text-[11px] uppercase tracking-widest mb-1 font-semibold ${isActive ? 'text-telemetry-cerulean' : 'text-slate-400'
+                          }`}
                       >
                         {exp.plateNumber} // {exp.themeLabel}
                       </div>
@@ -155,9 +153,8 @@ export const ResearchChapters: React.FC = () => {
               <article
                 key={exp.id}
                 id={exp.id}
-                className={`research-chapter scroll-mt-24 space-y-8 ${
-                  index > 0 ? 'border-t border-paper-border pt-16 sm:pt-20' : ''
-                }`}
+                className={`research-chapter scroll-mt-24 space-y-8 ${index > 0 ? 'border-t border-paper-border pt-16 sm:pt-20' : ''
+                  }`}
               >
                 <div className="flex items-baseline justify-between border-b border-paper-border pb-3">
                   <div className="flex items-baseline gap-4">
