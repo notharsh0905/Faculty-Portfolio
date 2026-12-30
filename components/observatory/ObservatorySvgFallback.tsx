@@ -173,51 +173,102 @@ export const ObservatorySvgFallback: React.FC<ObservatorySvgFallbackProps> = ({
           </g>
         )}
 
-        {domainId === 'data-structures-algorithms' && (
+        {domainId === 'computer-vision' && (
           <g>
-            {/* Horizontal depth strata (lifted to #475569 for legibility on dim displays) */}
-            <ellipse cx="230" cy="146" rx="88" ry="18" stroke="#475569" strokeOpacity="0.9" strokeWidth="1" />
-            <ellipse cx="230" cy="216" rx="142" ry="26" stroke="#475569" strokeOpacity="0.9" strokeWidth="1" />
-            <ellipse cx="230" cy="282" rx="184" ry="30" stroke="#475569" strokeOpacity="0.9" strokeWidth="1" />
-            {/* Balanced tree edges */}
-            <g stroke="#64748B" strokeOpacity="0.65" strokeWidth="1.1">
-              <line x1="230" y1="68" x2="152" y2="146" />
-              <line x1="230" y1="68" x2="230" y2="146" />
-              <line x1="230" y1="68" x2="308" y2="146" />
-              <line x1="152" y1="146" x2="108" y2="216" />
-              <line x1="152" y1="146" x2="162" y2="216" />
-              <line x1="230" y1="146" x2="230" y2="216" />
-              <line x1="308" y1="146" x2="298" y2="216" />
-              <line x1="308" y1="146" x2="352" y2="216" />
-              <line x1="108" y1="216" x2="76" y2="282" />
-              <line x1="108" y1="216" x2="128" y2="282" />
-              <line x1="162" y1="216" x2="180" y2="282" />
-              <line x1="230" y1="216" x2="230" y2="282" />
-              <line x1="298" y1="216" x2="282" y2="282" />
-              <line x1="352" y1="216" x2="338" y2="282" />
-              <line x1="352" y1="216" x2="386" y2="282" />
-            </g>
-            {/* Highlighted root-to-leaf traversal path */}
-            <polyline
-              points="230,68 152,146 162,216 180,282"
-              stroke="#38BDF8"
-              strokeWidth="2.3"
-              strokeLinejoin="round"
+            {/* Optical axis */}
+            <line
+              x1="68"
+              y1="184"
+              x2="404"
+              y2="184"
+              stroke="#475569"
+              strokeOpacity="0.85"
+              strokeWidth="1"
+              strokeDasharray="3 5"
             />
-            {/* Root & nodes */}
-            <rect x="223" y="61" width="14" height="14" transform="rotate(45 230 68)" fill="#38BDF8" />
-            <rect x="147" y="141" width="10" height="10" transform="rotate(45 152 146)" fill="#38BDF8" />
-            <rect x="225" y="141" width="10" height="10" transform="rotate(45 230 146)" fill="#E2E8F0" />
-            <rect x="303" y="141" width="10" height="10" transform="rotate(45 308 146)" fill="#E2E8F0" />
-            <circle cx="108" cy="216" r="4" fill="#94A3B8" />
-            <circle cx="162" cy="216" r="4.5" fill="#38BDF8" />
-            <circle cx="230" cy="216" r="4" fill="#94A3B8" />
-            <circle cx="298" cy="216" r="4" fill="#94A3B8" />
-            <circle cx="352" cy="216" r="4" fill="#94A3B8" />
-            {[76, 128, 230, 282, 338, 386].map((lx) => (
-              <circle key={lx} cx={lx} cy={282} r="3" fill="#64748B" />
-            ))}
-            <circle cx="180" cy="282" r="4.5" fill="#38BDF8" />
+
+            {/* Camera projection frustum */}
+            <g stroke="#64748B" strokeOpacity="0.7" strokeWidth="1.1">
+              <line x1="78" y1="184" x2="386" y2="86" />
+              <line x1="78" y1="184" x2="386" y2="282" />
+              <line x1="78" y1="184" x2="356" y2="112" strokeOpacity="0.45" />
+              <line x1="78" y1="184" x2="356" y2="256" strokeOpacity="0.45" />
+              <polygon
+                points="356,112 386,86 386,282 356,256"
+                fill="#0F172A"
+                fillOpacity="0.25"
+                stroke="#64748B"
+                strokeWidth="1.1"
+              />
+            </g>
+
+            {/* Camera optical center */}
+            <rect x="52" y="170" width="22" height="28" rx="2" fill="#1E293B" stroke="#94A3B8" strokeWidth="1.2" />
+            <circle cx="78" cy="184" r="4" fill="#38BDF8" />
+
+            {/* Translucent image sensor plane */}
+            <polygon
+              points="164,136 196,120 196,248 164,232"
+              fill="#16202C"
+              fillOpacity="0.72"
+              stroke="#94A3B8"
+              strokeWidth="1.3"
+            />
+            <line x1="164" y1="168" x2="196" y2="152" stroke="#475569" strokeWidth="0.9" />
+            <line x1="164" y1="200" x2="196" y2="184" stroke="#475569" strokeWidth="0.9" />
+            <line x1="180" y1="128" x2="180" y2="240" stroke="#475569" strokeWidth="0.9" />
+
+            {/* Spatial correspondence rays & feature points */}
+            <g stroke="#64748B" strokeOpacity="0.65" strokeWidth="0.95" strokeDasharray="2 3">
+              <line x1="296" y1="138" x2="176" y2="162" />
+              <line x1="336" y1="176" x2="184" y2="178" />
+              <line x1="306" y1="234" x2="178" y2="206" />
+              <line x1="258" y1="158" x2="174" y2="170" />
+            </g>
+
+            {/* Tracked target path */}
+            <path
+              d="M242,216 C272,188 294,162 342,148"
+              stroke="#0284C7"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+
+            {/* Highlighted active projection ray */}
+            <line x1="78" y1="184" x2="294" y2="174" stroke="#38BDF8" strokeWidth="1.5" />
+
+            {/* ROI corner brackets on image plane */}
+            <g stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="square">
+              <polyline points="170,175 170,168 176,165" />
+              <polyline points="184,162 190,159 190,166" />
+              <polyline points="190,188 190,195 184,198" />
+              <polyline points="176,201 170,204 170,197" />
+            </g>
+
+            {/* Projected 2D coordinates on image plane */}
+            <circle cx="176" cy="162" r="2.8" fill="#E2E8F0" />
+            <circle cx="184" cy="178" r="2.8" fill="#E2E8F0" />
+            <circle cx="178" cy="206" r="2.8" fill="#E2E8F0" />
+            <circle cx="174" cy="170" r="2.5" fill="#CBD5E1" />
+
+            {/* 3D Spatial feature points */}
+            <circle cx="296" cy="138" r="4" fill="#CBD5E1" />
+            <circle cx="336" cy="176" r="4" fill="#CBD5E1" />
+            <circle cx="306" cy="234" r="4" fill="#94A3B8" />
+            <circle cx="258" cy="158" r="3.5" fill="#94A3B8" />
+
+            {/* Highlighted 3D target & bounding frame */}
+            <rect
+              x="280"
+              y="160"
+              width="28"
+              height="28"
+              stroke="#38BDF8"
+              strokeWidth="1.5"
+              fill="#38BDF8"
+              fillOpacity="0.1"
+            />
+            <circle cx="294" cy="174" r="4.5" fill="#E0F2FE" />
           </g>
         )}
       </svg>

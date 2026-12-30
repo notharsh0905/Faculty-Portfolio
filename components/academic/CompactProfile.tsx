@@ -8,9 +8,14 @@ const documentedRecordCount = publicationsList.length + credentialsList.length;
 
 const provenanceNotes = [
   {
-    term: 'University-documented',
+    term: 'Academic qualification',
     detail:
-      'Designation, M.Tech qualification, department, email, and four research interests published on the CSJMU faculty portal (ID 15971).',
+      'Highest qualification listed as PhD per faculty confirmation, with M.Tech retained as a previous qualification and thesis record. No unconfirmed PhD awarding institution, date, supervisor, or Dr. honorific is assumed.',
+  },
+  {
+    term: 'University-documented & faculty-confirmed',
+    detail:
+      'Assistant Professor designation, department, institutional email (ID 15971), and active research domains (Deep Learning, Machine Learning, Artificial Intelligence, and Computer Vision).',
   },
   {
     term: 'Certificate-supported',
@@ -31,9 +36,10 @@ const provenanceNotes = [
 // Focused on destinations not already duplicated by adjacent homepage sections
 const directoryLinks = [
   { label: 'Research dossier', href: '/research' },
-  { label: 'Teaching & syllabus', href: '/teaching' },
+  { label: 'Academic Research & Theses', href: '/research#theses' },
+  { label: 'Teaching subjects', href: '/teaching' },
   { label: 'Scholarly archive', href: '/archive' },
-  { label: 'Academic chronology', href: '/archive#chronology' },
+  { label: 'Academic Experience', href: '/archive#experience' },
 ];
 
 export const CompactProfile: React.FC = () => {
@@ -65,6 +71,13 @@ export const CompactProfile: React.FC = () => {
             {/* Column 2: Essential Institutional Record & Preserved Caveats */}
             <div className="lg:col-span-4 space-y-3.5 lg:border-l lg:border-border-structural lg:pl-8 min-w-0">
               <dl className="space-y-2 font-editorial-sans text-[14px] leading-[1.55]">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <dt className="text-ink-muted">Qualifications</dt>
+                  <dd className="text-ink-primary">
+                    {facultyData.qualification}
+                    {facultyData.previousQualification ? ` (prev. ${facultyData.previousQualification})` : ''}
+                  </dd>
+                </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <dt className="text-ink-muted">Faculty reference</dt>
                   <dd className="font-mono-archive text-[13px] text-ink-primary">CSJMU ID 15971</dd>

@@ -6,11 +6,22 @@ export const CANONICAL_DOMAIN_IDS: readonly ObservatoryDomainId[] = [
   'deep-learning',
   'machine-learning',
   'artificial-intelligence',
-  'data-structures-algorithms',
+  'computer-vision',
 ] as const;
+
+/**
+ * Backward compatibility mapping for legacy URLs shared before the fourth
+ * research domain was corrected to Computer Vision.
+ */
+const LEGACY_DOMAIN_ALIASES: Record<string, ObservatoryDomainId> = {
+  'data-structures-algorithms': 'computer-vision',
+};
 
 export function resolveDomainId(raw: string | null | undefined): ObservatoryDomainId {
   if (!raw) return DEFAULT_DOMAIN_ID;
+  if (raw in LEGACY_DOMAIN_ALIASES) {
+    return LEGACY_DOMAIN_ALIASES[raw];
+  }
   return (CANONICAL_DOMAIN_IDS as readonly string[]).includes(raw)
     ? (raw as ObservatoryDomainId)
     : DEFAULT_DOMAIN_ID;

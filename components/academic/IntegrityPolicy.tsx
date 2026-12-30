@@ -2,9 +2,9 @@ import React from 'react';
 
 const sourceClassifications = [
   {
-    term: 'University-documented',
+    term: 'University-documented & confirmed',
     detail:
-      'Faculty designation, qualification (M.Tech), department, institutional email, and four research interests published on the official CSJMU faculty portal (ID 15971).',
+      'Faculty designation, department, institutional email (CSJMU ID 15971), highest qualification (PhD; previous qualification M.Tech), and active research domains (Deep Learning, Machine Learning, Artificial Intelligence, and Computer Vision).',
   },
   {
     term: 'Certificate-supported',

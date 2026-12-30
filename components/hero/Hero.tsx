@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
             </p>
             <p className="hero-enter hero-enter-3 font-editorial-sans text-[15px] text-ink-secondary leading-[1.55] max-w-[46ch] mb-6 sm:mb-7">
               {facultyData.institution} — research interests in deep learning, machine learning,
-              artificial intelligence, and data structures &amp; algorithms.
+              artificial intelligence, and computer vision.
             </p>
 
             <div className="hero-enter hero-enter-4 flex flex-wrap items-center gap-x-7 gap-y-3">
@@ -72,16 +72,16 @@ export const Hero: React.FC = () => {
 
           {/* Editorial Portrait Column — Immediately visible LCP image (no opacity:0 / clip delay) */}
           <div className="col-span-4 md:col-span-6 lg:col-span-5 flex lg:justify-end">
-            <figure className="w-full max-w-[290px] sm:max-w-[330px] md:max-w-[340px] lg:max-w-[360px] xl:max-w-[380px]">
-              <div className="relative overflow-hidden bg-surface-secondary aspect-square">
+            <figure className="w-full max-w-[260px] sm:max-w-[290px] md:max-w-[300px] lg:max-w-[320px] xl:max-w-[340px]">
+              <div className="relative overflow-hidden bg-surface-secondary aspect-[800/1034]">
                 <Image
                   src={facultyData.portraitSrc}
                   alt={facultyData.portraitAlt}
                   width={800}
-                  height={800}
+                  height={1034}
                   preload
                   fetchPriority="high"
-                  sizes="(max-width: 639px) 290px, (max-width: 1023px) 340px, 380px"
+                  sizes="(max-width: 639px) 260px, (max-width: 1023px) 300px, 340px"
                   className="w-full h-full object-cover object-top"
                 />
               </div>

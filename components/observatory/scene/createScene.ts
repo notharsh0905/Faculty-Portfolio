@@ -7,7 +7,7 @@ import {
   QUALITY_MOBILE,
 } from './config';
 import { buildArtificialIntelligenceExhibit } from './geometry/artificialIntelligence';
-import { buildDataStructuresExhibit } from './geometry/dataStructures';
+import { buildComputerVisionExhibit } from './geometry/computerVision';
 import { buildDeepLearningExhibit } from './geometry/deepLearning';
 import { buildMachineLearningExhibit } from './geometry/machineLearning';
 import { createExhibitionLighting } from './lighting';
@@ -68,8 +68,8 @@ function buildExhibit(
       return buildMachineLearningExhibit(brushedTexture, preset);
     case 'artificial-intelligence':
       return buildArtificialIntelligenceExhibit(brushedTexture, preset);
-    case 'data-structures-algorithms':
-      return buildDataStructuresExhibit(brushedTexture, preset);
+    case 'computer-vision':
+      return buildComputerVisionExhibit(brushedTexture, preset);
   }
 }
 
@@ -127,7 +127,7 @@ export function createObservatoryScene(
     'deep-learning': buildExhibit('deep-learning', brushedTexture, preset),
     'machine-learning': buildExhibit('machine-learning', brushedTexture, preset),
     'artificial-intelligence': buildExhibit('artificial-intelligence', brushedTexture, preset),
-    'data-structures-algorithms': buildExhibit('data-structures-algorithms', brushedTexture, preset),
+    'computer-vision': buildExhibit('computer-vision', brushedTexture, preset),
   };
 
   Object.values(exhibits).forEach((ex) => {

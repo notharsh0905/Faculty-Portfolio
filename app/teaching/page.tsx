@@ -5,9 +5,9 @@ import { Pedagogy } from '@/components/academic/Pedagogy';
 import { facultyData } from '@/content/faculty';
 
 export const metadata: Metadata = {
-  title: 'Teaching & Curriculum — Gayatri Rajpoot | CSJMU Kanpur',
+  title: 'Teaching — Gayatri Rajpoot | CSJMU Kanpur',
   description:
-    'Departmental undergraduate curriculum subjects in Computer Science at UIET, Chhatrapati Shahu Ji Maharaj University, Kanpur.',
+    'Faculty-confirmed teaching subjects including Data Structures, Design and Analysis of Algorithms, Software Engineering, Software Testing, and Operating Systems at UIET, CSJMU Kanpur.',
 };
 
 export default function TeachingPage() {
@@ -28,12 +28,13 @@ export default function TeachingPage() {
           </nav>
 
           <h1 className="type-page-heading font-normal text-ink-primary max-w-[18ch]">
-            Curriculum &amp; academic context
+            Teaching subjects &amp; curriculum
           </h1>
 
           <p className="font-editorial-sans text-lead font-light text-ink-secondary leading-[1.58] max-w-[58ch]">
-            Documented undergraduate syllabus subjects within the {facultyData.department} at{' '}
-            {facultyData.constituentUnit}, {facultyData.institution}.
+            Faculty-confirmed teaching subjects in the {facultyData.department} at{' '}
+            {facultyData.constituentUnit}, {facultyData.institution}, distinguished separately from
+            general departmental syllabus context.
           </p>
         </div>
       </header>

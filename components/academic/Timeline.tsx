@@ -179,36 +179,15 @@ export const Timeline: React.FC = () => {
           </div>
         </div>
 
-        {/* Institutional Structure Footnote Band */}
-        <div className="mt-10 pt-8 border-t border-border-structural grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="space-y-1">
-            <p className="font-editorial-sans text-[12px] font-medium text-ink-muted">
-              Academic department
-            </p>
-            <p className="font-editorial-serif text-[19px] text-ink-primary">
-              {facultyData.department}
-            </p>
-          </div>
-          <div className="space-y-1">
-            <p className="font-editorial-sans text-[12px] font-medium text-ink-muted">
-              Constituent institute
-            </p>
-            <p className="font-editorial-serif text-[19px] text-ink-primary">
-              {facultyData.constituentUnit}
-            </p>
-          </div>
-          <div className="space-y-1">
-            <p className="font-editorial-sans text-[12px] font-medium text-ink-muted">
-              University
-            </p>
-            <p className="font-editorial-serif text-[19px] text-ink-primary">
-              {facultyData.institution}
-            </p>
-            <p className="font-editorial-sans text-[13px] text-ink-muted">
-              {facultyData.campusLocation}
-            </p>
-          </div>
-        </div>
+        {/* Current appointment note — full institutional record lives in #experience above */}
+        <p className="mt-8 pt-6 border-t border-border-structural font-editorial-sans text-[13px] text-ink-muted leading-[1.6] max-w-[66ch]">
+          Current institutional affiliation details (department, institute, and CSJMU reference ID
+          15971) are listed under{' '}
+          <a href="#experience" className="text-accent-primary hover:underline underline-offset-4">
+            Academic Experience
+          </a>{' '}
+          above.
+        </p>
       </div>
     </section>
   );

@@ -6,7 +6,7 @@ const mapLinks = [
   { id: 'artificial-intelligence', label: 'Artificial Intelligence' },
   { id: 'machine-learning', label: 'Machine Learning' },
   { id: 'deep-learning', label: 'Deep Learning' },
-  { id: 'data-structures-algorithms', label: 'Data Structures & Algorithms' },
+  { id: 'computer-vision', label: 'Computer Vision' },
 ];
 
 export const DisciplinaryMap: React.FC = () => {
@@ -46,27 +46,27 @@ export const DisciplinaryMap: React.FC = () => {
                 className="w-full h-auto"
               >
                 <title id="disc-map-svg-title">
-                  Conceptual disciplinary containment map of AI, Machine Learning, Deep Learning, and Data Structures and Algorithms
+                  Conceptual disciplinary relationship map of AI, Machine Learning, Deep Learning, and Computer Vision
                 </title>
                 <desc id="disc-map-svg-desc">
-                  Artificial Intelligence forms the outermost domain containing Machine Learning, which in turn contains Deep Learning. All three rest above a horizontal foundational layer labelled Data Structures and Algorithms.
+                  Artificial Intelligence contains Machine Learning, which contains Deep Learning. Computer Vision intersects all three nested domains on the left while extending outside them on the right to represent classical image processing, projective geometry, and sequential state-tracking methods.
                 </desc>
 
-                {/* Nested Containment Planes */}
+                {/* Nested Containment Planes: AI ⊃ ML ⊃ DL */}
                 {/* Level 01: Artificial Intelligence */}
                 <rect
                   x="20"
-                  y="20"
-                  width="720"
-                  height="252"
+                  y="24"
+                  width="500"
+                  height="332"
                   fill="#F7F6F2"
                   stroke="#111820"
                   strokeWidth="1"
-                  strokeOpacity="0.28"
+                  strokeOpacity="0.3"
                 />
                 <text
-                  x="44"
-                  y="52"
+                  x="42"
+                  y="56"
                   fill="#111820"
                   fontSize="21"
                   style={{ fontFamily: 'var(--font-editorial-serif)' }}
@@ -74,29 +74,29 @@ export const DisciplinaryMap: React.FC = () => {
                   Artificial Intelligence
                 </text>
                 <text
-                  x="44"
-                  y="74"
+                  x="42"
+                  y="78"
                   fill="#626B75"
-                  fontSize="13"
+                  fontSize="12.5"
                   style={{ fontFamily: 'var(--font-editorial-sans)' }}
                 >
-                  Synthetic perception, heuristic search, and reasoning
+                  Perception, reasoning &amp; heuristic search
                 </text>
 
                 {/* Level 02: Machine Learning */}
                 <rect
-                  x="110"
-                  y="98"
-                  width="540"
-                  height="154"
+                  x="56"
+                  y="102"
+                  width="428"
+                  height="226"
                   fill="#FFFFFF"
                   stroke="#111820"
                   strokeWidth="1"
-                  strokeOpacity="0.34"
+                  strokeOpacity="0.36"
                 />
                 <text
-                  x="134"
-                  y="128"
+                  x="78"
+                  y="134"
                   fill="#111820"
                   fontSize="20"
                   style={{ fontFamily: 'var(--font-editorial-serif)' }}
@@ -104,79 +104,136 @@ export const DisciplinaryMap: React.FC = () => {
                   Machine Learning
                 </text>
                 <text
-                  x="134"
-                  y="148"
+                  x="78"
+                  y="154"
                   fill="#626B75"
-                  fontSize="13"
+                  fontSize="12.5"
                   style={{ fontFamily: 'var(--font-editorial-sans)' }}
                 >
-                  Statistical inference and predictive modelling
+                  Statistical inference &amp; predictive modelling
                 </text>
 
                 {/* Level 03: Deep Learning */}
                 <rect
-                  x="230"
-                  y="168"
-                  width="300"
-                  height="64"
-                  fill="#005B96"
-                  fillOpacity="0.06"
-                  stroke="#005B96"
-                  strokeWidth="1.25"
+                  x="94"
+                  y="186"
+                  width="352"
+                  height="112"
+                  fill="#111820"
+                  fillOpacity="0.035"
+                  stroke="#111820"
+                  strokeWidth="1"
+                  strokeOpacity="0.45"
                 />
                 <text
-                  x="380"
-                  y="196"
-                  textAnchor="middle"
-                  fill="#005B96"
+                  x="116"
+                  y="222"
+                  fill="#111820"
                   fontSize="19"
                   style={{ fontFamily: 'var(--font-editorial-serif)' }}
                 >
                   Deep Learning
                 </text>
                 <text
-                  x="380"
-                  y="216"
-                  textAnchor="middle"
+                  x="116"
+                  y="244"
                   fill="#4B5563"
                   fontSize="12.5"
                   style={{ fontFamily: 'var(--font-editorial-sans)' }}
                 >
-                  Hierarchical neural representations
-                </text>
-
-                {/* Vertical structural connectors to foundational substrate */}
-                <g stroke="#DADBD6" strokeWidth="1" strokeDasharray="3 4">
-                  <line x1="110" y1="272" x2="110" y2="306" />
-                  <line x1="380" y1="272" x2="380" y2="306" />
-                  <line x1="650" y1="272" x2="650" y2="306" />
-                </g>
-
-                {/* Foundational Substrate: Data Structures & Algorithms */}
-                <rect
-                  x="20"
-                  y="306"
-                  width="720"
-                  height="66"
-                  fill="#111820"
-                />
-                <text
-                  x="44"
-                  y="335"
-                  fill="#F1F5F9"
-                  fontSize="20"
-                  style={{ fontFamily: 'var(--font-editorial-serif)' }}
-                >
-                  Data Structures &amp; Algorithms
+                  Hierarchical neural
                 </text>
                 <text
-                  x="44"
-                  y="356"
-                  fill="#CBD5E1"
-                  fontSize="13"
+                  x="116"
+                  y="262"
+                  fill="#4B5563"
+                  fontSize="12.5"
                   style={{ fontFamily: 'var(--font-editorial-sans)' }}
                 >
-                  Foundational substrate · Asymptotic bounds, indexing, and memory efficiency
+                  representations
+                </text>
+
+                {/* Cross-Cutting Discipline: Computer Vision (intersects AI, ML & DL and extends outside) */}
+                <rect
+                  x="336"
+                  y="118"
+                  width="404"
+                  height="224"
+                  fill="#005B96"
+                  fillOpacity="0.075"
+                  stroke="#005B96"
+                  strokeWidth="1.5"
+                />
+
+                {/* Dashed intersection emphasis guide */}
+                <line
+                  x1="520"
+                  y1="118"
+                  x2="520"
+                  y2="342"
+                  stroke="#005B96"
+                  strokeOpacity="0.32"
+                  strokeWidth="1"
+                  strokeDasharray="4 4"
+                />
+
+                {/* Computer Vision Heading placed cleanly in outer non-overlapping region */}
+                <text
+                  x="542"
+                  y="162"
+                  fill="#005B96"
+                  fontSize="21"
+                  style={{ fontFamily: 'var(--font-editorial-serif)' }}
+                >
+                  Computer Vision
+                </text>
+                <text
+                  x="542"
+                  y="186"
+                  fill="#374151"
+                  fontSize="12.5"
+                  style={{ fontFamily: 'var(--font-editorial-sans)' }}
+                >
+                  Classical image processing
+                </text>
+                <text
+                  x="542"
+                  y="204"
+                  fill="#374151"
+                  fontSize="12.5"
+                  style={{ fontFamily: 'var(--font-editorial-sans)' }}
+                >
+                  &amp; geometric methods
+                </text>
+                <text
+                  x="542"
+                  y="234"
+                  fill="#626B75"
+                  fontSize="12"
+                  style={{ fontFamily: 'var(--font-editorial-sans)' }}
+                >
+                  Projection, calibration,
+                </text>
+                <text
+                  x="542"
+                  y="251"
+                  fill="#626B75"
+                  fontSize="12"
+                  style={{ fontFamily: 'var(--font-editorial-sans)' }}
+                >
+                  filtering &amp; target tracking
+                </text>
+
+                {/* Quiet label inside intersection zone */}
+                <text
+                  x="428"
+                  y="320"
+                  textAnchor="middle"
+                  fill="#005B96"
+                  fontSize="11.5"
+                  style={{ fontFamily: 'var(--font-editorial-sans)' }}
+                >
+                  Intersection: AI / ML / DL vision
                 </text>
               </svg>
 

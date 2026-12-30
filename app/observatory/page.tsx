@@ -5,7 +5,7 @@ import { Observatory } from '@/components/observatory/Observatory';
 export const metadata: Metadata = {
   title: 'Research Observatory — Gayatri Rajpoot',
   description:
-    'Full-screen interactive 3D research environment and spatial index of university-documented research interests in Deep Learning, Machine Learning, Artificial Intelligence, and Data Structures & Algorithms at CSJM University, Kanpur.',
+    'Full-screen interactive 3D research environment and spatial index of research domains in Deep Learning, Machine Learning, Artificial Intelligence, and Computer Vision at CSJM University, Kanpur.',
   keywords: [
     'Research Observatory',
     'Gayatri Rajpoot',
@@ -13,14 +13,14 @@ export const metadata: Metadata = {
     'Deep Learning',
     'Machine Learning',
     'Artificial Intelligence',
-    'Algorithms',
+    'Computer Vision',
     '3D Scientific Visualization',
     'CSJMU Kanpur',
   ],
   openGraph: {
-    title: 'Research Observatory — Gayatri Rajpoot, M.Tech',
+    title: 'Research Observatory — Gayatri Rajpoot, PhD',
     description:
-      'Explore university-documented academic research interests through an interactive 3D spatial field.',
+      'Explore academic research domains through an interactive 3D spatial exhibition.',
     type: 'website',
   },
 };

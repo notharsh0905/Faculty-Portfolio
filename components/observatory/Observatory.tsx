@@ -33,8 +33,8 @@ const EXHIBIT_CAPTIONS: Record<ObservatoryDomainId, string> = {
     'Conceptual smooth parametric manifold with structured isoparametric grid, decision ridge, and abstract sample coordinates.',
   'artificial-intelligence':
     'Conceptual interlocking polyhedral core with angled architectural rings and a selective heuristic pathway.',
-  'data-structures-algorithms':
-    'Conceptual balanced spatial hierarchy tree (1 → 3 → 9 → 18 nodes) highlighting a deterministic root-to-leaf traversal.',
+  'computer-vision':
+    'Conceptual pinhole camera projection frustum with a sensor image plane, 3D feature correspondences, a smooth tracking trajectory, and a perspective-projected region-of-interest reticle.',
 };
 
 export const Observatory: React.FC = () => {

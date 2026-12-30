@@ -8,6 +8,7 @@ export type RecordStatusType =
 export interface FacultyMember {
   name: string;
   qualification: string;
+  previousQualification?: string;
   designation: string;
   department: string;
   constituentUnit: string;
@@ -21,6 +22,28 @@ export interface FacultyMember {
   serviceRecordDate: string;
   researchInterests: string[];
   focusAreas: string[];
+}
+
+export interface ExperienceRecord {
+  id: string;
+  role: string;
+  department: string;
+  constituentUnit: string;
+  institution: string;
+  campusLocation: string;
+  statusLabel: string;
+  referenceId?: string;
+  dateReference?: string;
+  dateCaveat?: string;
+  officialProfileUrl?: string;
+  source: string;
+}
+
+export interface ThesisRecord {
+  id: string;
+  degree: 'PhD' | 'M.Tech';
+  degreeLabel: string;
+  title: string;
 }
 
 export interface PublicationRecord {
@@ -111,6 +134,7 @@ export interface Course {
   description: string;
   status: string;
   isHighlighted?: boolean;
+  isFavourite?: boolean;
 }
 
 export interface MethodologyStage {

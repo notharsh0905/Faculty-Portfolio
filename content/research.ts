@@ -3,7 +3,23 @@ import {
   MatrixRow,
   ResearchExploration,
   MethodologyStage,
+  ThesisRecord,
 } from '@/types/academic';
+
+export const thesesList: ThesisRecord[] = [
+  {
+    id: 'thesis-phd',
+    degree: 'PhD',
+    degreeLabel: 'PhD Thesis',
+    title: 'Solar Panel Fault Detection Using Lightweight Model',
+  },
+  {
+    id: 'thesis-mtech',
+    degree: 'M.Tech',
+    degreeLabel: 'M.Tech Thesis',
+    title: 'Dynamic Target Tracking Using Customised Kalman Filter',
+  },
+];
 
 export const researchInterestsList: ResearchInterestDetail[] = [
   {
@@ -67,22 +83,22 @@ export const researchInterestsList: ResearchInterestDetail[] = [
     disclaimer: 'Domain context is general academic material · Not a personal methodological claim',
   },
   {
-    id: 'data-structures-algorithms',
+    id: 'computer-vision',
     number: '04',
-    title: 'Data Structures & Algorithms',
-    category: 'UNIVERSITY-DOCUMENTED RESEARCH INTEREST',
+    title: 'Computer Vision',
+    category: 'DOCUMENTED RESEARCH INTEREST',
     domainContext:
-      'Data structures and algorithms form the foundational computational science of abstract data modeling, asymptotic complexity bounds, memory layout optimization, and algorithmic efficiency. Includes graph theoretic formulations, tree-based indexing, spatial partitioning, dynamic programming, and amortized resource management.',
+      'Computer vision studies how computational systems interpret visual data from images and video sequences. It bridges classical image processing and geometric methods—such as camera calibration, projective transformation, edge/feature detection, and state-space target tracking—with statistical machine learning and deep neural visual representations.',
     conceptualVocabulary: [
-      'Asymptotic Complexity',
-      'Spatial Indexing',
-      'Graph Traversals',
-      'Memory Optimization',
-      'Amortized Analysis',
+      'Geometric Projection',
+      'Feature Correspondence',
+      'Target Tracking',
+      'Image Processing',
+      'Visual Representation',
     ],
     adjacentRelationships:
-      'Acts as the foundational computational substrate underlying all intelligent systems, guaranteeing mathematical tractability and memory efficiency.',
-    observatoryDomainId: 'data-structures-algorithms',
+      'Intersects Artificial Intelligence, Machine Learning, and Deep Learning while also encompassing classical image processing, optical geometry, and filtering methods independent of deep neural networks.',
+    observatoryDomainId: 'computer-vision',
     status: 'VERIFIED RESEARCH INTEREST',
     disclaimer: 'Domain context is general academic material · Not a personal methodological claim',
   },
@@ -92,7 +108,7 @@ export const conceptualDisciplinaryMap = {
   title: 'Conceptual Disciplinary Map',
   label: 'GENERAL DISCIPLINARY RELATIONSHIP // NOT FACULTY METHODOLOGY',
   description:
-    'A structural taxonomy illustrating the theoretical containment hierarchy between general intelligence paradigms, statistical learning theory, and deep representation models, supported by foundational algorithmic science.',
+    'A scientific schematic illustrating nested relationships across AI, Machine Learning, and Deep Learning alongside Computer Vision, which intersects all three layers while also encompassing classical image processing and geometric methods.',
   levels: [
     {
       level: 'OVERARCHING PARADIGM',
@@ -102,17 +118,17 @@ export const conceptualDisciplinaryMap = {
     {
       level: 'INDUCTIVE ENGINE',
       domain: 'Machine Learning',
-      role: 'Statistical inference, empirical risk minimization, and pattern classification.',
+      role: 'Statistical inference, empirical risk minimization, and pattern classification within AI.',
     },
     {
       level: 'REPRESENTATIONAL CORE',
       domain: 'Deep Learning',
-      role: 'Multi-layer neural architectures learning hierarchical feature representations.',
+      role: 'Multi-layer neural architectures learning hierarchical feature representations within ML.',
     },
     {
-      level: 'FOUNDATIONAL SUBSTRATE',
-      domain: 'Data Structures & Algorithms',
-      role: 'Asymptotic bounds, memory layout efficiency, graph theory, and indexing structures supporting all computational layers.',
+      level: 'CROSS-CUTTING VISUAL DISCIPLINE',
+      domain: 'Computer Vision',
+      role: 'Intersects AI, ML, and DL for visual perception and recognition, while extending into classical image processing, projective geometry, and tracking filters.',
     },
   ],
 };
@@ -155,16 +171,17 @@ export const analyticalMatrix: MatrixRow[] = [
       'Official university research interest. In portfolio inquiry, explored through geometric sightline alignment and distributed video stream perspective synthesis.',
   },
   {
-    id: 'mat-dsa',
-    domain: 'Data Structures & Algorithms',
+    id: 'mat-cv',
+    domain: 'Computer Vision & Visual Perception',
     classification: 'DOCUMENTED RESEARCH DOMAIN',
-    domainContext: 'Asymptotic complexity analysis, spatial indexing hierarchies, and memory layouts.',
-    portfolioExploration: 'Curricular instruction and scalable algorithmic pipelines',
+    domainContext:
+      'Camera projection geometry, feature point correspondence, classical image processing, and target tracking across optical and thermal imagery.',
+    portfolioExploration: 'Cross-cutting visual inspection, plume isolation, and multi-view monitoring (PV-01, EN-02, SP-03)',
     statusTag: 'DOCUMENTED INTEREST',
     statusType: 'verified',
-    observatoryDomainId: 'data-structures-algorithms',
+    observatoryDomainId: 'computer-vision',
     extendedDetails:
-      'Official university research interest and core pedagogical discipline in the undergraduate computer science syllabus at UIET, CSJMU Kanpur.',
+      'Confirmed faculty research domain spanning both classical geometric/image-processing methods and learned visual models. Distinct from undergraduate teaching subjects such as Data Structures and Design and Analysis of Algorithms.',
   },
 ];
 

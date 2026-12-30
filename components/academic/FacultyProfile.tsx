@@ -42,11 +42,13 @@ export const FacultyProfile: React.FC = () => {
               </p>
 
               <p className="editorial-prose">
-                Her authenticated qualification is {facultyData.qualification}. Alongside her four
-                university-documented research interests, her certificate-supported publication,
-                conference presentation, and professional development records reflect work in
-                Explainable AI (XAI), CNN-Transformer and MobileNetV3 architectures, healthcare and
-                solar fault diagnostics, AI agents, and generative AI.
+                Her highest qualification is {facultyData.qualification}
+                {facultyData.previousQualification ? `, with ${facultyData.previousQualification} retained as a previous academic qualification` : ''}
+                . Alongside her four active research domains (Deep Learning, Machine Learning,
+                Artificial Intelligence, and Computer Vision), her certificate-supported
+                publication, conference presentation, and professional development records reflect
+                work in Explainable AI (XAI), CNN-Transformer and MobileNetV3 architectures,
+                healthcare and solar fault diagnostics, AI agents, and generative AI.
               </p>
             </div>
 
@@ -72,6 +74,12 @@ export const FacultyProfile: React.FC = () => {
                   </dt>
                   <dd className="sm:col-span-8 font-editorial-sans text-[16px] font-medium text-ink-primary">
                     {facultyData.qualification}
+                    {facultyData.previousQualification && (
+                      <span className="font-normal text-ink-secondary">
+                        {' '}
+                        (previous qualification: {facultyData.previousQualification})
+                      </span>
+                    )}
                   </dd>
                 </div>
 

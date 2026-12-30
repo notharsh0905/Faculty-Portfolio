@@ -1,57 +1,71 @@
 import { Course } from '@/types/academic';
 
 export const teachingContextNotice = {
-  header: 'Academic Curriculum Context',
-  subheading: 'DEPARTMENTAL SYLLABUS SUBJECTS // UIET CSJMU KANPUR',
+  header: 'Teaching Subjects',
+  subheading: 'FACULTY-CONFIRMED SUBJECTS // UIET CSJMU KANPUR',
   disclaimer:
-    'Course titles listed below represent documented curriculum subjects within the departmental undergraduate syllabus at UIET, CSJM University, rather than specific personal teaching assignments. Formal instructional allocations are administered through institutional registers.',
+    'The five subjects listed below are confirmed personal teaching subjects, with Data Structures and Design and Analysis of Algorithms noted as favourite subjects to teach. No course codes, schedules, semester allocations, or teaching years are inferred.',
 };
 
 export const coursesList: Course[] = [
   {
     number: '01',
-    title: 'Distributed Systems',
-    area: 'SYSTEMS ARCHITECTURE',
-    level: 'UNDERGRADUATE SYLLABUS',
+    title: 'Data Structures',
+    area: 'ALGORITHMIC FOUNDATIONS',
+    level: 'CONFIRMED TEACHING SUBJECT',
     description:
-      'Study of multi-node computing architectures, message-passing protocols, consensus mechanisms, failure models, and distributed synchronization.',
-    status: 'SYLLABUS SUBJECT',
+      'Linear and non-linear data representations including arrays, linked lists, stacks, queues, trees, heaps, hash tables, and graphs, alongside traversal strategies and memory organization trade-offs.',
+    status: 'FAVOURITE TEACHING SUBJECT',
+    isHighlighted: true,
+    isFavourite: true,
   },
   {
     number: '02',
-    title: 'Software Testing',
-    area: 'QUALITY & VERIFICATION',
-    level: 'UNDERGRADUATE SYLLABUS',
+    title: 'Design and Analysis of Algorithms',
+    area: 'ALGORITHMIC THEORY',
+    level: 'CONFIRMED TEACHING SUBJECT',
     description:
-      'Theoretical and practical principles of verification and validation, test case design, code coverage criteria, regression testing, and quality assurance.',
-    status: 'SYLLABUS SUBJECT',
+      'Systematic algorithm construction and asymptotic analysis covering recurrence relations, divide-and-conquer, greedy strategies, dynamic programming, backtracking, graph algorithms, and complexity classes.',
+    status: 'FAVOURITE TEACHING SUBJECT',
+    isHighlighted: true,
+    isFavourite: true,
   },
   {
     number: '03',
-    title: 'Data Structures',
-    area: 'ALGORITHMIC FOUNDATIONS',
-    level: 'UNDERGRADUATE SYLLABUS',
+    title: 'Software Engineering',
+    area: 'SOFTWARE SYSTEMS',
+    level: 'CONFIRMED TEACHING SUBJECT',
     description:
-      'Core algorithmic foundations: linear and non-linear memory organizations, trees, heaps, hash tables, graph traversals, and asymptotic complexity bounds.',
-    status: 'ALIGNED WITH DOCUMENTED RESEARCH INTEREST',
-    isHighlighted: true,
+      'Structured principles of software development lifecycles, requirements specification, architectural design, modularity, project planning, maintenance practices, and engineering documentation.',
+    status: 'CONFIRMED TEACHING SUBJECT',
   },
   {
     number: '04',
-    title: 'Programming in C',
-    area: 'COMPUTING FOUNDATIONS',
-    level: 'UNDERGRADUATE SYLLABUS',
+    title: 'Software Testing',
+    area: 'QUALITY & VERIFICATION',
+    level: 'CONFIRMED TEACHING SUBJECT',
     description:
-      'Procedural systems programming: pointer mechanics, dynamic memory allocation, structured data types, file operations, and compilation pipelines.',
-    status: 'SYLLABUS SUBJECT',
+      'Principles of verification and validation, black-box and white-box test case design, boundary and equivalence partitioning, coverage criteria, regression testing, and defect lifecycle management.',
+    status: 'CONFIRMED TEACHING SUBJECT',
   },
   {
     number: '05',
-    title: 'Cyber Security',
-    area: 'INFORMATION ASSURANCE',
-    level: 'UNDERGRADUATE SYLLABUS',
+    title: 'Operating Systems',
+    area: 'SYSTEMS SOFTWARE',
+    level: 'CONFIRMED TEACHING SUBJECT',
     description:
-      'Information security fundamentals: cryptographic primitives, network authentication protocols, access control models, and vulnerability containment.',
-    status: 'SYLLABUS SUBJECT',
+      'Core system resource management spanning processes and threads, CPU scheduling, synchronization and deadlocks, main memory and virtual paging, file systems, and I/O coordination.',
+    status: 'CONFIRMED TEACHING SUBJECT',
   },
 ];
+
+/**
+ * Retained strictly as general departmental syllabus context — distinct from
+ * the faculty-confirmed personal teaching subjects above.
+ */
+export const departmentalCurriculumContext = {
+  heading: 'General departmental syllabus context',
+  note:
+    'The following subjects appear in the broader undergraduate computer science syllabus context at UIET, CSJMU Kanpur and are kept separate from the confirmed personal teaching assignments above.',
+  subjects: ['Distributed Systems', 'Programming in C', 'Cyber Security'],
+};

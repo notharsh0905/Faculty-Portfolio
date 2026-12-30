@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ScholarlyArchive } from '@/components/archive/ScholarlyArchive';
+import { Experience } from '@/components/academic/Experience';
 import { Timeline } from '@/components/academic/Timeline';
 
 export const metadata: Metadata = {
@@ -41,6 +42,9 @@ export default function ArchivePage() {
             <a href="#archive" className="motion-underline text-accent-primary hover:text-accent-hover">
               Document register ↓
             </a>
+            <a href="#experience" className="motion-underline text-accent-primary hover:text-accent-hover">
+              Academic Experience ↓
+            </a>
             <a href="#chronology" className="motion-underline text-accent-primary hover:text-accent-hover">
               Academic chronology ↓
             </a>
@@ -49,6 +53,7 @@ export default function ArchivePage() {
       </header>
 
       <ScholarlyArchive mode="full" />
+      <Experience />
       <Timeline />
     </div>
   );

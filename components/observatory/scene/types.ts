@@ -4,7 +4,10 @@ export type ObservatoryDomainId =
   | 'deep-learning'
   | 'machine-learning'
   | 'artificial-intelligence'
-  | 'data-structures-algorithms';
+  | 'computer-vision';
+
+/** Preserved solely so retired geometry files remain type-compatible on disk. */
+export type RetiredObservatoryDomainId = 'data-structures-algorithms';
 
 export interface ObservatoryQualityPreset {
   isMobile: boolean;
@@ -18,7 +21,7 @@ export interface ObservatoryQualityPreset {
 }
 
 export interface ExhibitBuild {
-  id: ObservatoryDomainId;
+  id: ObservatoryDomainId | RetiredObservatoryDomainId;
   group: THREE.Group;
   /** Approximate bounding radius around origin used for aspect-aware camera framing. */
   boundingRadius: number;
@@ -34,7 +37,7 @@ export interface ExhibitBuild {
 }
 
 export interface ExhibitMetrics {
-  activeDomain: ObservatoryDomainId;
+  activeDomain: ObservatoryDomainId | RetiredObservatoryDomainId;
   totalTriangles: number;
   lineSegments: number;
   drawCalls: number;
